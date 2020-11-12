@@ -1,5 +1,3 @@
-# Card class
-
 Inherits: Area2D
 
 ## Methods
