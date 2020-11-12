@@ -1,6 +1,4 @@
-# Pile class
-
-Inherits: CardContainer
+**Inherits:** CardContainer
 
 ## Methods
 No extra methods at the moment
