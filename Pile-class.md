@@ -1,4 +1,3 @@
-**Inherits:** CardContainer
+**Inherits:** CardContainer < Area2D
 
 ## Methods
-No extra methods at the moment
