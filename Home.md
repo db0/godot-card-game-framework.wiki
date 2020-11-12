@@ -4,5 +4,5 @@ Here you will find the reference for the various classes and command available f
 * [Card](Card-class)
 * [CardContainer](CardContainer-class)
 * [Pile](Pile-class)
-* [Hand](Hand)
-* [Board](Board)
+* [Hand](Hand-class)
+* [Board](Board-class)
