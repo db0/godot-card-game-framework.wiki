@@ -1,4 +1,8 @@
-Inherits: Area2D
+**Inherits:** Area2D
+
+## Description
+
+A basic card object which includes functionality for handling its own placement and focus.
 
 ## Methods
 
