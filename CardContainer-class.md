@@ -2,7 +2,7 @@
 
 ## Description
 
-The CardContainer is meant to have Card objects as children and arrange their indexing
+The CardContainer is meant to have Card objects as children and arrange their indexing and visibility
 
 ## Methods
 
