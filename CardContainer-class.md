@@ -25,3 +25,7 @@ Returns the index of the provided Card object passed.
 ### Card get_random_card()
 
 Returns a random Card object among the children nodes
+
+### int translate_card_index_to_node_index()
+
+Translates a requested card index, into node child index
