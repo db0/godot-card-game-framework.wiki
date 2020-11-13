@@ -29,3 +29,7 @@ Returns a random Card object among the children nodes
 ### int translate_card_index_to_node_index()
 
 Translates a requested card index, into node child index
+
+### void shuffle_cards()
+
+Rearranges hosted card objects randomly
