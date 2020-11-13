@@ -10,11 +10,13 @@ A basic card object which includes functionality for handling its own placement 
 
 Moves the card to the right position in the hand.
 
-### void reHost(Node targetHost, Vector2 boardPosition)
+### void moveTo(Node targetHost, int index, Vector2 boardPosition)
 
 Arranges so that the card enters the chosen container. Will take care of interpolation.
 
 If the target container is the board, the card will either be placed at the mouse position, or at the 'boardPosition' variable if it's provided
+
+Index determines the card's position among other cards. Only really useful for pile placement.
 
 ### int get_my_card_index()
 
