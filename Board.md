@@ -51,14 +51,6 @@ var UT_interpolation_requested: bool
 
 Set to true if there's an actual interpolation ongoing
 
-### t
-
-```gdscript
-var t
-```
-
-Used for interpolating
-
 ## Method Descriptions
 
 ### UT\_interpolate\_mouse\_move
