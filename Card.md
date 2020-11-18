@@ -128,6 +128,8 @@ Only really useful for pile placement.
 func attach_to_host(host: Card, follows_previous_host = false) -> void
 ```
 
+Handles the card becoming an attachment for a specified host Card object
+
 ### card\_action
 
 ```gdscript
