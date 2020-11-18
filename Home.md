@@ -6,3 +6,4 @@ Here you will find the reference for the various classes and command available f
 * [Pile](Pile)
 * [Hand](Hand)
 * [Board](Board)
+* [ViewportCardFocus](ViewportCardFocus)
