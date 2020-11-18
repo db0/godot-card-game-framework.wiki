@@ -1,0 +1,259 @@
+<!-- Auto-generated from JSON by GDScript docs maker. Do not edit this document directly. -->
+
+# Card
+
+**Extends:** [Area2D](../Area2D)
+
+## Description
+
+A basic card object which includes functionality for handling its own
+placement and focus.
+
+This class is meant to be used as the basis for your card scripting
+Simply make your card scripts extend this class and you'll have all the
+provided scripts available.
+If your card node type is not Area2D, make sure you change the extends type.
+
+## Property Descriptions
+
+### scripts
+
+```gdscript
+export var scripts: Array = [{"args":["",0],"name":""}]
+```
+
+We export this variable to the editor to allow us to add scripts to each card
+object directly instead of only via code.
+warning-ignore:unused_class_variable
+
+### is\_attachment
+
+```gdscript
+export var is_attachment: bool = false
+```
+
+- **Setter**: `set_is_attachment`
+- **Getter**: `get_is_attachment`
+
+If true, the card can be attached to other cards and will follow
+their host around the table. The card will always return to its host
+when dragged away
+
+### target\_card
+
+```gdscript
+var target_card: Card
+```
+
+- **Setter**: `set_targetcard`
+- **Getter**: `get_targetcard`
+
+Used to store a card succesfully targeted.
+It should be cleared from whichever effect requires a target once it has finished
+
+### state
+
+```gdscript
+var state: int
+```
+
+Starting state for each card
+
+### attachments
+
+```gdscript
+var attachments: Array
+```
+
+If this card is hosting other card, this list retains links to their objects in order
+
+### current\_host\_card
+
+```gdscript
+var current_host_card: Card
+```
+
+If this card is set as an attachment to another card, this tracks who its host is
+
+## Method Descriptions
+
+### set\_is\_attachment
+
+```gdscript
+func set_is_attachment(value: bool) -> void
+```
+
+Setter for _is_attachment
+
+### get\_is\_attachment
+
+```gdscript
+func get_is_attachment() -> bool
+```
+
+Getter for _is_attachment
+
+### set\_targetcard
+
+```gdscript
+func set_targetcard(card: Card) -> void
+```
+
+Setter for target_card
+
+### get\_targetcard
+
+```gdscript
+func get_targetcard() -> Card
+```
+
+Getter for target_card
+
+### moveTo
+
+```gdscript
+func moveTo(targetHost: Node2D, index: int = -1, boardPosition: Vector2 = "(-1, -1)") -> var
+```
+
+Arranges so that the card enters the chosen container.
+Will take care of interpolation.
+If the target container is the board, the card will either be placed at the
+mouse position, or at the 'boardPosition' variable if it's provided
+Index determines the card's position among other cards.
+Only really useful for pile placement.
+
+### attach\_to\_host
+
+```gdscript
+func attach_to_host(host: Card, follows_previous_host = false) -> void
+```
+
+### card\_action
+
+```gdscript
+func card_action() -> void
+```
+
+Executes card scripts
+
+### get\_class
+
+```gdscript
+func get_class()
+```
+
+Overrides the built-in get_class to
+Returns "Card" instead of "Area2D"
+
+### reorganizeSelf
+
+```gdscript
+func reorganizeSelf() -> void
+```
+
+Ensures the card is placed in the right position in the hand
+In relation to the other cards in the hand
+It will also adjust the separation between cards depending on the amount
+of cards in-hand
+
+### interruptTweening
+
+```gdscript
+func interruptTweening() -> void
+```
+
+Stops existing card animations then makes sure they're
+properly cleaned-up to allow future animations to play.
+
+### set\_focus
+
+```gdscript
+func set_focus(requestedFocus: bool) -> void
+```
+
+A helper function for changing card focus.
+Having it in its own function allows us to expand how it works it in the future
+in one place
+
+### get\_focus
+
+```gdscript
+func get_focus() -> bool
+```
+
+Tells us the focus-state of a card
+Returns true if card is currently in focus, else false
+
+### set\_cardFocus
+
+```gdscript
+func set_cardFocus(requestedFocus: bool, hoverColour) -> void
+```
+
+A helper function for changing card highlight.
+Having it in its own function allows us to expand how it works it in the future
+in one place
+
+### get\_my\_card\_index
+
+```gdscript
+func get_my_card_index() -> int
+```
+
+Returns the Card's index position among other card objects
+
+### rotate\_card
+
+```gdscript
+func rotate_card(rot: int, toggle: bool = false) -> void
+```
+
+Rotates the card the specified number of degrees
+If the caller specifies the degree the card already has,
+and they have enabled the toggle flag
+Then we just reset the card to 0 degrees
+
+### highlight\_potential\_card
+
+```gdscript
+func highlight_potential_card(colour: Color) -> void
+```
+
+Goes through all the potential cards we're currently hovering onto with a card
+or targetting arrow, and highlights the one with the highest index among
+their common parent.
+It also colours the highlight with the provided colour
+
+### initiate\_targeting
+
+```gdscript
+func initiate_targeting() -> void
+```
+
+Will generate a targeting arrow on the card which will follow the mouse cursor.
+The top card hovered over by the mouse cursor will be highlighted
+and will become the target when complete_targeting() is called
+
+### complete\_targeting
+
+```gdscript
+func complete_targeting() -> void
+```
+
+Will end the targeting process.
+The top card which is hovered (if any) will become the target and inserted
+into the target_card property for future use.
+
+## Sub\-classes
+
+### CardIndexSorter
+
+#### Method Descriptions
+
+### sort\_index\_ascending <small>(static)</small>
+
+```gdscript
+func sort_index_ascending(c1: Card, c2: Card)
+```
+
+Used with sort_custom to find the highest child index among multiple cards
