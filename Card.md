@@ -138,8 +138,11 @@ func set_is_faceup(value: bool) -> int
 ```
 
 Setter for is_faceup
+
 Flips the card face-up/face-down
+
 Returns _ReturnCode.CHANGED if the card actually changed rotation
+
 Returns _ReturnCode.OK if the card was already in the correct rotation
 
 ### get\_is\_faceup
@@ -161,9 +164,8 @@ Setter for card_rotation.
 Rotates the card the specified number of degrees.
 
 If the caller specifies the degree the card already has,
-and they have enabled the toggle flag.
-
-Then we just reset the card to 0 degrees.
+and they have enabled the toggle flag,
+then we just reset the card to 0 degrees.
 
 Returns _ReturnCode.CHANGED if the card actually changed rotation.
 
@@ -186,11 +188,12 @@ func moveTo(targetHost: Node2D, index: int = -1, boardPosition: Vector2 = "(-1, 
 ```
 
 Arranges so that the card enters the chosen container.
+
 Will take care of interpolation.
+
 If the target container is the board, the card will either be placed at the
 mouse position, or at the 'boardPosition' variable if it's provided
-Index determines the card's position among other cards.
-Only really useful for pile placement.
+index determines the card's position among other cards.
 
 ### attach\_to\_host
 
@@ -225,6 +228,7 @@ func reorganizeSelf() -> void
 
 Ensures the card is placed in the right position in the hand
 In relation to the other cards in the hand
+
 It will also adjust the separation between cards depending on the amount
 of cards in-hand
 
@@ -252,6 +256,7 @@ func get_focus() -> bool
 ```
 
 Tells us the focus-state of a card
+
 Returns true if card is currently in focus, else false
 
 ### set\_highlight
@@ -298,6 +303,7 @@ func complete_targeting() -> void
 ```
 
 Will end the targeting process.
+
 The top card which is hovered (if any) will become the target and inserted
 into the target_card property for future use.
 
