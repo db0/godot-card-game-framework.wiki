@@ -156,14 +156,14 @@ Getter for is_faceup
 func set_card_rotation(value: int, toggle: bool = false) -> int
 ```
 
-Setter for card_rotation
-Rotates the card the specified number of degrees
+Setter for card_rotation.
+Rotates the card the specified number of degrees.
 If the caller specifies the degree the card already has,
-and they have enabled the toggle flag
-Then we just reset the card to 0 degrees
-Returns _ReturnCode.CHANGED if the card actually changed rotation
-Returns _ReturnCode.OK if the card was already in the correct rotation
-Returns _ReturnCode.FAILED if an invalid rotation was specified
+and they have enabled the toggle flag.
+Then we just reset the card to 0 degrees.
+Returns _ReturnCode.CHANGED if the card actually changed rotation.
+Returns _ReturnCode.OK if the card was already in the correct rotation.
+Returns _ReturnCode.FAILED if an invalid rotation was specified.
 
 ### get\_card\_rotation
 
