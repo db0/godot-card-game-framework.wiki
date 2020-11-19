@@ -14,17 +14,6 @@ Simply make your card scripts extend this class and you'll have all the
 provided scripts available.
 If your card node type is not Area2D, make sure you change the extends type.
 
-## Enumerations
-
-### CardFacing
-
-```gdscript
-const CardFacing: Dictionary = {"DOWN":2,"TOGGLE":0,"UP":1}
-```
-
-The possible commands we can send to the card facing
-See set_is_faceup()
-
 ## Property Descriptions
 
 ### scripts
