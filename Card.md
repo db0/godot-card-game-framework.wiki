@@ -14,6 +14,17 @@ Simply make your card scripts extend this class and you'll have all the
 provided scripts available.
 If your card node type is not Area2D, make sure you change the extends type.
 
+## Enumerations
+
+### CardFacing
+
+```gdscript
+const CardFacing: Dictionary = {"DOWN":2,"TOGGLE":0,"UP":1}
+```
+
+The possible commands we can send to the card facing
+See set_is_faceup()
+
 ## Property Descriptions
 
 ### scripts
@@ -38,6 +49,28 @@ export var is_attachment: bool = false
 If true, the card can be attached to other cards and will follow
 their host around the table. The card will always return to its host
 when dragged away
+
+### is\_faceup
+
+```gdscript
+export var is_faceup: bool = true
+```
+
+- **Setter**: `set_is_faceup`
+- **Getter**: `get_is_faceup`
+
+If true, the card will be displayed faceup. If false, it will be facedown
+
+### card\_rotation
+
+```gdscript
+export var card_rotation: int = 0
+```
+
+- **Setter**: `set_card_rotation`
+- **Getter**: `get_card_rotation`
+
+Specifies the card rotation in increments of 90 degrees
 
 ### target\_card
 
@@ -109,6 +142,48 @@ func get_targetcard() -> Card
 
 Getter for target_card
 
+### set\_is\_faceup
+
+```gdscript
+func set_is_faceup(value: bool) -> int
+```
+
+Setter for is_faceup
+Flips the card face-up/face-down
+Returns _ReturnCode.CHANGED if the card actually changed rotation
+Returns _ReturnCode.OK if the card was already in the correct rotation
+
+### get\_is\_faceup
+
+```gdscript
+func get_is_faceup() -> bool
+```
+
+Getter for is_faceup
+
+### set\_card\_rotation
+
+```gdscript
+func set_card_rotation(value: int, toggle: bool = false) -> int
+```
+
+Setter for card_rotation
+Rotates the card the specified number of degrees
+If the caller specifies the degree the card already has,
+and they have enabled the toggle flag
+Then we just reset the card to 0 degrees
+Returns _ReturnCode.CHANGED if the card actually changed rotation
+Returns _ReturnCode.OK if the card was already in the correct rotation
+Returns _ReturnCode.FAILED if an invalid rotation was specified
+
+### get\_card\_rotation
+
+```gdscript
+func get_card_rotation() -> int
+```
+
+Getter for card_rotation
+
 ### moveTo
 
 ```gdscript
@@ -173,9 +248,7 @@ properly cleaned-up to allow future animations to play.
 func set_focus(requestedFocus: bool) -> void
 ```
 
-A helper function for changing card focus.
-Having it in its own function allows us to expand how it works it in the future
-in one place
+Changes card focus.
 
 ### get\_focus
 
@@ -186,15 +259,13 @@ func get_focus() -> bool
 Tells us the focus-state of a card
 Returns true if card is currently in focus, else false
 
-### set\_cardFocus
+### set\_highlight
 
 ```gdscript
-func set_cardFocus(requestedFocus: bool, hoverColour) -> void
+func set_highlight(requestedFocus: bool, hoverColour) -> void
 ```
 
-A helper function for changing card highlight.
-Having it in its own function allows us to expand how it works it in the future
-in one place
+Changes card highlight.
 
 ### get\_my\_card\_index
 
@@ -203,17 +274,6 @@ func get_my_card_index() -> int
 ```
 
 Returns the Card's index position among other card objects
-
-### rotate\_card
-
-```gdscript
-func rotate_card(rot: int, toggle: bool = false) -> void
-```
-
-Rotates the card the specified number of degrees
-If the caller specifies the degree the card already has,
-and they have enabled the toggle flag
-Then we just reset the card to 0 degrees
 
 ### highlight\_potential\_card
 
