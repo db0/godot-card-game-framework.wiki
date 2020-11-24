@@ -50,6 +50,17 @@ export var is_faceup: bool = true
 
 If true, the card will be displayed faceup. If false, it will be facedown
 
+### is\_viewed
+
+```gdscript
+export var is_viewed: bool = false
+```
+
+- **Setter**: `set_is_viewed`
+- **Getter**: `get_is_viewed`
+
+Specifies the card rotation in increments of 90 degrees
+
 ### card\_rotation
 
 ```gdscript
@@ -96,6 +107,16 @@ var current_host_card: Card
 ```
 
 If this card is set as an attachment to another card, this tracks who its host is
+
+### tokens
+
+```gdscript
+var tokens: Dictionary
+```
+
+- **Getter**: `get_all_tokens`
+
+A dictionary holding all the tokens placed on this card
 
 ## Method Descriptions
 
@@ -153,6 +174,30 @@ func get_is_faceup() -> bool
 
 Getter for is_faceup
 
+### set\_is\_viewed
+
+```gdscript
+func set_is_viewed(value: bool) -> int
+```
+
+Setter for is_faceup
+
+Flips the card face-up/face-down
+
+Returns _ReturnCode.CHANGED if the card actually changed view status
+
+Returns _ReturnCode.OK if the card was already in the correct view status
+
+Returns _ReturnCode.FAILED if changing the status is now allowed
+
+### get\_is\_viewed
+
+```gdscript
+func get_is_viewed() -> bool
+```
+
+Getter for is_faceup
+
 ### set\_card\_rotation
 
 ```gdscript
@@ -181,10 +226,10 @@ func get_card_rotation() -> int
 
 Getter for card_rotation
 
-### moveTo
+### move\_to
 
 ```gdscript
-func moveTo(targetHost: Node2D, index: int = -1, boardPosition: Vector2 = "(-1, -1)") -> var
+func move_to(targetHost: Node2D, index: int = -1, boardPosition: Vector2 = "(-1, -1)") -> var
 ```
 
 Arranges so that the card enters the chosen container.
@@ -247,7 +292,7 @@ properly cleaned-up to allow future animations to play.
 func set_focus(requestedFocus: bool) -> void
 ```
 
-Changes card focus.
+Changes card focus (highlighted and put on the focus viewport)
 
 ### get\_focus
 
@@ -259,13 +304,52 @@ Tells us the focus-state of a card
 
 Returns true if card is currently in focus, else false
 
+### add\_token
+
+```gdscript
+func add_token(token_name: String) -> int
+```
+
+Adds a token to the card
+
+If the token of that name doesn't exist, it creates it according to the config.
+
+### remove\_token
+
+```gdscript
+func remove_token(token_name: String) -> int
+```
+
+Removes a token from the card
+
+If the amount of tokens of that type drops to 0, the token icon is also removed.
+
+### get\_all\_tokens
+
+```gdscript
+func get_all_tokens() -> Dictionary
+```
+
+Returns a dictionary of card tokens on this card.
+
+* Key is the name of the token.
+* Value is the token scene.
+
+### get\_token
+
+```gdscript
+func get_token(token_name: String) -> Token
+```
+
+Returns the token node of the provided name or null if not found.
+
 ### set\_highlight
 
 ```gdscript
 func set_highlight(requestedFocus: bool, hoverColour) -> void
 ```
 
-Changes card highlight.
+Changes card highlight colour.
 
 ### get\_my\_card\_index
 
