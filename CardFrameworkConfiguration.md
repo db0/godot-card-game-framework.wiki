@@ -12,16 +12,20 @@ Add it to your autoloads with the name 'cfc'
 
 ## Enumerations
 
-### FocusStyle
+### TOKENS\_MAP
 
 ```gdscript
-const FocusStyle: Dictionary = {"BOTH":2,"SCALED":0,"VIEWPORT":1}
+const TOKENS_MAP: Dictionary = {"bio":"green.svg","blood":"red.svg","gold coin":"yellow.svg","industry":"grey.svg","magic":"purple.svg","plasma":"blue.svg","tech":"blue.svg","void":"black.svg"}
 ```
 
-The focus style used by the engine
-* SCALED means that the cards simply scale up when moused over in the hand
-* VIEWPORT means that a larger version of the card appears when mousing over it
-* BOTH means SCALED + VIEWPORT
+This dictionary contains your defined tokens for cards
+
+The key is the name of the token as it will appear in your scene and labels
+
+The value is the filename which contains your token image. The full path will
+be constructed using the token_assets_path variable
+
+This allows us to reuse a token image for more than 1 token type
 
 ### NODES\_MAP
 
@@ -37,20 +41,16 @@ as this is assumed.
 
 Optimally this should be moved to its own reference class and set in the autoloader
 
-### TOKENS\_MAP
+### FocusStyle
 
 ```gdscript
-const TOKENS_MAP: Dictionary = {"bio":"green.svg","blood":"red.svg","gold coin":"yellow.svg","industry":"grey.svg","magic":"purple.svg","plasma":"blue.svg","tech":"blue.svg","void":"black.svg"}
+const FocusStyle: Dictionary = {"BOTH":2,"SCALED":0,"VIEWPORT":1}
 ```
 
-This dictionary contains your defined tokens for cards
-
-The key is the name of the token as it will appear in your scene and labels
-
-The value is the filename which contains your token image. The full path will
-be constructed using the token_assets_path variable
-
-This allows us to reuse a token image for more than 1 token type
+The focus style used by the engine
+* SCALED means that the cards simply scale up when moused over in the hand
+* VIEWPORT means that a larger version of the card appears when mousing over it
+* BOTH means SCALED + VIEWPORT
 
 ## Property Descriptions
 
@@ -115,9 +115,6 @@ Unit Testing flag
 var NMAP: Dictionary
 ```
 
------------------------------------------------------------------------------
-END Behaviour Constants #
------------------------------------------------------------------------------
 A dictionary of all our container nodes for easy access
 
 ### piles
