@@ -19,12 +19,16 @@ If your card node type is not Area2D, make sure you change the extends type.
 ### scripts
 
 ```gdscript
-export var scripts: Array = [{"args":["",0],"name":""}]
+export var scripts: Dictionary = {}
 ```
 
 We export this variable to the editor to allow us to add scripts to each card
 object directly instead of only via code.
-warning-ignore:unused_class_variable
+
+If this variable is set, it takes precedence over scripts
+found in CardScripts.gd
+
+See CardScripts.gd for the proper format of a scripts dictionary
 
 ### is\_attachment
 
@@ -71,6 +75,21 @@ export var card_rotation: int = 0
 - **Getter**: `get_card_rotation`
 
 Specifies the card rotation in increments of 90 degrees
+
+### card\_name
+
+```gdscript
+export var card_name: String = ""
+```
+
+- **Setter**: `set_card_name`
+- **Getter**: `get_card_name`
+
+This is **the** authorative name for this node
+
+If not set, will be set to the value of the Name label in the front
+if that is also not set, will be set
+to the human-readable value of the "name" node property
 
 ### target\_card
 
@@ -155,7 +174,7 @@ Getter for target_card
 ### set\_is\_faceup
 
 ```gdscript
-func set_is_faceup(value: bool) -> int
+func set_is_faceup(value: bool, instant: bool = false) -> int
 ```
 
 Setter for is_faceup
@@ -198,10 +217,37 @@ func get_is_viewed() -> bool
 
 Getter for is_faceup
 
+### set\_card\_name
+
+```gdscript
+func set_card_name(value: String) -> void
+```
+
+Setter for card_name
+Also changes the card label and the node name
+
+### get\_card\_name
+
+```gdscript
+func get_card_name() -> String
+```
+
+Getter for card_name
+
+### set\_name
+
+```gdscript
+func set_name(value: String) -> void
+```
+
+Overwrites the built-in set name, so that it also sets card_name
+
+It's preferrable to set card_name instead.
+
 ### set\_card\_rotation
 
 ```gdscript
-func set_card_rotation(value: int, toggle: bool = false) -> int
+func set_card_rotation(value: int, toggle: bool = false, start_tween: bool = true) -> int
 ```
 
 Setter for card_rotation.
@@ -390,6 +436,22 @@ Will end the targeting process.
 
 The top card which is hovered (if any) will become the target and inserted
 into the target_card property for future use.
+
+### set\_mouse\_filters
+
+```gdscript
+func set_mouse_filters(value = true) -> void
+```
+
+Changes the hosted Control nodes filters
+
+* When set to false, card cannot receive inputs anymore
+(this is useful when card is in motion or in a pile)
+* When set to false, card can receive inputs again
+
+## Signals
+
+- signal target_selected(card): Emitted whenever the card has selected a target.
 
 ## Sub\-classes
 

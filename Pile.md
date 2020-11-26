@@ -9,6 +9,17 @@
 A type of CardContainer that stores its Card objects without visibility
 to the player and provides methods for retrieving and viewing them
 
+## Property Descriptions
+
+### faceup\_cards
+
+```gdscript
+export var faceup_cards: bool = false
+```
+
+If this is set to true, cards on this stack will be placed face-up.
+Otherwise they will be placed face-down.
+
 ## Method Descriptions
 
 ### add\_child
@@ -21,6 +32,12 @@ Overrides the built-in add_child() method,
 To make sure the control node is set to be the last one among siblings.
 Also checks if the popup window is currently open, and puts the card
 directly there in that case.
+
+### reorganize\_stack
+
+```gdscript
+func reorganize_stack() -> void
+```
 
 ### move\_child
 
@@ -55,3 +72,17 @@ func get_bottom_card() -> Card
 ```
 
 Teturn the bottom Card object from the pile.
+
+### get\_stack\_position
+
+```gdscript
+func get_stack_position(card: Card) -> Vector2
+```
+
+### shuffle\_cards
+
+```gdscript
+func shuffle_cards() -> void
+```
+
+Randomly rearranges the order of the Card nodes.

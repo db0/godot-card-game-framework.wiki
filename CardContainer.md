@@ -9,6 +9,48 @@
 The CardContainer is meant to have Card objects as children
 and arrange their indexing and visibility
 
+## Property Descriptions
+
+### manipulation\_buttons
+
+```gdscript
+var manipulation_buttons
+```
+
+ManipulationButtons node
+
+### manipulation\_buttons\_tween
+
+```gdscript
+var manipulation_buttons_tween
+```
+
+ManipulationButtons tween node
+
+### control
+
+```gdscript
+var control
+```
+
+Control node
+
+### shuffle
+
+```gdscript
+var shuffle
+```
+
+Shuffle button
+
+### view
+
+```gdscript
+var view
+```
+
+View button
+
 ## Method Descriptions
 
 ### get\_class
