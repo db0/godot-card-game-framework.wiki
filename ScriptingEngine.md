@@ -15,24 +15,6 @@ through a text-based definition
 This class is loaded by each card invidually, and contains a link
 back to the card object itself
 
-## Property Descriptions
-
-### running\_scripts
-
-```gdscript
-var running_scripts: Array
-```
-
-Contains a list of all the scripts still left to run for this card
-
-### card\_owner
-
-```gdscript
-var card_owner
-```
-
-The card which owns this Scripting Engine.
-
 ## Method Descriptions
 
 ### \_init

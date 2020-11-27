@@ -12,17 +12,6 @@ Add it to your autoloads with the name 'cfc'
 
 ## Enumerations
 
-### FocusStyle
-
-```gdscript
-const FocusStyle: Dictionary = {"BOTH":2,"SCALED":0,"VIEWPORT":1}
-```
-
-The focus style used by the engine
-* SCALED means that the cards simply scale up when moused over in the hand
-* VIEWPORT means that a larger version of the card appears when mousing over it
-* BOTH means SCALED + VIEWPORT
-
 ### TOKENS\_MAP
 
 ```gdscript
@@ -51,6 +40,17 @@ Adapt this according to your node structure. Do not prepent /root in front,
 as this is assumed.
 
 Optimally this should be moved to its own reference class and set in the autoloader
+
+### FocusStyle
+
+```gdscript
+const FocusStyle: Dictionary = {"BOTH":2,"SCALED":0,"VIEWPORT":1}
+```
+
+The focus style used by the engine
+* SCALED means that the cards simply scale up when moused over in the hand
+* VIEWPORT means that a larger version of the card appears when mousing over it
+* BOTH means SCALED + VIEWPORT
 
 ## Property Descriptions
 
