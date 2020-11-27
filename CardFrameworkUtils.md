@@ -2,9 +2,13 @@
 
 # CardFrameworkUtils
 
-**Extends:** [Resource](../Resource)
+**Extends:** [Reference](../Reference)
 
 ## Description
+
+Card Gaming Framework Utilities
+
+This is a library of static functions.
 
 ## Method Descriptions
 
@@ -14,7 +18,7 @@
 func shuffle_array(array: Array) -> void
 ```
 
-Random array, Global shuffle is not used because we need to randomize through our own random seed
+Randomize array through our own seed
 
 ### randi <small>(static)</small>
 
