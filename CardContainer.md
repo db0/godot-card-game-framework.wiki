@@ -14,7 +14,7 @@ and arrange their indexing and visibility
 ### manipulation\_buttons
 
 ```gdscript
-var manipulation_buttons
+var manipulation_buttons: Node
 ```
 
 ManipulationButtons node
@@ -22,7 +22,7 @@ ManipulationButtons node
 ### manipulation\_buttons\_tween
 
 ```gdscript
-var manipulation_buttons_tween
+var manipulation_buttons_tween: Node
 ```
 
 ManipulationButtons tween node
@@ -30,28 +30,57 @@ ManipulationButtons tween node
 ### control
 
 ```gdscript
-var control
+var control: Node
 ```
 
 Control node
 
-### shuffle
+### shuffle\_button
 
 ```gdscript
-var shuffle
+var shuffle_button: Node
 ```
 
 Shuffle button
 
-### view
+### all\_manipulation\_buttons
 
 ```gdscript
-var view
+var all_manipulation_buttons: Array
 ```
 
-View button
+- **Getter**: `get_all_manipulation_buttons`
+
+Cache control button
 
 ## Method Descriptions
+
+### hide\_buttons
+
+```gdscript
+func hide_buttons() -> void
+```
+
+Hides manipulation buttons
+
+### show\_buttons
+
+```gdscript
+func show_buttons() -> void
+```
+
+Shows manipulation buttons
+
+### get\_all\_manipulation\_buttons
+
+```gdscript
+func get_all_manipulation_buttons() -> Array
+```
+
+Getter for all_manipulation_buttons
+
+Updates Array with all manipulation_button group nodes,
+By using group, different tree structures are allowed
 
 ### get\_class
 
@@ -100,6 +129,14 @@ func get_random_card() -> Card
 ```
 
 Returns a random card object among the children nodes
+
+### shuffle\_array
+
+```gdscript
+func shuffle_array(array: Array) -> void
+```
+
+Random array, Global shuffle is not used because we need to randomize through our own random seed
 
 ### shuffle\_cards
 

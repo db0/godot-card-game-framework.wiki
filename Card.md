@@ -137,6 +137,14 @@ var tokens: Dictionary
 
 A dictionary holding all the tokens placed on this card
 
+### scripting\_engine
+
+```gdscript
+var scripting_engine
+```
+
+The ScriptingEngine class is where we execute the scripts
+
 ## Method Descriptions
 
 ### set\_is\_attachment

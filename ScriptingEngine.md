@@ -38,7 +38,7 @@ The card which owns this Scripting Engine.
 ### \_init
 
 ```gdscript
-func _init(owner, target) -> void
+func _init(owner) -> void
 ```
 
 Sets the owner of this Scripting Engine
@@ -53,50 +53,39 @@ The main engine starts here. It populates an array with all the scripts
 to execute, then goes one by one and sends them to the appropriate
 functions
 
-### rotate\_self
+### rotate\_card
 
 ```gdscript
-func rotate_self(args) -> void
+func rotate_card(card, script: Dictionary) -> void
 ```
 
-Rotates the owner of this Scripting Engine the specified degrees
+Core script for rotating cards
 
-### rotate\_target
+Requires the following keys:
+* "degrees": int
+
+### flip\_card
 
 ```gdscript
-func rotate_target(args) -> var
+func flip_card(card, script: Dictionary) -> void
 ```
 
-Targets a card to rotate the specified degrees
+Core script for flipping cards
 
-### flip\_self
+Requires the following keys:
+* "set_faceup": bool
+
+### move\_card\_to\_container
 
 ```gdscript
-func flip_self(args) -> void
+func move_card_to_container(card, script: Dictionary) -> void
 ```
 
-Flips face-up or -down the owner of this Scripting Engine
+Core script for moving to other containers
 
-### flip\_target
+Requires the following keys:
+* "container": CardContainer
 
-```gdscript
-func flip_target(args) -> var
-```
+## Signals
 
-Targets a card to Flip face-up or -down
-
-### move\_self\_to\_container
-
-```gdscript
-func move_self_to_container(args) -> void
-```
-
-Moves the owner of this Scripting Engine to a different container
-
-### move\_target\_to\_container
-
-```gdscript
-func move_target_to_container(args) -> var
-```
-
-Targets a card to move to a different container
+- signal scripts_completed(): Emitted when all scripts have finished running

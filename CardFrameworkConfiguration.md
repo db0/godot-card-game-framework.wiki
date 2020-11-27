@@ -12,6 +12,17 @@ Add it to your autoloads with the name 'cfc'
 
 ## Enumerations
 
+### FocusStyle
+
+```gdscript
+const FocusStyle: Dictionary = {"BOTH":2,"SCALED":0,"VIEWPORT":1}
+```
+
+The focus style used by the engine
+* SCALED means that the cards simply scale up when moused over in the hand
+* VIEWPORT means that a larger version of the card appears when mousing over it
+* BOTH means SCALED + VIEWPORT
+
 ### TOKENS\_MAP
 
 ```gdscript
@@ -26,17 +37,6 @@ The value is the filename which contains your token image. The full path will
 be constructed using the token_assets_path variable
 
 This allows us to reuse a token image for more than 1 token type
-
-### FocusStyle
-
-```gdscript
-const FocusStyle: Dictionary = {"BOTH":2,"SCALED":0,"VIEWPORT":1}
-```
-
-The focus style used by the engine
-* SCALED means that the cards simply scale up when moused over in the hand
-* VIEWPORT means that a larger version of the card appears when mousing over it
-* BOTH means SCALED + VIEWPORT
 
 ### NODES\_MAP
 
@@ -140,3 +140,27 @@ var card_drag_ongoing: Card
 ```
 
 The card actively being dragged
+
+### game\_rng
+
+```gdscript
+var game_rng: RandomNumberGenerator
+```
+
+### game\_rng\_seed
+
+```gdscript
+var game_rng_seed: int
+```
+
+- **Setter**: `set_game_rng_seed`
+
+## Method Descriptions
+
+### set\_game\_rng\_seed
+
+```gdscript
+func set_game_rng_seed(_seed)
+```
+
+Set random seed

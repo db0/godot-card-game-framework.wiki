@@ -20,6 +20,14 @@ export var faceup_cards: bool = false
 If this is set to true, cards on this stack will be placed face-up.
 Otherwise they will be placed face-down.
 
+### view\_button
+
+```gdscript
+var view_button: Node
+```
+
+Popup View button for Piles
+
 ## Method Descriptions
 
 ### add\_child
