@@ -9,3 +9,6 @@ Here you will find the reference for the various classes and command available f
 * [ViewportCardFocus](ViewportCardFocus)
 * [Token](Token)
 * [Configuration](Configuration)
+* [ScriptingEngine](ScriptingEngine)
+* [CardScripts](CardScripts)
+* [CustomScripts](CustomScripts)
