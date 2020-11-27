@@ -38,6 +38,10 @@ individually. Defaults to true
 * * (Mandatory) Script arguments are put in the form of their individual names
 as per their definition in the ScriptingEngine.gd
 
+And exception to the above is when the name is "custom_script".
+In that case you don't need any other keys. The complete definition should
+be in CustomScripts.gd
+
 ## Method Descriptions
 
 ### get\_scripts

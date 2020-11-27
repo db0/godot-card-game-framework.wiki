@@ -12,21 +12,6 @@ Add it to your autoloads with the name 'cfc'
 
 ## Enumerations
 
-### TOKENS\_MAP
-
-```gdscript
-const TOKENS_MAP: Dictionary = {"bio":"green.svg","blood":"red.svg","gold coin":"yellow.svg","industry":"grey.svg","magic":"purple.svg","plasma":"blue.svg","tech":"blue.svg","void":"black.svg"}
-```
-
-This dictionary contains your defined tokens for cards
-
-The key is the name of the token as it will appear in your scene and labels
-
-The value is the filename which contains your token image. The full path will
-be constructed using the token_assets_path variable
-
-This allows us to reuse a token image for more than 1 token type
-
 ### NODES\_MAP
 
 ```gdscript
@@ -51,6 +36,21 @@ The focus style used by the engine
 * SCALED means that the cards simply scale up when moused over in the hand
 * VIEWPORT means that a larger version of the card appears when mousing over it
 * BOTH means SCALED + VIEWPORT
+
+### TOKENS\_MAP
+
+```gdscript
+const TOKENS_MAP: Dictionary = {"bio":"green.svg","blood":"red.svg","gold coin":"yellow.svg","industry":"grey.svg","magic":"purple.svg","plasma":"blue.svg","tech":"blue.svg","void":"black.svg"}
+```
+
+This dictionary contains your defined tokens for cards
+
+The key is the name of the token as it will appear in your scene and labels
+
+The value is the filename which contains your token image. The full path will
+be constructed using the token_assets_path variable
+
+This allows us to reuse a token image for more than 1 token type
 
 ## Property Descriptions
 
@@ -147,20 +147,24 @@ The card actively being dragged
 var game_rng: RandomNumberGenerator
 ```
 
+Game random number generator
+
 ### game\_rng\_seed
 
 ```gdscript
 var game_rng_seed: int
 ```
 
-- **Setter**: `set_game_rng_seed`
+- **Setter**: `seed`
+
+Game random seed
 
 ## Method Descriptions
 
-### set\_game\_rng\_seed
+### seed
 
 ```gdscript
-func set_game_rng_seed(_seed)
+func seed(_seed: int)
 ```
 
-Set random seed
+Initialize the game random seed

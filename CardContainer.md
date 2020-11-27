@@ -6,9 +6,6 @@
 
 ## Description
 
-The CardContainer is meant to have Card objects as children
-and arrange their indexing and visibility
-
 ## Property Descriptions
 
 ### manipulation\_buttons
@@ -129,14 +126,6 @@ func get_random_card() -> Card
 ```
 
 Returns a random card object among the children nodes
-
-### shuffle\_array
-
-```gdscript
-func shuffle_array(array: Array) -> void
-```
-
-Random array, Global shuffle is not used because we need to randomize through our own random seed
 
 ### shuffle\_cards
 
