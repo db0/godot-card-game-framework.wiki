@@ -20,7 +20,7 @@ the required objects in the game
 var owner: Card
 ```
 
-The card which owns this Scripting Engine.
+The card which owns this CardScript
 
 ### subject
 
@@ -37,8 +37,7 @@ in the future might be other things
 var function_name: String
 ```
 
-Set when a card script wants to use a common target for all effects
-To avoid multiple targetting arrows
+The name of the function to call in the ScriptingEngine
 
 ### properties
 
@@ -46,7 +45,7 @@ To avoid multiple targetting arrows
 var properties: Dictionary
 ```
 
-We store all the details of the script as well
+Storage for all details of the script definition
 
 ### has\_init\_completed
 
@@ -54,8 +53,8 @@ We store all the details of the script as well
 var has_init_completed: bool
 ```
 
-Used by the ScriptingEngine to know if the script has finished
-processing targetting
+Used by the ScriptingEngine to know if the script
+has finished processing targetting
 
 ## Method Descriptions
 
@@ -65,7 +64,7 @@ processing targetting
 func _init(card: Card, script: Dictionary) -> var
 ```
 
-prepares the properties needed by the script to function
+prepares the properties needed by the script to function.
 
 ### get
 
@@ -73,8 +72,8 @@ prepares the properties needed by the script to function
 func get(property: String)
 ```
 
-Returns the specified property of the string
-Also sets appropriate defaults when then property has not beend defined
+Returns the specified property of the string.
+Also sets appropriate defaults when then property has not beend defined.
 
 ## Signals
 
