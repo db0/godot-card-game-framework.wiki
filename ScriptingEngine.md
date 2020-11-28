@@ -38,7 +38,7 @@ Sets the owner of this Scripting Engine
 ### run\_next\_script
 
 ```gdscript
-func run_next_script() -> void
+func run_next_script() -> var
 ```
 
 The main engine starts here. It populates an array with all the scripts
@@ -48,7 +48,7 @@ functions
 ### rotate\_card
 
 ```gdscript
-func rotate_card(card, script: Dictionary) -> void
+func rotate_card(script: CardScript) -> void
 ```
 
 Task for rotating cards
@@ -59,7 +59,7 @@ Requires the following keys:
 ### flip\_card
 
 ```gdscript
-func flip_card(card, script: Dictionary) -> void
+func flip_card(script: CardScript) -> void
 ```
 
 Task for flipping cards
@@ -70,19 +70,97 @@ Requires the following keys:
 ### move\_card\_to\_container
 
 ```gdscript
-func move_card_to_container(card, script: Dictionary) -> void
+func move_card_to_container(script: CardScript) -> void
 ```
 
-Task for moving to other containers
+Task for moving cards to other containers
 
 Requires the following keys:
 * "container": CardContainer
+* (Optional) "dest_index": int
+
+The index position the card can be placed in, are:
+* index ==  -1 means last card in the CardContainer
+* index == 0 means the the first card in the CardContainer
+* index > 0 means the specific index among other cards.
 
 ### move\_card\_to\_board
 
 ```gdscript
-func move_card_to_board(card, script: Dictionary) -> void
+func move_card_to_board(script: CardScript) -> void
 ```
+
+Task for moving card to the board
+
+Requires the following keys:
+* "container": CardContainer
+
+### move\_card\_cont\_to\_cont
+
+```gdscript
+func move_card_cont_to_cont(script: CardScript) -> void
+```
+
+Task for moving card from one container to another
+
+Requires the following keys:
+* "card_index": int
+* "src_container": CardContainer
+* "dest_container": CardContainer
+* (Optional) "dest_index": int
+
+The index position the card can be placed in, are:
+* index ==  -1 means last card in the CardContainer
+* index == 0 means the the first card in the CardContainer
+* index > 0 means the specific index among other cards.
+
+### move\_card\_cont\_to\_board
+
+```gdscript
+func move_card_cont_to_board(script: CardScript) -> void
+```
+
+Task for playing a card to the board from a container directly.
+
+Requires the following keys:
+* "card_index": int
+* "src_container": CardContainer
+
+### mod\_tokens
+
+```gdscript
+func mod_tokens(script: CardScript) -> void
+```
+
+Task from modifying tokens on a card
+
+Requires the following keys:
+* "token_name": String
+* "modification": int
+* (Optional) "set_to_mod": bool
+
+### spawn\_card
+
+```gdscript
+func spawn_card(script: CardScript) -> void
+```
+
+Task from creating a new card instance on the board
+
+Requires the following keys:
+* "card_scene": path to .tscn file
+* "board_position": Vector2
+
+### shuffle\_container
+
+```gdscript
+func shuffle_container(script: CardScript) -> void
+```
+
+Task from shuffling a CardContainer
+
+Requires the following keys:
+* "container": CardContainer
 
 ## Signals
 

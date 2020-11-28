@@ -143,7 +143,9 @@ A dictionary holding all the tokens placed on this card
 var scripting_engine
 ```
 
-The ScriptingEngine class is where we execute the scripts
+The ScriptingEngine is where we execute the scripts
+We cannot use its class reference,
+as it causes a cyclic reference error when parsing
 
 ## Method Descriptions
 
@@ -358,25 +360,18 @@ Tells us the focus-state of a card
 
 Returns true if card is currently in focus, else false
 
-### add\_token
+### mod\_token
 
 ```gdscript
-func add_token(token_name: String) -> int
+func mod_token(token_name: String, mod: int = 1, set_to_mod: bool = false) -> int
 ```
 
 Adds a token to the card
 
 If the token of that name doesn't exist, it creates it according to the config.
 
-### remove\_token
-
-```gdscript
-func remove_token(token_name: String) -> int
-```
-
-Removes a token from the card
-
-If the amount of tokens of that type drops to 0, the token icon is also removed.
+If the amount of existing tokens of that type drops to 0 or lower,
+the token node is also removed.
 
 ### get\_all\_tokens
 

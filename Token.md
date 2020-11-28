@@ -14,7 +14,7 @@ as well as the control of their counter
 ### count
 
 ```gdscript
-export var count: int = 1
+export var count: int = 0
 ```
 
 - **Setter**: `set_count`
