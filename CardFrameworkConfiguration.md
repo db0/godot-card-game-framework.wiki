@@ -12,21 +12,6 @@ Add it to your autoloads with the name 'cfc'
 
 ## Enumerations
 
-### TOKENS\_MAP
-
-```gdscript
-const TOKENS_MAP: Dictionary = {"bio":"green.svg","blood":"red.svg","gold coin":"yellow.svg","industry":"grey.svg","magic":"purple.svg","plasma":"blue.svg","tech":"blue.svg","void":"black.svg"}
-```
-
-This dictionary contains your defined tokens for cards
-
-The key is the name of the token as it will appear in your scene and labels
-
-The value is the filename which contains your token image. The full path will
-be constructed using the token_assets_path variable
-
-This allows us to reuse a token image for more than 1 token type
-
 ### FocusStyle
 
 ```gdscript
@@ -51,6 +36,21 @@ Adapt this according to your node structure. Do not prepent /root in front,
 as this is assumed.
 
 Optimally this should be moved to its own reference class and set in the autoloader
+
+### TOKENS\_MAP
+
+```gdscript
+const TOKENS_MAP: Dictionary = {"bio":"green.svg","blood":"red.svg","gold coin":"yellow.svg","industry":"grey.svg","magic":"purple.svg","plasma":"blue.svg","tech":"blue.svg","void":"black.svg"}
+```
+
+This dictionary contains your defined tokens for cards
+
+The key is the name of the token as it will appear in your scene and labels
+
+The value is the filename which contains your token image. The full path will
+be constructed using the token_assets_path variable
+
+This allows us to reuse a token image for more than 1 token type
 
 ## Property Descriptions
 
@@ -112,6 +112,12 @@ var game_rng_seed: String
 The games initial Random Number Generator seed.
 When this stays the same, the game randomness will always play the predictable.
 
+### signal\_propagator
+
+```gdscript
+var signal_propagator
+```
+
 ### UT
 
 ```gdscript
@@ -169,3 +175,18 @@ func set_seed(_seed: String) -> void
 ```
 
 Setter for seed.
+
+## Sub\-classes
+
+### SignalPropagator
+
+#### Method Descriptions
+
+### connect\_new\_card
+
+```gdscript
+func connect_new_card(card)
+```
+
+When a new card is instanced, it connects all its known signals
+to the SignalPropagator

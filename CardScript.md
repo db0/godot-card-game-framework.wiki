@@ -22,6 +22,16 @@ var owner: Card
 
 The card which owns this CardScript
 
+### trigger
+
+```gdscript
+var trigger: Card
+```
+
+The card which triggered this CardScript
+It is typically self during manual execution
+But is another card during signal-based execution
+
 ### subject
 
 ```gdscript
@@ -61,7 +71,7 @@ has finished processing targetting
 ### \_init
 
 ```gdscript
-func _init(card: Card, script: Dictionary) -> var
+func _init(card: Card, trigger_card: Card, script: Dictionary) -> var
 ```
 
 prepares the properties needed by the script to function.
@@ -77,4 +87,4 @@ Also sets appropriate defaults when then property has not beend defined.
 
 ## Signals
 
-- signal completed_init(): 
+- signal completed_init(): Sent when the _init() method has completed

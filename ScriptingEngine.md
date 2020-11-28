@@ -19,6 +19,14 @@ back to the card object itself
 
 ## Property Descriptions
 
+### trigger\_card
+
+```gdscript
+var trigger_card: Card
+```
+
+Contains the card which triggered this execution
+
 ### custom
 
 ```gdscript
@@ -161,6 +169,22 @@ Task from shuffling a CardContainer
 
 Requires the following keys:
 * "container": CardContainer
+
+### attach\_to\_card
+
+```gdscript
+func attach_to_card(script: CardScript) -> void
+```
+
+Task from making the owner card an attachment to another card
+
+### host\_card
+
+```gdscript
+func host_card(script: CardScript) -> void
+```
+
+Task for attaching another card to the owner
 
 ## Signals
 

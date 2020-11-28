@@ -63,7 +63,8 @@ export var is_viewed: bool = false
 - **Setter**: `set_is_viewed`
 - **Getter**: `get_is_viewed`
 
-Specifies the card rotation in increments of 90 degrees
+If true, the card front will be displayed when mouse hovers over the card
+while it's face-down
 
 ### card\_rotation
 
@@ -87,9 +88,9 @@ export var card_name: String = ""
 
 This is **the** authorative name for this node
 
-If not set, will be set to the value of the Name label in the front
-if that is also not set, will be set
-to the human-readable value of the "name" node property
+If not set, will be set to the value of the Name label in the front.
+if that is also not set, will be set.
+to the human-readable value of the "name" node property.
 
 ### target\_card
 
@@ -101,7 +102,8 @@ var target_card: Card
 - **Getter**: `get_targetcard`
 
 Used to store a card succesfully targeted.
-It should be cleared from whichever effect requires a target once it has finished
+It should be cleared from whichever effect requires a target.
+once it is used
 
 ### state
 
@@ -117,7 +119,8 @@ Starting state for each card
 var attachments: Array
 ```
 
-If this card is hosting other card, this list retains links to their objects in order
+If this card is hosting other cards,
+this list retains links to their objects in order.
 
 ### current\_host\_card
 
@@ -125,7 +128,8 @@ If this card is hosting other card, this list retains links to their objects in 
 var current_host_card: Card
 ```
 
-If this card is set as an attachment to another card, this tracks who its host is
+If this card is set as an attachment to another card,
+this tracks who its host is.
 
 ### tokens
 
@@ -135,7 +139,7 @@ var tokens: Dictionary
 
 - **Getter**: `get_all_tokens`
 
-A dictionary holding all the tokens placed on this card
+A dictionary holding all the tokens placed on this card.
 
 ### scripting\_engine
 
@@ -296,10 +300,16 @@ If the target container is the board, the card will either be placed at the
 mouse position, or at the 'boardPosition' variable if it's provided
 index determines the card's position among other cards.
 
+### execute\_scripts
+
+```gdscript
+func execute_scripts(trigger_card: Card, trigger: String = "manual") -> void
+```
+
 ### attach\_to\_host
 
 ```gdscript
-func attach_to_host(host: Card, follows_previous_host = false) -> void
+func attach_to_host(host: Card, is_following_previous_host = false) -> void
 ```
 
 Handles the card becoming an attachment for a specified host Card object
@@ -455,6 +465,11 @@ Changes the hosted Control nodes filters
 ## Signals
 
 - signal target_selected(card): Emitted whenever the card has selected a target.
+- signal card_rotated(card, trigger, args): Emitted whenever the card is rotated
+The signal must send its name as well (in the trigger var)
+Because it's sent by the SignalPropagator to all cards and they use it
+To filter.
+- signal card_flipped(card, trigger, args): Emitted whenever the card flips up/down
 
 ## Sub\-classes
 
