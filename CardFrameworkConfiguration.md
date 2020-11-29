@@ -23,6 +23,20 @@ The focus style used by the engine
 * VIEWPORT means that a larger version of the card appears when mousing over it
 * BOTH means SCALED + VIEWPORT
 
+### NODES\_MAP
+
+```gdscript
+const NODES_MAP: Dictionary = {"board":"Board","deck":"Board/Deck","discard":"Board/DiscardPile","hand":"Board/Hand"}
+```
+
+The below vars predefine the position in your node structure
+to reach the nodes relevant to the cards.
+
+Adapt this according to your node structure. Do not prepent /root in front,
+as this is assumed.
+
+Optimally this should be moved to its own reference class and set in the autoloader
+
 ### TOKENS\_MAP
 
 ```gdscript
@@ -37,20 +51,6 @@ The value is the filename which contains your token image. The full path will
 be constructed using the token_assets_path variable
 
 This allows us to reuse a token image for more than 1 token type
-
-### NODES\_MAP
-
-```gdscript
-const NODES_MAP: Dictionary = {"board":"Board","deck":"Board/Deck","discard":"Board/DiscardPile","hand":"Board/Hand"}
-```
-
-The below vars predefine the position in your node structure
-to reach the nodes relevant to the cards.
-
-Adapt this according to your node structure. Do not prepent /root in front,
-as this is assumed.
-
-Optimally this should be moved to its own reference class and set in the autoloader
 
 ## Property Descriptions
 
