@@ -38,9 +38,9 @@ but also a few mandatory ones:
 * * (Mandatory) **String** `"name"`: The name of the function which
 to call inside the ScriptingEngine.
 * * (Mandatory) `"subject"`: The thing that will be affected by this script.
-* * * "self": The card which owns/runs this script.
-* * * "target": The player will be asked to select a card with a taretting arrow.
-* * * a CardContainer node: Will be pre-specified in the task.
+* * * `"self"`: The card which owns/runs this script.
+* * * `"target"`: The player will be asked to select a card with a taretting arrow.
+* * * `CardContainer`: Will be pre-specified in the task.
 * * (Optional) **bool** `"common_target_request"`: Used then subject
 is `"target"` to tell the script whether to target each script
 individually. Defaults to true.
@@ -54,7 +54,7 @@ to keep things more understandable
 * * * `"any"` (Default): This effect will run regardless of who the trigger is
 * * * `"another"`: This effect will run only if the trigger card
 is someone other than self
-* * * `"self": This effect will run only if the trigger card is self
+* * * `"self"`: This effect will run only if the trigger card is self
 * * (Optional) limit_to_...: You can specify limits for this script that match
 The triggering signal. The following have been defined
 * * * **int** `"limit_to_degrees"`: Use with card_rotated signal
