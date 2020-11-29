@@ -19,14 +19,6 @@ back to the card object itself
 
 ## Property Descriptions
 
-### trigger\_card
-
-```gdscript
-var trigger_card: Card
-```
-
-Contains the card which triggered this execution
-
 ### custom
 
 ```gdscript
@@ -35,23 +27,16 @@ var custom: CustomScripts
 
 ## Method Descriptions
 
-### \_init
-
-```gdscript
-func _init(owner) -> void
-```
-
-Sets the owner of this Scripting Engine
-
 ### run\_next\_script
 
 ```gdscript
-func run_next_script() -> var
+func run_next_script(card_owner: Card, scripts_queue: Array, trigger_card: Card, signal_details: Dictionary) -> var
 ```
 
-The main engine starts here. It populates an array with all the scripts
-to execute, then goes one by one and sends them to the appropriate
-functions
+The main engine starts here.
+It receives array with all the scripts to execute,
+then turns each array element into a CardScript object and
+send it to the appropriate tasks.
 
 ### rotate\_card
 

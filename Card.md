@@ -303,7 +303,7 @@ index determines the card's position among other cards.
 ### execute\_scripts
 
 ```gdscript
-func execute_scripts(trigger_card: Card, trigger: String = "manual") -> void
+func execute_scripts(trigger_card: Card, trigger: String = "manual", details: Dictionary) -> void
 ```
 
 ### attach\_to\_host
@@ -465,11 +465,20 @@ Changes the hosted Control nodes filters
 ## Signals
 
 - signal target_selected(card): Emitted whenever the card has selected a target.
-- signal card_rotated(card, trigger, args): Emitted whenever the card is rotated
+- signal card_rotated(card, trigger, details): Emitted whenever the card is rotated
 The signal must send its name as well (in the trigger var)
 Because it's sent by the SignalPropagator to all cards and they use it
 To filter.
-- signal card_flipped(card, trigger, args): Emitted whenever the card flips up/down
+- signal card_flipped(card, trigger, details): Emitted whenever the card flips up/down
+- signal card_viewed(card, trigger, details): Emitted whenever the card is viewed while face-down
+- signal card_moved_to_board(card, trigger, details): 
+- signal card_moved_to_pile(card, trigger, details): 
+- signal card_moved_to_hand(card, trigger, details): 
+- signal card_token_modified(card, trigger, details): 
+- signal card_attached(card, trigger, details): 
+- signal card_unattached(card, trigger, details): 
+- signal card_attachments_modified(card, trigger, details): 
+- signal card_targeted(card, trigger, details): 
 
 ## Sub\-classes
 

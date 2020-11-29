@@ -41,13 +41,14 @@ var subject: Card
 The subject is typically a Card object
 in the future might be other things
 
-### function\_name
+### task\_name
 
 ```gdscript
-var function_name: String
+var task_name: String
 ```
 
-The name of the function to call in the ScriptingEngine
+The name of the method to call in the ScriptingEngine
+to implement this script
 
 ### properties
 
@@ -56,6 +57,12 @@ var properties: Dictionary
 ```
 
 Storage for all details of the script definition
+
+### signal\_details
+
+```gdscript
+var signal_details: Dictionary
+```
 
 ### has\_init\_completed
 
@@ -66,12 +73,21 @@ var has_init_completed: bool
 Used by the ScriptingEngine to know if the script
 has finished processing targetting
 
+### is\_valid
+
+```gdscript
+var is_valid: bool
+```
+
+If true if this script is valid to run.
+A script is invalid to run if some limitation does not match.
+
 ## Method Descriptions
 
 ### \_init
 
 ```gdscript
-func _init(card: Card, trigger_card: Card, script: Dictionary) -> var
+func _init(card: Card, trigger_card: Card, details: Dictionary, script: Dictionary) -> var
 ```
 
 prepares the properties needed by the script to function.
