@@ -28,9 +28,10 @@ The card which owns this CardScript
 var trigger: Card
 ```
 
-The card which triggered this CardScript
-It is typically self during manual execution
-But is another card during signal-based execution
+The card which triggered this CardScript.
+
+It is typically `"self"` during manual execution,
+but is `"another"` card during signal-based execution
 
 ### subject
 
@@ -38,7 +39,7 @@ But is another card during signal-based execution
 var subject: Card
 ```
 
-The subject is typically a Card object
+The subject is typically a `Card` object
 in the future might be other things
 
 ### task\_name
@@ -48,7 +49,7 @@ var task_name: String
 ```
 
 The name of the method to call in the ScriptingEngine
-to implement this script
+to implement this task
 
 ### properties
 
@@ -56,7 +57,7 @@ to implement this script
 var properties: Dictionary
 ```
 
-Storage for all details of the script definition
+Storage for all details of the task definition
 
 ### signal\_details
 
@@ -70,7 +71,7 @@ var signal_details: Dictionary
 var has_init_completed: bool
 ```
 
-Used by the ScriptingEngine to know if the script
+Used by the ScriptingEngine to know if the task
 has finished processing targetting
 
 ### is\_valid
@@ -79,8 +80,8 @@ has finished processing targetting
 var is_valid: bool
 ```
 
-If true if this script is valid to run.
-A script is invalid to run if some limitation does not match.
+If true if this task is valid to run.
+A task is invalid to run if some limitation does not match.
 
 ## Method Descriptions
 
@@ -90,7 +91,7 @@ A script is invalid to run if some limitation does not match.
 func _init(card: Card, trigger_card: Card, details: Dictionary, script: Dictionary) -> var
 ```
 
-prepares the properties needed by the script to function.
+prepares the properties needed by the task to function.
 
 ### get
 
