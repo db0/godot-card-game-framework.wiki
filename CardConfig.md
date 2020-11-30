@@ -28,6 +28,14 @@ const PROPERTIES_NUMBERS: Array = ["Cost"]
 
 Properties which are converted into string using a format defined in setup()
 
+### PROPERTIES\_STRINGS
+
+```gdscript
+const PROPERTIES_STRINGS: Array = ["Type","Requirements","Abilities"]
+```
+
+Properties which are placed as they are in appropriate labels
+
 ### PROPERTIES\_ARRAYS
 
 ```gdscript
@@ -36,14 +44,6 @@ const PROPERTIES_ARRAYS: Array = ["Tags"]
 
 Properties provided in a list which are converted into a list for the
 label, using the array_join() method
-
-### PROPERTIES\_STRINGS
-
-```gdscript
-const PROPERTIES_STRINGS: Array = ["Type","Requirements","Abilities"]
-```
-
-Properties which are placed as they are in appropriate labels
 
 ### META
 

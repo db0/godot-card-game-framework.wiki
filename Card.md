@@ -16,67 +16,13 @@ If your card node type is not Area2D, make sure you change the extends type.
 
 ## Constants Descriptions
 
-### FOCUSED\_IN\_POPUP
+### REORGANIZING
 
 ```gdscript
-const FOCUSED_IN_POPUP: int = 12
+const REORGANIZING: int = 3
 ```
 
-13
-
-### PUSHED\_ASIDE
-
-```gdscript
-const PUSHED_ASIDE: int = 4
-```
-
-5
-
-### ON\_PLAY\_BOARD
-
-```gdscript
-const ON_PLAY_BOARD: int = 7
-```
-
-8
-
-### FOCUSED\_ON\_BOARD
-
-```gdscript
-const FOCUSED_ON_BOARD: int = 8
-```
-
-9
-
-### FOCUSED\_IN\_HAND
-
-```gdscript
-const FOCUSED_IN_HAND: int = 1
-```
-
-2
-
-### IN\_HAND
-
-```gdscript
-const IN_HAND: int = 0
-```
-
-1
-
-### VIEWPORT\_FOCUS
-
-```gdscript
-const VIEWPORT_FOCUS: int = 13
-```
-
-### DROPPING\_INTO\_PILE
-
-```gdscript
-const DROPPING_INTO_PILE: int = 9
-```
-
-10
+4
 
 ### MOVING\_TO\_CONTAINER
 
@@ -86,21 +32,37 @@ const MOVING_TO_CONTAINER: int = 2
 
 3
 
-### DRAGGED
+### DROPPING\_TO\_BOARD
 
 ```gdscript
-const DRAGGED: int = 5
+const DROPPING_TO_BOARD: int = 6
 ```
 
-6
+7
 
-### IN\_PILE
+### ON\_PLAY\_BOARD
 
 ```gdscript
-const IN_PILE: int = 10
+const ON_PLAY_BOARD: int = 7
 ```
 
-11
+8
+
+### IN\_HAND
+
+```gdscript
+const IN_HAND: int = 0
+```
+
+1
+
+### FOCUSED\_ON\_BOARD
+
+```gdscript
+const FOCUSED_ON_BOARD: int = 8
+```
+
+9
 
 ### IN\_POPUP
 
@@ -110,21 +72,59 @@ const IN_POPUP: int = 11
 
 12
 
-### DROPPING\_TO\_BOARD
+### FOCUSED\_IN\_POPUP
 
 ```gdscript
-const DROPPING_TO_BOARD: int = 6
+const FOCUSED_IN_POPUP: int = 12
 ```
 
-7
+13
 
-### REORGANIZING
+### VIEWPORT\_FOCUS
 
 ```gdscript
-const REORGANIZING: int = 3
+const VIEWPORT_FOCUS: int = 13
 ```
 
-4
+### DRAGGED
+
+```gdscript
+const DRAGGED: int = 5
+```
+
+6
+
+### PUSHED\_ASIDE
+
+```gdscript
+const PUSHED_ASIDE: int = 4
+```
+
+5
+
+### DROPPING\_INTO\_PILE
+
+```gdscript
+const DROPPING_INTO_PILE: int = 9
+```
+
+10
+
+### FOCUSED\_IN\_HAND
+
+```gdscript
+const FOCUSED_IN_HAND: int = 1
+```
+
+2
+
+### IN\_PILE
+
+```gdscript
+const IN_PILE: int = 10
+```
+
+11
 
 ## Property Descriptions
 

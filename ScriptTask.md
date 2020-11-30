@@ -14,17 +14,103 @@ the required objects in the game
 
 ## Constants Descriptions
 
-### DEF\_DEST\_INDEX
+### DEF\_TOKEN\_MODIFICATION
 
 ```gdscript
-const DEF_DEST_INDEX: String = "dest_index"
+const DEF_TOKEN_MODIFICATION: String = "modification"
 ```
 
-Used when placing a card inside a CardContainer
-in one of the follwing tasks (See ScriptingEngine doc)
+Used when a script is using the mod_tokens task (See ScriptingEngine doc)
+
+It specifies the amount we're setting/modifying
+or setting it to the exact one
+
+### DEF\_CARD\_SCENE
+
+```gdscript
+const DEF_CARD_SCENE: String = "card_scene"
+```
+
+Used when a script is using the spawn_card task (See ScriptingEngine doc)
+
+This is the path to the card template scene to use for this card
+
+### FILTER\_FACEUP
+
+```gdscript
+const FILTER_FACEUP: String = "filter_faceup"
+```
+
+Filter for checking against TRIGGER_FACEUP
+
+### FILTER\_SOURCE
+
+```gdscript
+const FILTER_SOURCE: String = "filter_source"
+```
+
+Filter for checking against TRIGGER_SOURCE
+
+### DEF\_TRIGGER
+
+```gdscript
+const DEF_TRIGGER: String = "trigger"
+```
+
+Used when a script is triggered by a signal.
+
+Limits the execution depending on the triggering card. Options are:
+* "self": Triggering card has to be the owner of the script
+* "another": Triggering card has to not be the owner of the script
+* "any" (default): Will execute regardless of the triggering card.
+
+### DEF\_SUBJECT
+
+```gdscript
+const DEF_SUBJECT: String = "subject"
+```
+
+Subject can be "self" or "target".
+* If the subject is "target", we initiate targetting from the owner card
+to ask the player to find a appropriate target
+* If the subject is "self", then the task effects the owner card
+* If not specified, we set value to null, assuming there's no subject needed.
+
+### FILTER\_DEGREES
+
+```gdscript
+const FILTER_DEGREES: String = "filter_degrees"
+```
+
+Filter used in for checking against TRIGGER_DEGREES
+
+### DEF\_DEST\_CONTAINER
+
+```gdscript
+const DEF_DEST_CONTAINER: String = "dest_container"
+```
+
+Used when a script is using one of the following tasks (See ScriptingEngine doc)
 * move_card_to_container
 * move_card_cont_to_cont
-When -1 is defined, it is placed on the last position
+* shuffle_container
+Specifies the destination container to manipulate
+
+### FILTER\_DESTINATION
+
+```gdscript
+const FILTER_DESTINATION: String = "filter_destination"
+```
+
+Filter for checking against TRIGGER_DESTINATION
+
+### FILTER\_TOKEN\_COUNT
+
+```gdscript
+const FILTER_TOKEN_COUNT: String = "filter_token_count"
+```
+
+Filter used for checking against TRIGGER_NEW_TOKEN_VALUE
 
 ### FILTER\_PROPERTIES
 
@@ -38,6 +124,16 @@ This is open ended in the end, as the check can be run either
 against the trigger card, or the subject card
 see _check_properties()
 
+### FILTER\_TOKEN\_DIFFERENCE
+
+```gdscript
+const FILTER_TOKEN_DIFFERENCE: String = "filter_token_difference"
+```
+
+Filter compared against
+* TRIGGER_V_TOKENS_INCREASED
+* TRIGGER_V_TOKENS_DECREASED
+
 ### FILTER\_TOKEN\_NAME
 
 ```gdscript
@@ -46,17 +142,39 @@ const FILTER_TOKEN_NAME: String = "filter_token_name"
 
 Filter used for checking against TRIGGER_TOKEN_NAME
 
-### DEF\_BOARD\_POSITION
+### TRIGGER\_DEGREES
 
 ```gdscript
-const DEF_BOARD_POSITION: String = "board_position"
+const TRIGGER_DEGREES: String = "degrees"
 ```
 
-Used when a script is using one of the following tasks (See ScriptingEngine doc)
-* move_card_to_board
-* move_card_cont_to_board
-If Vector2(-1,-1) is specified, it uses the mouse position
-which obviously not good for scripts
+Filter value sent by the trigger Card `card_rotated` signal.
+
+These are the degress in multiples of 90, that the subject was rotated.
+
+### TRIGGER\_FACEUP
+
+```gdscript
+const TRIGGER_FACEUP: String = "is_faceup"
+```
+
+Filter value sent by the trigger Card `card_flipped` signal.
+
+This is the facing of trigger.
+* true: Trigger turned face-up
+* false: Trigger turned face-down
+
+### TRIGGER\_SOURCE
+
+```gdscript
+const TRIGGER_SOURCE: String = "source"
+```
+
+Filter value sent by one of the trigger Card's following signals:
+* card_moved_to_board
+* card_moved_to_pile
+* card_moved_to_hand
+The value will be the node name the Card left
 
 ### DEF\_TARGET\_REQUEST
 
@@ -71,37 +189,62 @@ target
 * If set to true (default), following scripts
 requiring target, will use the previous one.
 
-### TRIGGER\_NEW\_TOKEN\_VALUE
+### DEF\_SRC\_CONTAINER
 
 ```gdscript
-const TRIGGER_NEW_TOKEN_VALUE: String = "new_token_value"
+const DEF_SRC_CONTAINER: String = "src_container"
 ```
 
-Filter value sent by the trigger Card `card_token_modified` signal.
+Used when a script is using one of the follwing tasks (See ScriptingEngine doc)
+* move_card_cont_to_cont
+* move_card_cont_to_board
+Specifies the source container to pick the card from
 
-This is the current value of the token.
-If token was removed value will be 0
-
-### DEF\_DEGREES
+### DEF\_PILE\_INDEX
 
 ```gdscript
-const DEF_DEGREES: String = "degrees"
+const DEF_PILE_INDEX: String = "pile_index"
 ```
 
-Used when a script is using the rotate_card task (See ScriptingEngine doc)
+Used when we're seeking a card inside a CardContainer
+in one of the follwing tasks (See ScriptingEngine doc)
+* move_card_cont_to_board
+* move_card_cont_to_cont
+Default is to seek card at index 0
 
-These are the degress in multiples of 90, that the subject will be rotated.
-
-### DEF\_TOKEN\_MODIFICATION
+### DEF\_DEST\_INDEX
 
 ```gdscript
-const DEF_TOKEN_MODIFICATION: String = "modification"
+const DEF_DEST_INDEX: String = "dest_index"
 ```
 
-Used when a script is using the mod_tokens task (See ScriptingEngine doc)
+Used when placing a card inside a CardContainer
+in one of the follwing tasks (See ScriptingEngine doc)
+* move_card_to_container
+* move_card_cont_to_cont
+When -1 is defined, it is placed on the last position
 
-It specifies the amount we're setting/modifying
-or setting it to the exact one
+### DEF\_SET\_FACEUP
+
+```gdscript
+const DEF_SET_FACEUP: String = "set_faceup"
+```
+
+Used when a script is using the flip_card task (See ScriptingEngine doc)
+* true: The card will be set face-up
+* false: The card will be set face-down
+
+### DEF\_BOARD\_POSITION
+
+```gdscript
+const DEF_BOARD_POSITION: String = "board_position"
+```
+
+Used when a script is using one of the following tasks (See ScriptingEngine doc)
+* move_card_to_board
+* move_card_cont_to_board
+If Vector2(-1,-1) is specified, it uses the mouse position
+which obviously not good for scripts
 
 ### DEF\_TOKEN\_SET\_TO\_MOD
 
@@ -114,45 +257,50 @@ Used when a script is using the mod_tokens task (See ScriptingEngine doc)
 It specifies if we're modifying the existing amount
 or setting it to the exact one
 
-### FILTER\_DEGREES
+### DEF\_DEGREES
 
 ```gdscript
-const FILTER_DEGREES: String = "filter_degrees"
+const DEF_DEGREES: String = "degrees"
 ```
 
-Filter used in for checking against TRIGGER_DEGREES
+Used when a script is using the rotate_card task (See ScriptingEngine doc)
 
-### FILTER\_TOKEN\_DIFFERENCE
+These are the degress in multiples of 90, that the subject will be rotated.
+
+### TRIGGER\_NEW\_TOKEN\_VALUE
 
 ```gdscript
-const FILTER_TOKEN_DIFFERENCE: String = "filter_token_difference"
+const TRIGGER_NEW_TOKEN_VALUE: String = "new_token_value"
 ```
 
-Filter compared against
-* TRIGGER_V_TOKENS_INCREASED
-* TRIGGER_V_TOKENS_DECREASED
+Filter value sent by the trigger Card `card_token_modified` signal.
 
-### TRIGGER\_FACEUP
+This is the current value of the token.
+If token was removed value will be 0
+
+### TRIGGER\_V\_TOKENS\_DECREASED
 
 ```gdscript
-const TRIGGER_FACEUP: String = "is_faceup"
+const TRIGGER_V_TOKENS_DECREASED: String = "decreased"
 ```
 
-Filter value sent by the trigger Card `card_flipped` signal.
-
-This is the facing of trigger.
-* true: Trigger turned face-up
-* false: Trigger turned face-down
-
-### TRIGGER\_DEGREES
+### TRIGGER\_V\_TOKENS\_INCREASED
 
 ```gdscript
-const TRIGGER_DEGREES: String = "degrees"
+const TRIGGER_V_TOKENS_INCREASED: String = "increased"
 ```
 
-Filter value sent by the trigger Card `card_rotated` signal.
+### TRIGGER\_HOST
 
-These are the degress in multiples of 90, that the subject was rotated.
+```gdscript
+const TRIGGER_HOST: String = "token_name"
+```
+
+Filter value sent by the following signals.
+* card_attached
+* card_unattached
+It contains the host object onto which this card attached
+of from which it unattached
 
 ### TRIGGER\_TOKEN\_NAME
 
@@ -175,68 +323,6 @@ Filter value sent by the trigger Card `card_token_modified` signal.
 This is the value the token had before it was modified
 If token was removed value will be 0
 
-### FILTER\_SOURCE
-
-```gdscript
-const FILTER_SOURCE: String = "filter_source"
-```
-
-Filter for checking against TRIGGER_SOURCE
-
-### DEF\_PILE\_INDEX
-
-```gdscript
-const DEF_PILE_INDEX: String = "pile_index"
-```
-
-Used when we're seeking a card inside a CardContainer
-in one of the follwing tasks (See ScriptingEngine doc)
-* move_card_cont_to_board
-* move_card_cont_to_cont
-Default is to seek card at index 0
-
-### TRIGGER\_V\_TOKENS\_INCREASED
-
-```gdscript
-const TRIGGER_V_TOKENS_INCREASED: String = "increased"
-```
-
-### FILTER\_FACEUP
-
-```gdscript
-const FILTER_FACEUP: String = "filter_faceup"
-```
-
-Filter for checking against TRIGGER_FACEUP
-
-### DEF\_SET\_FACEUP
-
-```gdscript
-const DEF_SET_FACEUP: String = "set_faceup"
-```
-
-Used when a script is using the flip_card task (See ScriptingEngine doc)
-* true: The card will be set face-up
-* false: The card will be set face-down
-
-### FILTER\_DESTINATION
-
-```gdscript
-const FILTER_DESTINATION: String = "filter_destination"
-```
-
-Filter for checking against TRIGGER_DESTINATION
-
-### DEF\_CARD\_SCENE
-
-```gdscript
-const DEF_CARD_SCENE: String = "card_scene"
-```
-
-Used when a script is using the spawn_card task (See ScriptingEngine doc)
-
-This is the path to the card template scene to use for this card
-
 ### TRIGGER\_DESTINATION
 
 ```gdscript
@@ -248,92 +334,6 @@ Filter value sent by one of the trigger Card's following signals:
 * card_moved_to_pile
 * card_moved_to_hand
 The value will be the node name the Card moved to
-
-### TRIGGER\_HOST
-
-```gdscript
-const TRIGGER_HOST: String = "token_name"
-```
-
-Filter value sent by the following signals.
-* card_attached
-* card_unattached
-It contains the host object onto which this card attached
-of from which it unattached
-
-### DEF\_SRC\_CONTAINER
-
-```gdscript
-const DEF_SRC_CONTAINER: String = "src_container"
-```
-
-Used when a script is using one of the follwing tasks (See ScriptingEngine doc)
-* move_card_cont_to_cont
-* move_card_cont_to_board
-Specifies the source container to pick the card from
-
-### DEF\_DEST\_CONTAINER
-
-```gdscript
-const DEF_DEST_CONTAINER: String = "dest_container"
-```
-
-Used when a script is using one of the following tasks (See ScriptingEngine doc)
-* move_card_to_container
-* move_card_cont_to_cont
-* shuffle_container
-Specifies the destination container to manipulate
-
-### DEF\_TRIGGER
-
-```gdscript
-const DEF_TRIGGER: String = "trigger"
-```
-
-Used when a script is triggered by a signal.
-
-Limits the execution depending on the triggering card. Options are:
-* "self": Triggering card has to be the owner of the script
-* "another": Triggering card has to not be the owner of the script
-* "any" (default): Will execute regardless of the triggering card.
-
-### FILTER\_TOKEN\_COUNT
-
-```gdscript
-const FILTER_TOKEN_COUNT: String = "filter_token_count"
-```
-
-Filter used for checking against TRIGGER_NEW_TOKEN_VALUE
-
-### TRIGGER\_SOURCE
-
-```gdscript
-const TRIGGER_SOURCE: String = "source"
-```
-
-Filter value sent by one of the trigger Card's following signals:
-* card_moved_to_board
-* card_moved_to_pile
-* card_moved_to_hand
-The value will be the node name the Card left
-
-### TRIGGER\_V\_TOKENS\_DECREASED
-
-```gdscript
-const TRIGGER_V_TOKENS_DECREASED: String = "decreased"
-```
-
-### DEF\_SUBJECT
-
-```gdscript
-const DEF_SUBJECT: String = "subject"
-```
-
-Subject can be "self" or "target".
-* If the subject is "target", we initiate targetting from the owner card
-to ask the player to find a appropriate target
-* If the subject is "self", then the task effects the owner card
-* If not specified, we set value to null, assuming there's no subject needed.
 
 ## Property Descriptions
 
