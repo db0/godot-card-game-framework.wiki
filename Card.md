@@ -16,6 +16,12 @@ If your card node type is not Area2D, make sure you change the extends type.
 
 ## Property Descriptions
 
+### properties
+
+```gdscript
+export var properties: Dictionary = {}
+```
+
 ### scripts
 
 ```gdscript
@@ -26,9 +32,9 @@ We export this variable to the editor to allow us to add scripts to each card
 object directly instead of only via code.
 
 If this variable is set, it takes precedence over scripts
-found in CardScripts.gd
+found in `CardScriptDefinitions.gd`
 
-See CardScripts.gd for the proper format of a scripts dictionary
+See `CardScriptDefinitions.gd` for the proper format of a scripts dictionary
 
 ### is\_attachment
 
@@ -152,6 +158,15 @@ We cannot use its class reference,
 as it causes a cyclic reference error when parsing
 
 ## Method Descriptions
+
+### setup
+
+```gdscript
+func setup(cname: String) -> void
+```
+
+This function handles filling up the card's labels according to its
+card definition dictionary entry.
 
 ### set\_is\_attachment
 
@@ -471,14 +486,14 @@ Because it's sent by the SignalPropagator to all cards and they use it
 To filter.
 - signal card_flipped(card, trigger, details): Emitted whenever the card flips up/down
 - signal card_viewed(card, trigger, details): Emitted whenever the card is viewed while face-down
-- signal card_moved_to_board(card, trigger, details): 
-- signal card_moved_to_pile(card, trigger, details): 
-- signal card_moved_to_hand(card, trigger, details): 
-- signal card_token_modified(card, trigger, details): 
-- signal card_attached(card, trigger, details): 
-- signal card_unattached(card, trigger, details): 
-- signal card_attachments_modified(card, trigger, details): 
-- signal card_targeted(card, trigger, details): 
+- signal card_moved_to_board(card, trigger, details): Emited whenever the card is moved to the board
+- signal card_moved_to_pile(card, trigger, details): Emited whenever the card is moved to a pile
+- signal card_moved_to_hand(card, trigger, details): Emited whenever the card is moved to a hand
+- signal card_token_modified(card, trigger, details): Emited whenever the card's tokens are modified
+- signal card_attached(card, trigger, details): Emited whenever the card attaches to another
+- signal card_unattached(card, trigger, details): Emited whenever the card unattaches from another
+- signal card_attachments_modified(card, trigger, details): Emited whenever the card's attachments change
+- signal card_targeted(card, trigger, details): Emited whenever the card is targeted by another
 
 ## Sub\-classes
 

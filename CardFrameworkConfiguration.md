@@ -112,6 +112,12 @@ var game_rng_seed: String
 The games initial Random Number Generator seed.
 When this stays the same, the game randomness will always play the predictable.
 
+### card\_definitions
+
+```gdscript
+var card_definitions: Dictionary
+```
+
 ### signal\_propagator
 
 ```gdscript
@@ -175,6 +181,14 @@ func set_seed(_seed: String) -> void
 ```
 
 Setter for seed.
+
+### instance\_card
+
+```gdscript
+func instance_card(card_name: String) -> Card
+```
+
+Instances and returns a Card object, based on its name.
 
 ## Sub\-classes
 

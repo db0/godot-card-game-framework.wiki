@@ -72,3 +72,11 @@ func retract() -> void
 Hides the Name label.
 
 Used when the token drawer is withdrawn
+
+### get\_token\_name
+
+```gdscript
+func get_token_name() -> String
+```
+
+Returns the human-readable name of the token

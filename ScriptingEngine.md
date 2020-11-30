@@ -35,13 +35,13 @@ func run_next_script(card_owner: Card, scripts_queue: Array, trigger_card: Card,
 
 The main engine starts here.
 It receives array with all the scripts to execute,
-then turns each array element into a CardScript object and
+then turns each array element into a ScriptTask object and
 send it to the appropriate tasks.
 
 ### rotate\_card
 
 ```gdscript
-func rotate_card(script: CardScript) -> void
+func rotate_card(script: ScriptTask) -> void
 ```
 
 Task for rotating cards
@@ -52,7 +52,7 @@ Requires the following keys:
 ### flip\_card
 
 ```gdscript
-func flip_card(script: CardScript) -> void
+func flip_card(script: ScriptTask) -> void
 ```
 
 Task for flipping cards
@@ -63,7 +63,7 @@ Requires the following keys:
 ### move\_card\_to\_container
 
 ```gdscript
-func move_card_to_container(script: CardScript) -> void
+func move_card_to_container(script: ScriptTask) -> void
 ```
 
 Task for moving cards to other containers
@@ -80,7 +80,7 @@ The index position the card can be placed in, are:
 ### move\_card\_to\_board
 
 ```gdscript
-func move_card_to_board(script: CardScript) -> void
+func move_card_to_board(script: ScriptTask) -> void
 ```
 
 Task for moving card to the board
@@ -91,7 +91,7 @@ Requires the following keys:
 ### move\_card\_cont\_to\_cont
 
 ```gdscript
-func move_card_cont_to_cont(script: CardScript) -> void
+func move_card_cont_to_cont(script: ScriptTask) -> void
 ```
 
 Task for moving card from one container to another
@@ -110,7 +110,7 @@ The index position the card can be placed in, are:
 ### move\_card\_cont\_to\_board
 
 ```gdscript
-func move_card_cont_to_board(script: CardScript) -> void
+func move_card_cont_to_board(script: ScriptTask) -> void
 ```
 
 Task for playing a card to the board from a container directly.
@@ -122,7 +122,7 @@ Requires the following keys:
 ### mod\_tokens
 
 ```gdscript
-func mod_tokens(script: CardScript) -> void
+func mod_tokens(script: ScriptTask) -> void
 ```
 
 Task from modifying tokens on a card
@@ -135,7 +135,7 @@ Requires the following keys:
 ### spawn\_card
 
 ```gdscript
-func spawn_card(script: CardScript) -> void
+func spawn_card(script: ScriptTask) -> void
 ```
 
 Task from creating a new card instance on the board
@@ -147,7 +147,7 @@ Requires the following keys:
 ### shuffle\_container
 
 ```gdscript
-func shuffle_container(script: CardScript) -> void
+func shuffle_container(script: ScriptTask) -> void
 ```
 
 Task from shuffling a CardContainer
@@ -158,7 +158,7 @@ Requires the following keys:
 ### attach\_to\_card
 
 ```gdscript
-func attach_to_card(script: CardScript) -> void
+func attach_to_card(script: ScriptTask) -> void
 ```
 
 Task from making the owner card an attachment to another card
@@ -166,7 +166,7 @@ Task from making the owner card an attachment to another card
 ### host\_card
 
 ```gdscript
-func host_card(script: CardScript) -> void
+func host_card(script: ScriptTask) -> void
 ```
 
 Task for attaching another card to the owner

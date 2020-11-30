@@ -15,7 +15,7 @@ The definition happens via object name
 ### custom\_script
 
 ```gdscript
-func custom_script(script: CardScript) -> void
+func custom_script(script: ScriptTask) -> void
 ```
 
 This fuction executes custom scripts
