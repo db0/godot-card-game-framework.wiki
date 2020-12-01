@@ -221,7 +221,7 @@ Filter used for checking against TRIGGER_NEW_TOKEN_VALUE
 const FILTER_TOKEN_DIFFERENCE: String = "filter_token_difference"
 ```
 
-Filter compared against
+  Filter compared against
 * TRIGGER_V_TOKENS_INCREASED
 * TRIGGER_V_TOKENS_DECREASED
 
