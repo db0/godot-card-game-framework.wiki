@@ -37,6 +37,19 @@ Used when a script is using the [ScriptingEngine](ScriptingEngine) spawn_card()
 
 This is the path to the card template scene to use for this card
 
+### DEF\_COMMON\_TARGET\_REQUEST
+
+```gdscript
+const DEF_COMMON_TARGET_REQUEST: String = "common_target_request"
+```
+
+Used when targeting is required.
+* If set to false, then it will reset the targetting, and any
+future scripts which require targetting will have to acquire a new
+target
+* If set to true (default), following tasks
+requiring target, will use the previously selected one.
+
 ### DEF\_DEGREES
 
 ```gdscript
@@ -119,19 +132,6 @@ Subject can be "self" or "target".
 to ask the player to find a appropriate target
 * If the subject is "self", then the task effects the owner card
 * If not specified, we set value to null, assuming there's no subject needed.
-
-### DEF\_TARGET\_REQUEST
-
-```gdscript
-const DEF_TARGET_REQUEST: String = "common_target_request"
-```
-
-Used when targeting is required.
-* If set to false, then it will reset the targetting, and any
-future scripts which require targetting will have to acquire a new
-target
-* If set to true (default), following tasks
-requiring target, will use the previously selected one.
 
 ### DEF\_TOKEN\_MODIFICATION
 
