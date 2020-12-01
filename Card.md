@@ -16,76 +16,6 @@ If your card node type is not Area2D, make sure you change the extends type.
 
 ## Constants Descriptions
 
-### REORGANIZING
-
-```gdscript
-const REORGANIZING: int = 3
-```
-
-4
-
-### MOVING\_TO\_CONTAINER
-
-```gdscript
-const MOVING_TO_CONTAINER: int = 2
-```
-
-3
-
-### DROPPING\_TO\_BOARD
-
-```gdscript
-const DROPPING_TO_BOARD: int = 6
-```
-
-7
-
-### ON\_PLAY\_BOARD
-
-```gdscript
-const ON_PLAY_BOARD: int = 7
-```
-
-8
-
-### IN\_HAND
-
-```gdscript
-const IN_HAND: int = 0
-```
-
-1
-
-### FOCUSED\_ON\_BOARD
-
-```gdscript
-const FOCUSED_ON_BOARD: int = 8
-```
-
-9
-
-### IN\_POPUP
-
-```gdscript
-const IN_POPUP: int = 11
-```
-
-12
-
-### FOCUSED\_IN\_POPUP
-
-```gdscript
-const FOCUSED_IN_POPUP: int = 12
-```
-
-13
-
-### VIEWPORT\_FOCUS
-
-```gdscript
-const VIEWPORT_FOCUS: int = 13
-```
-
 ### DRAGGED
 
 ```gdscript
@@ -93,14 +23,6 @@ const DRAGGED: int = 5
 ```
 
 6
-
-### PUSHED\_ASIDE
-
-```gdscript
-const PUSHED_ASIDE: int = 4
-```
-
-5
 
 ### DROPPING\_INTO\_PILE
 
@@ -110,6 +32,14 @@ const DROPPING_INTO_PILE: int = 9
 
 10
 
+### DROPPING\_TO\_BOARD
+
+```gdscript
+const DROPPING_TO_BOARD: int = 6
+```
+
+7
+
 ### FOCUSED\_IN\_HAND
 
 ```gdscript
@@ -118,6 +48,30 @@ const FOCUSED_IN_HAND: int = 1
 
 2
 
+### FOCUSED\_IN\_POPUP
+
+```gdscript
+const FOCUSED_IN_POPUP: int = 12
+```
+
+13
+
+### FOCUSED\_ON\_BOARD
+
+```gdscript
+const FOCUSED_ON_BOARD: int = 8
+```
+
+9
+
+### IN\_HAND
+
+```gdscript
+const IN_HAND: int = 0
+```
+
+1
+
 ### IN\_PILE
 
 ```gdscript
@@ -125,6 +79,52 @@ const IN_PILE: int = 10
 ```
 
 11
+
+### IN\_POPUP
+
+```gdscript
+const IN_POPUP: int = 11
+```
+
+12
+
+### MOVING\_TO\_CONTAINER
+
+```gdscript
+const MOVING_TO_CONTAINER: int = 2
+```
+
+3
+
+### ON\_PLAY\_BOARD
+
+```gdscript
+const ON_PLAY_BOARD: int = 7
+```
+
+8
+
+### PUSHED\_ASIDE
+
+```gdscript
+const PUSHED_ASIDE: int = 4
+```
+
+5
+
+### REORGANIZING
+
+```gdscript
+const REORGANIZING: int = 3
+```
+
+4
+
+### VIEWPORT\_FOCUS
+
+```gdscript
+const VIEWPORT_FOCUS: int = 13
+```
 
 ## Property Descriptions
 

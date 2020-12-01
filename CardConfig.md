@@ -11,14 +11,23 @@ used during Card `setup()`
 
 ## Constants Descriptions
 
-### SCENE\_PROPERTY
+### META
 
 ```gdscript
-const SCENE_PROPERTY: String = "Type"
+const META: Array = ["_template"]
 ```
 
-This property matches the name of the scene which is used as a template
-For this card.
+Properties which are not visible on the card front, but are nevertheless
+needed for the game in some way.
+
+### PROPERTIES\_ARRAYS
+
+```gdscript
+const PROPERTIES_ARRAYS: Array = ["Tags"]
+```
+
+Properties provided in a list which are converted into a list for the
+label, using the array_join() method
 
 ### PROPERTIES\_NUMBERS
 
@@ -36,20 +45,11 @@ const PROPERTIES_STRINGS: Array = ["Type","Requirements","Abilities"]
 
 Properties which are placed as they are in appropriate labels
 
-### PROPERTIES\_ARRAYS
+### SCENE\_PROPERTY
 
 ```gdscript
-const PROPERTIES_ARRAYS: Array = ["Tags"]
+const SCENE_PROPERTY: String = "Type"
 ```
 
-Properties provided in a list which are converted into a list for the
-label, using the array_join() method
-
-### META
-
-```gdscript
-const META: Array = ["_template"]
-```
-
-Properties which are not visible on the card front, but are nevertheless
-needed for the game in some way.
+This property matches the name of the scene which is used as a template
+For this card.

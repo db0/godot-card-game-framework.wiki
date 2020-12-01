@@ -12,21 +12,6 @@ Add it to your autoloads with the name 'cfc'
 
 ## Enumerations
 
-### TOKENS\_MAP
-
-```gdscript
-const TOKENS_MAP: Dictionary = {"bio":"green.svg","blood":"red.svg","gold coin":"yellow.svg","industry":"grey.svg","magic":"purple.svg","plasma":"blue.svg","tech":"blue.svg","void":"black.svg"}
-```
-
-This dictionary contains your defined tokens for cards
-
-The key is the name of the token as it will appear in your scene and labels
-
-The value is the filename which contains your token image. The full path will
-be constructed using the token_assets_path variable
-
-This allows us to reuse a token image for more than 1 token type
-
 ### FocusStyle
 
 ```gdscript
@@ -38,59 +23,19 @@ The focus style used by the engine
 * VIEWPORT means that a larger version of the card appears when mousing over it
 * BOTH means SCALED + VIEWPORT
 
-### NODES\_MAP
-
-```gdscript
-const NODES_MAP: Dictionary = {"board":"Board","deck":"Board/Deck","discard":"Board/DiscardPile","hand":"Board/Hand"}
-```
-
-The below vars predefine the position in your node structure
-to reach the nodes relevant to the cards.
-
-Adapt this according to your node structure. Do not prepent /root in front,
-as this is assumed.
-
-Optimally this should be moved to its own reference class and set in the autoloader
-
 ## Constants Descriptions
 
-### HOST\_HOVER\_COLOUR
+### ARRAY\_PROPERTY\_JOIN
 
 ```gdscript
-const HOST_HOVER_COLOUR: Color = "1,0.8,0,1"
+const ARRAY_PROPERTY_JOIN: String = " - "
 ```
 
-The colour to use when hovering over a card with an attachment to signify
-a valid host.
+This is used when filling in card property labels in Card.setup()
+when the property is an array, the label will still display it as a string
+but will have to join its elements somehow.
 
-We multiply it a bit to make it as bright as FOCUS_HOVER_COLOUR
-for the glow effect.
-
-Reduce the multiplier to reduce glow effect or stop it altogether
-
-### TARGETTING\_ARROW\_COLOUR
-
-```gdscript
-const TARGETTING_ARROW_COLOUR: Color = "0,0.52,1.3,1.3"
-```
-
-The colour to use when hovering over a card with an targetting arrow
-to signify a valid target
-
-We are using the same colour as the TARGET_HOVER_COLOUR since they
-they match purpose
-
-You can change the colour to something else if  you want however
-
-### NEIGHBOUR\_PUSH
-
-```gdscript
-const NEIGHBOUR_PUSH: float = 0.75
-```
-
-The amount of distance neighboring cards are pushed during card focus
-
-It's based on the card width. Bigger percentage means larger push.
+The below const defines what string to put between these elements.
 
 ### ATTACHMENT\_OFFSET
 
@@ -106,59 +51,6 @@ This is a multiplier of the card size.
 Put a negative number here if you want attachments to offset
 towards the top of the host.
 
-### ARRAY\_PROPERTY\_JOIN
-
-```gdscript
-const ARRAY_PROPERTY_JOIN: String = " - "
-```
-
-This is used when filling in card property labels in Card.setup()
-when the property is an array, the label will still display it as a string
-but will have to join its elements somehow.
-
-The below const defines what string to put between these elements.
-
-### FOCUS\_HOVER\_COLOUR
-
-```gdscript
-const FOCUS_HOVER_COLOUR: Color = "1,1,1,1"
-```
-
-The colour to use when hovering over a card.
-
-Reduce the multiplier to reduce glow effect or stop it altogether
-
-### TARGET\_HOVER\_COLOUR
-
-```gdscript
-const TARGETTING_ARROW_COLOUR: Color = "0,0.52,1.3,1.3"
-```
-
-The colour to use when hovering over a card with an targetting arrow
-to signify a valid target
-
-We are using the same colour as the TARGET_HOVER_COLOUR since they
-they match purpose
-
-You can change the colour to something else if  you want however
-
-### PLAY\_AREA\_SCALE
-
-```gdscript
-const PLAY_AREA_SCALE: Vector2 = "(0.8, 0.8)"
-```
-
-The scale of the card while on the play area
-
-### TOKEN\_ASSETS\_PATH
-
-```gdscript
-const TOKEN_ASSETS_PATH: String = "res://assets/tokens/"
-```
-
-This specifies the location of your token images.
-Tokens are always going to be seeked at this location
-
 ### BOTTOM\_MARGIN\_MULTIPLIER
 
 ```gdscript
@@ -170,6 +62,114 @@ The margin towards the bottom of the viewport on which to draw the cards.
 More than 0 and the card will appear hidden under the display area.
 
 Less than 0 and it will float higher than the bottom of the viewport
+
+### FOCUS\_HOVER\_COLOUR
+
+```gdscript
+const FOCUS_HOVER_COLOUR: Color = "1,1,1,1"
+```
+
+The colour to use when hovering over a card.
+
+Reduce the multiplier to reduce glow effect or stop it altogether
+
+### HOST\_HOVER\_COLOUR
+
+```gdscript
+const HOST_HOVER_COLOUR: Color = "1,0.8,0,1"
+```
+
+The colour to use when hovering over a card with an attachment to signify
+a valid host.
+
+We multiply it a bit to make it as bright as FOCUS_HOVER_COLOUR
+for the glow effect.
+
+Reduce the multiplier to reduce glow effect or stop it altogether
+
+### NEIGHBOUR\_PUSH
+
+```gdscript
+const NEIGHBOUR_PUSH: float = 0.75
+```
+
+The amount of distance neighboring cards are pushed during card focus
+
+It's based on the card width. Bigger percentage means larger push.
+
+### NODES\_MAP
+
+```gdscript
+const NODES_MAP: Dictionary = {"board":"Board","deck":"Board/Deck","discard":"Board/DiscardPile","hand":"Board/Hand"}
+```
+
+The below vars predefine the position in your node structure
+to reach the nodes relevant to the cards.
+
+Adapt this according to your node structure. Do not prepent /root in front,
+as this is assumed.
+
+Optimally this should be moved to its own reference class and set in the autoloader
+
+### PLAY\_AREA\_SCALE
+
+```gdscript
+const PLAY_AREA_SCALE: Vector2 = "(0.8, 0.8)"
+```
+
+The scale of the card while on the play area
+
+### TARGETTING\_ARROW\_COLOUR
+
+```gdscript
+const TARGET_HOVER_COLOUR: Color = "0,0.52,1.3,1.3"
+```
+
+The colour to use when hovering over a card with an targetting arrow
+to signify a valid target
+
+We are using the same colour as the TARGET_HOVER_COLOUR since they
+they match purpose
+
+You can change the colour to something else if  you want however
+
+### TARGET\_HOVER\_COLOUR
+
+```gdscript
+const TARGET_HOVER_COLOUR: Color = "0,0.52,1.3,1.3"
+```
+
+The colour to use when hovering over a card with an targetting arrow
+to signify a valid target
+
+We are using the same colour as the TARGET_HOVER_COLOUR since they
+they match purpose
+
+You can change the colour to something else if  you want however
+
+### TOKENS\_MAP
+
+```gdscript
+const TOKENS_MAP: Dictionary = {"bio":"green.svg","blood":"red.svg","gold coin":"yellow.svg","industry":"grey.svg","magic":"purple.svg","plasma":"blue.svg","tech":"blue.svg","void":"black.svg"}
+```
+
+This dictionary contains your defined tokens for cards
+
+The key is the name of the token as it will appear in your scene and labels
+
+The value is the filename which contains your token image. The full path will
+be constructed using the token_assets_path variable
+
+This allows us to reuse a token image for more than 1 token type
+
+### TOKEN\_ASSETS\_PATH
+
+```gdscript
+const TOKEN_ASSETS_PATH: String = "res://assets/tokens/"
+```
+
+This specifies the location of your token images.
+Tokens are always going to be seeked at this location
 
 ### hand\_names
 
