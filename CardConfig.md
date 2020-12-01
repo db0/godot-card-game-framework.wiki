@@ -26,8 +26,8 @@ needed for the game in some way.
 const PROPERTIES_ARRAYS: Array = ["Tags"]
 ```
 
-Properties provided in a list which are converted into a list for the
-label, using the array_join() method
+Properties provided in a list which are converted into a string for the
+label text, using the array_join() method
 
 ### PROPERTIES\_NUMBERS
 
@@ -51,5 +51,5 @@ Properties which are placed as they are in appropriate labels
 const SCENE_PROPERTY: String = "Type"
 ```
 
-This property matches the name of the scene which is used as a template
-For this card.
+This property matches the name of the scene file (without the .tcsn file)
+which is used as a template For this card.
