@@ -6,7 +6,7 @@
 
 ## Description
 
-A type of CardContainer that stores its Card objects without full visibility
+A type of [CardContainer](CardContainer) that stores its Card objects with full visibility
 to the player and provides methods for adding new ones and reorganizing them
 
 ## Constants Descriptions
@@ -45,6 +45,6 @@ Visibly shuffles all cards in hand
 func draw_card(pile: Pile) -> Card
 ```
 
-Takes the top card from the specified CardContainer
+Takes the top card from the specified [CardContainer](CardContainer)
 and adds it to this node
 Returns a card object drawn

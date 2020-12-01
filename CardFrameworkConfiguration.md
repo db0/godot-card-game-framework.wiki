@@ -31,7 +31,7 @@ The focus style used by the engine
 const ARRAY_PROPERTY_JOIN: String = " - "
 ```
 
-This is used when filling in card property labels in Card.setup()
+This is used when filling in card property labels in [Card](Card).setup()
 when the property is an array, the label will still display it as a string
 but will have to join its elements somehow.
 
@@ -109,7 +109,8 @@ to reach the nodes relevant to the cards.
 Adapt this according to your node structure. Do not prepent /root in front,
 as this is assumed.
 
-Optimally this should be moved to its own reference class and set in the autoloader
+Optimally this should be moved to its own reference class
+and set in the autoloader
 
 ### PLAY\_AREA\_SCALE
 
@@ -117,12 +118,12 @@ Optimally this should be moved to its own reference class and set in the autoloa
 const PLAY_AREA_SCALE: Vector2 = "(0.8, 0.8)"
 ```
 
-The scale of the card while on the play area
+The scale of a card while on the play area
 
 ### TARGETTING\_ARROW\_COLOUR
 
 ```gdscript
-const TARGET_HOVER_COLOUR: Color = "0,0.52,1.3,1.3"
+const TARGETTING_ARROW_COLOUR: Color = "0,0.52,1.3,1.3"
 ```
 
 The colour to use when hovering over a card with an targetting arrow
@@ -136,7 +137,7 @@ You can change the colour to something else if  you want however
 ### TARGET\_HOVER\_COLOUR
 
 ```gdscript
-const TARGET_HOVER_COLOUR: Color = "0,0.52,1.3,1.3"
+const TARGETTING_ARROW_COLOUR: Color = "0,0.52,1.3,1.3"
 ```
 
 The colour to use when hovering over a card with an targetting arrow

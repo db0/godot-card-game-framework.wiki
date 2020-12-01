@@ -6,7 +6,7 @@
 
 ## Description
 
-A type of CardContainer that stores its Card objects without visibility
+A type of [CardContainer](CardContainer) objects optional visibility
 to the player and provides methods for retrieving and viewing them
 
 ## Property Descriptions
@@ -38,6 +38,8 @@ func add_child(node, _legible_unique_name = false) -> void
 
 Overrides the built-in add_child() method,
 To make sure the control node is set to be the last one among siblings.
+This way the control node intercepts any inputs.
+
 Also checks if the popup window is currently open, and puts the card
 directly there in that case.
 
@@ -62,7 +64,7 @@ to make sure the $Control node is always drawn on top of Card nodes
 func get_all_cards(scanViewPopup: bool = true) -> Array
 ```
 
-Overrides CardContainer function to include cards in the popup window
+Overrides [CardContainer](CardContainer) function to include cards in the popup window
 Returns an array with all children nodes which are of Card class
 
 ### get\_top\_card
@@ -71,7 +73,7 @@ Returns an array with all children nodes which are of Card class
 func get_top_card() -> Card
 ```
 
-Return the top a Card object from the pile.
+Return the top a [Card](Card) object from the pile.
 
 ### get\_bottom\_card
 
@@ -79,7 +81,7 @@ Return the top a Card object from the pile.
 func get_bottom_card() -> Card
 ```
 
-Teturn the bottom Card object from the pile.
+Teturn the bottom [Card](Card) object from the pile.
 
 ### get\_stack\_position
 
@@ -93,4 +95,4 @@ func get_stack_position(card: Card) -> Vector2
 func shuffle_cards() -> void
 ```
 
-Randomly rearranges the order of the Card nodes.
+Randomly rearranges the order of the [Card](Card) nodes.

@@ -6,7 +6,9 @@
 
 ## Description
 
-Holds Card objects for the player to manipulate
+Mean to serve as the main play area for [Card](Card) objects.
+
+It functions almost like a [CardContainer](CardContainer).
 
 ## Method Descriptions
 

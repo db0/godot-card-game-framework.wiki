@@ -6,6 +6,9 @@
 
 ## Description
 
+The CardContainer is meant to have [Card](Card) objects as children nodes
+and arrange their indexing and visibility
+
 ## Property Descriptions
 
 ### manipulation\_buttons
