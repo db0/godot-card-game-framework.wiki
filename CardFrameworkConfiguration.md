@@ -123,7 +123,7 @@ The scale of a card while on the play area
 ### TARGETTING\_ARROW\_COLOUR
 
 ```gdscript
-const TARGETTING_ARROW_COLOUR: Color = "0,0.52,1.3,1.3"
+const TARGET_HOVER_COLOUR: Color = "0,0.52,1.3,1.3"
 ```
 
 The colour to use when hovering over a card with an targetting arrow
@@ -137,7 +137,7 @@ You can change the colour to something else if  you want however
 ### TARGET\_HOVER\_COLOUR
 
 ```gdscript
-const TARGETTING_ARROW_COLOUR: Color = "0,0.52,1.3,1.3"
+const TARGET_HOVER_COLOUR: Color = "0,0.52,1.3,1.3"
 ```
 
 The colour to use when hovering over a card with an targetting arrow
@@ -331,7 +331,7 @@ Instances and returns a Card object, based on its name.
 ### known\_card\_signals
 
 ```gdscript
-const known_card_signals: Array = ["card_rotated","card_flipped","card_viewed","card_moved_to_board","card_moved_to_pile","card_moved_to_hand","card_token_modified","card_attached","card_unattached","card_attachments_modified","card_targeted"]
+const known_card_signals: Array = ["card_rotated","card_flipped","card_viewed","card_moved_to_board","card_moved_to_pile","card_moved_to_hand","card_token_modified","card_attached","card_unattached","card_targeted"]
 ```
 
 The working signals cards might send depending on their status changes

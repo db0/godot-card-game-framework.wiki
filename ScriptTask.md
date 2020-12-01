@@ -14,160 +14,6 @@ the required objects in the game
 
 ## Constants Descriptions
 
-### DEF\_BOARD\_POSITION
-
-```gdscript
-const DEF_BOARD_POSITION: String = "board_position"
-```
-
-Used when a script is using one of the following [ScriptingEngine](ScriptingEngine) methods
-* move_card_to_board()
-* move_card_cont_to_board()
-
-If Vector2(-1,-1) is specified, it uses the mouse position
-which obviously not good for scripts
-
-### DEF\_CARD\_SCENE
-
-```gdscript
-const DEF_CARD_SCENE: String = "card_scene"
-```
-
-Used when a script is using the [ScriptingEngine](ScriptingEngine) spawn_card()
-
-This is the path to the card template scene to use for this card
-
-### DEF\_COMMON\_TARGET\_REQUEST
-
-```gdscript
-const DEF_COMMON_TARGET_REQUEST: String = "common_target_request"
-```
-
-Used when targeting is required.
-* If set to false, then it will reset the targetting, and any
-future scripts which require targetting will have to acquire a new
-target
-* If set to true (default), following tasks
-requiring target, will use the previously selected one.
-
-### DEF\_DEGREES
-
-```gdscript
-const DEF_DEGREES: String = "degrees"
-```
-
-Used when a script is using the [ScriptingEngine](ScriptingEngine) rotate_card()
-
-These are the degress in multiples of 90, that the subject will be rotated.
-
-### DEF\_DEST\_CONTAINER
-
-```gdscript
-const DEF_DEST_CONTAINER: String = "dest_container"
-```
-
-Used when a script is using one of the following [ScriptingEngine](ScriptingEngine) methods
-* move_card_to_container()
-* move_card_cont_to_cont()
-* shuffle_container()
-
-Specifies the destination container to manipulate
-
-### DEF\_DEST\_INDEX
-
-```gdscript
-const DEF_DEST_INDEX: String = "dest_index"
-```
-
-Used when placing a card inside a [CardContainer](CardContainer)
-in one of the follwing [ScriptingEngine](ScriptingEngine) tasks
-* move_card_to_container()
-* move_card_cont_to_cont()
-
-When -1 is defined, it is placed on the last position
-
-### DEF\_PILE\_INDEX
-
-```gdscript
-const DEF_PILE_INDEX: String = "pile_index"
-```
-
-Used when we're seeking a card inside a [CardContainer](CardContainer)
-in one of the following [ScriptingEngine](ScriptingEngine) methods
-* move_card_cont_to_board()
-* move_card_cont_to_cont()
-
-Default is to seek card at index 0
-
-### DEF\_SET\_FACEUP
-
-```gdscript
-const DEF_SET_FACEUP: String = "set_faceup"
-```
-
-Used when a script is using the [ScriptingEngine](ScriptingEngine) flip_card()
-* true: The card will be set face-up
-* false: The card will be set face-down
-
-### DEF\_SRC\_CONTAINER
-
-```gdscript
-const DEF_SRC_CONTAINER: String = "src_container"
-```
-
-Used when a script is using one of the following [ScriptingEngine](ScriptingEngine) methods
-* move_card_cont_to_cont()
-* move_card_cont_to_board()
-
-Specifies the source container to pick the card from
-
-### DEF\_SUBJECT
-
-```gdscript
-const DEF_SUBJECT: String = "subject"
-```
-
-Subject can be "self" or "target".
-* If the subject is "target", we initiate targetting from the owner card
-to ask the player to find a appropriate target
-* If the subject is "self", then the task effects the owner card
-* If not specified, we set value to null, assuming there's no subject needed.
-
-### DEF\_TOKEN\_MODIFICATION
-
-```gdscript
-const DEF_TOKEN_MODIFICATION: String = "modification"
-```
-
-Used when a script is using the [ScriptingEngine](ScriptingEngine) mod_tokens()
-
-It specifies the amount we're setting/modifying
-or setting it to the exact one
-
-### DEF\_TOKEN\_SET\_TO\_MOD
-
-```gdscript
-const DEF_TOKEN_SET_TO_MOD: String = "set_to_mod"
-```
-
-Used when a script is using the [ScriptingEngine](ScriptingEngine) mod_tokens()
-
-It specifies if we're modifying the existing amount
-or setting it to the exact one
-
-### DEF\_TRIGGER
-
-```gdscript
-const DEF_TRIGGER: String = "trigger"
-```
-
-Used when a script is triggered by a signal.
-
-Limits the execution depending on the triggering card. Options are:
-* "self": Triggering card has to be the owner of the script
-* "another": Triggering card has to not be the owner of the script
-* "any" (default): Will execute regardless of the triggering card.
-
 ### FILTER\_DEGREES
 
 ```gdscript
@@ -237,6 +83,170 @@ const FILTER_TOKEN_NAME: String = "filter_token_name"
 ```
 
 Filter used for checking against TRIGGER_TOKEN_NAME
+
+### KEY\_BOARD\_POSITION
+
+```gdscript
+const KEY_BOARD_POSITION: String = "board_position"
+```
+
+Used when a script is using one of the following [ScriptingEngine](ScriptingEngine) methods
+* move_card_to_board()
+* move_card_cont_to_board()
+
+If Vector2(-1,-1) is specified, it uses the mouse position
+which obviously not good for scripts
+
+### KEY\_CARD\_SCENE
+
+```gdscript
+const KEY_CARD_SCENE: String = "card_scene"
+```
+
+Used when a script is using the [ScriptingEngine](ScriptingEngine) spawn_card()
+
+This is the path to the card template scene to use for this card
+
+### KEY\_COMMON\_TARGET\_REQUEST
+
+```gdscript
+const KEY_COMMON_TARGET_REQUEST: String = "common_target_request"
+```
+
+Used when targeting is required.
+* If set to false, then it will reset the targetting, and any
+future scripts which require targetting will have to acquire a new
+target
+* If set to true (default), following tasks
+requiring target, will use the previously selected one.
+
+### KEY\_DEGREES
+
+```gdscript
+const KEY_DEGREES: String = "degrees"
+```
+
+Used when a script is using the [ScriptingEngine](ScriptingEngine) rotate_card()
+
+These are the degress in multiples of 90, that the subject will be rotated.
+
+### KEY\_DEST\_CONTAINER
+
+```gdscript
+const KEY_DEST_CONTAINER: String = "dest_container"
+```
+
+Used when a script is using one of the following [ScriptingEngine](ScriptingEngine) methods
+* move_card_to_container()
+* move_card_cont_to_cont()
+* shuffle_container()
+
+Specifies the destination container to manipulate
+
+### KEY\_DEST\_INDEX
+
+```gdscript
+const KEY_DEST_INDEX: String = "dest_index"
+```
+
+Used when placing a card inside a [CardContainer](CardContainer)
+in one of the follwing [ScriptingEngine](ScriptingEngine) tasks
+* move_card_to_container()
+* move_card_cont_to_cont()
+
+When -1 is defined, it is placed on the last position
+
+### KEY\_PILE\_INDEX
+
+```gdscript
+const KEY_PILE_INDEX: String = "pile_index"
+```
+
+Used when we're seeking a card inside a [CardContainer](CardContainer)
+in one of the following [ScriptingEngine](ScriptingEngine) methods
+* move_card_cont_to_board()
+* move_card_cont_to_cont()
+
+Default is to seek card at index 0
+
+### KEY\_SET\_FACEUP
+
+```gdscript
+const KEY_SET_FACEUP: String = "set_faceup"
+```
+
+Used when a script is using the [ScriptingEngine](ScriptingEngine) flip_card(). Values are:
+* true: The card will be set face-up
+* false: The card will be set face-down
+
+### KEY\_SRC\_CONTAINER
+
+```gdscript
+const KEY_SRC_CONTAINER: String = "src_container"
+```
+
+Used when a script is using one of the following [ScriptingEngine](ScriptingEngine) methods
+* move_card_cont_to_cont()
+* move_card_cont_to_board()
+
+Specifies the source container to pick the card from
+
+### KEY\_SUBJECT
+
+```gdscript
+const KEY_SUBJECT: String = "subject"
+```
+
+Subject can be "self" or "target".
+* If the subject is "target", we initiate targetting from the owner card
+to ask the player to find a appropriate target
+* If the subject is "self", then the task effects the owner card
+* If not specified, we set value to null, assuming there's no subject needed.
+
+### KEY\_TOKEN\_MODIFICATION
+
+```gdscript
+const KEY_TOKEN_MODIFICATION: String = "modification"
+```
+
+Used when a script is using the [ScriptingEngine](ScriptingEngine) mod_tokens()
+
+It specifies the amount we're setting/modifying
+or setting it to the exact one
+
+### KEY\_TOKEN\_NAME
+
+```gdscript
+const KEY_TOKEN_NAME: String = "token_name"
+```
+
+Used when a script is using the [ScriptingEngine](ScriptingEngine) mod_tokens()
+
+It specifies the name of the token we're modifying
+
+### KEY\_TOKEN\_SET\_TO\_MOD
+
+```gdscript
+const KEY_TOKEN_SET_TO_MOD: String = "set_to_mod"
+```
+
+Used when a script is using the [ScriptingEngine](ScriptingEngine) mod_tokens()
+
+It specifies if we're modifying the existing amount
+or setting it to the exact one
+
+### KEY\_TRIGGER
+
+```gdscript
+const KEY_TRIGGER: String = "trigger"
+```
+
+Used when a script is triggered by a signal.
+
+Limits the execution depending on the triggering card. Value options are:
+* "self": Triggering card has to be the owner of the script
+* "another": Triggering card has to not be the owner of the script
+* "any" (default): Will execute regardless of the triggering card.
 
 ### TRIGGER\_DEGREES
 
