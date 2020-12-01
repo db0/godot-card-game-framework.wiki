@@ -23,6 +23,7 @@ const DEF_BOARD_POSITION: String = "board_position"
 Used when a script is using one of the following [ScriptingEngine](ScriptingEngine) methods
 * move_card_to_board()
 * move_card_cont_to_board()
+
 If Vector2(-1,-1) is specified, it uses the mouse position
 which obviously not good for scripts
 
@@ -56,6 +57,7 @@ Used when a script is using one of the following [ScriptingEngine](ScriptingEngi
 * move_card_to_container()
 * move_card_cont_to_cont()
 * shuffle_container()
+
 Specifies the destination container to manipulate
 
 ### DEF\_DEST\_INDEX
@@ -68,6 +70,7 @@ Used when placing a card inside a [CardContainer](CardContainer)
 in one of the follwing [ScriptingEngine](ScriptingEngine) tasks
 * move_card_to_container()
 * move_card_cont_to_cont()
+
 When -1 is defined, it is placed on the last position
 
 ### DEF\_PILE\_INDEX
@@ -80,6 +83,7 @@ Used when we're seeking a card inside a [CardContainer](CardContainer)
 in one of the following [ScriptingEngine](ScriptingEngine) methods
 * move_card_cont_to_board()
 * move_card_cont_to_cont()
+
 Default is to seek card at index 0
 
 ### DEF\_SET\_FACEUP
@@ -101,6 +105,7 @@ const DEF_SRC_CONTAINER: String = "src_container"
 Used when a script is using one of the following [ScriptingEngine](ScriptingEngine) methods
 * move_card_cont_to_cont()
 * move_card_cont_to_board()
+
 Specifies the source container to pick the card from
 
 ### DEF\_SUBJECT
