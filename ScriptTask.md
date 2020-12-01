@@ -20,7 +20,7 @@ the required objects in the game
 const DEF_BOARD_POSITION: String = "board_position"
 ```
 
-Used when a script is using one of the following tasks (See `[ScriptingEngine](ScriptingEngine)`)
+Used when a script is using one of the following tasks (See [ScriptingEngine](ScriptingEngine))
 * move_card_to_board
 * move_card_cont_to_board
 If Vector2(-1,-1) is specified, it uses the mouse position
@@ -32,7 +32,7 @@ which obviously not good for scripts
 const DEF_CARD_SCENE: String = "card_scene"
 ```
 
-Used when a script is using the spawn_card task (See `[ScriptingEngine](ScriptingEngine)`)
+Used when a script is using the spawn_card task (See [ScriptingEngine](ScriptingEngine))
 
 This is the path to the card template scene to use for this card
 
@@ -42,7 +42,7 @@ This is the path to the card template scene to use for this card
 const DEF_DEGREES: String = "degrees"
 ```
 
-Used when a script is using the rotate_card task (See `[ScriptingEngine](ScriptingEngine)`)
+Used when a script is using the rotate_card task (See [ScriptingEngine](ScriptingEngine))
 
 These are the degress in multiples of 90, that the subject will be rotated.
 
@@ -52,7 +52,7 @@ These are the degress in multiples of 90, that the subject will be rotated.
 const DEF_DEST_CONTAINER: String = "dest_container"
 ```
 
-Used when a script is using one of the following tasks (See `[ScriptingEngine](ScriptingEngine)`)
+Used when a script is using one of the following tasks (See [ScriptingEngine](ScriptingEngine))
 * move_card_to_container
 * move_card_cont_to_cont
 * shuffle_container
@@ -65,7 +65,7 @@ const DEF_DEST_INDEX: String = "dest_index"
 ```
 
 Used when placing a card inside a CardContainer
-in one of the follwing tasks (See `[ScriptingEngine](ScriptingEngine)`)
+in one of the follwing tasks (See [ScriptingEngine](ScriptingEngine))
 * move_card_to_container
 * move_card_cont_to_cont
 When -1 is defined, it is placed on the last position
@@ -77,7 +77,7 @@ const DEF_PILE_INDEX: String = "pile_index"
 ```
 
 Used when we're seeking a card inside a CardContainer
-in one of the follwing tasks (See `[ScriptingEngine](ScriptingEngine)`)
+in one of the follwing tasks (See [ScriptingEngine](ScriptingEngine))
 * move_card_cont_to_board
 * move_card_cont_to_cont
 Default is to seek card at index 0
@@ -88,7 +88,7 @@ Default is to seek card at index 0
 const DEF_SET_FACEUP: String = "set_faceup"
 ```
 
-Used when a script is using the flip_card task (See `[ScriptingEngine](ScriptingEngine)`)
+Used when a script is using the flip_card task (See [ScriptingEngine](ScriptingEngine))
 * true: The card will be set face-up
 * false: The card will be set face-down
 
@@ -98,7 +98,7 @@ Used when a script is using the flip_card task (See `[ScriptingEngine](Scripting
 const DEF_SRC_CONTAINER: String = "src_container"
 ```
 
-Used when a script is using one of the follwing tasks (See `[ScriptingEngine](ScriptingEngine)`)
+Used when a script is using one of the follwing tasks (See [ScriptingEngine](ScriptingEngine))
 * move_card_cont_to_cont
 * move_card_cont_to_board
 Specifies the source container to pick the card from
@@ -134,7 +134,7 @@ requiring target, will use the previous one.
 const DEF_TOKEN_MODIFICATION: String = "modification"
 ```
 
-Used when a script is using the mod_tokens task (See `[ScriptingEngine](ScriptingEngine)`)
+Used when a script is using the mod_tokens task (See [ScriptingEngine](ScriptingEngine))
 
 It specifies the amount we're setting/modifying
 or setting it to the exact one
@@ -145,7 +145,7 @@ or setting it to the exact one
 const DEF_TOKEN_SET_TO_MOD: String = "set_to_mod"
 ```
 
-Used when a script is using the mod_tokens task (See `[ScriptingEngine](ScriptingEngine)`)
+Used when a script is using the mod_tokens task (See [ScriptingEngine](ScriptingEngine))
 
 It specifies if we're modifying the existing amount
 or setting it to the exact one
