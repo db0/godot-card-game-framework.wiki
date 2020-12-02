@@ -162,13 +162,13 @@ When -1 is defined, it is placed on the last position
 const KEY_IS_COST: String = "is_cost"
 ```
 
-This key is used to task a script as being a cost requirements befire the
-rest of the tasks can execute.
+This key is used to mark a task as being a cost requirement before the
+rest of the defined tasks can execute.
 
 If any tasks marked as costs will not be able to fulfil, then the whole
 script is not executed.
 
-The following tasks support being set as costs:
+Currently the following tasks support being set as costs:
 * rotate_card
 * flip_card
 * mod_tokens
