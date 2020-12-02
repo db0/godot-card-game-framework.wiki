@@ -128,6 +128,12 @@ const VIEWPORT_FOCUS: int = 13
 
 ## Property Descriptions
 
+### scripting\_engine
+
+```gdscript
+var scripting_engine
+```
+
 ### properties
 
 ```gdscript
@@ -259,16 +265,6 @@ var tokens: Dictionary
 
 A dictionary holding all the tokens placed on this card.
 
-### scripting\_engine
-
-```gdscript
-var scripting_engine
-```
-
-The ScriptingEngine is where we execute the scripts
-We cannot use its class reference,
-as it causes a cyclic reference error when parsing
-
 ## Method Descriptions
 
 ### setup
@@ -315,7 +311,7 @@ Getter for target_card
 ### set\_is\_faceup
 
 ```gdscript
-func set_is_faceup(value: bool, instant: bool = false) -> int
+func set_is_faceup(value: bool, instant: bool = false, check: bool = false) -> int
 ```
 
 Setter for is_faceup
@@ -388,7 +384,7 @@ It's preferrable to set card_name instead.
 ### set\_card\_rotation
 
 ```gdscript
-func set_card_rotation(value: int, toggle: bool = false, start_tween: bool = true) -> int
+func set_card_rotation(value: int, toggle: bool = false, start_tween: bool = true, check: bool = false) -> int
 ```
 
 Setter for card_rotation.
@@ -430,7 +426,7 @@ index determines the card's position among other cards.
 ### execute\_scripts
 
 ```gdscript
-func execute_scripts(trigger_card: Card, trigger: String = "manual", details: Dictionary) -> void
+func execute_scripts(trigger_card: Card, trigger: String = "manual", details: Dictionary)
 ```
 
 ### attach\_to\_host
@@ -500,7 +496,7 @@ Returns true if card is currently in focus, else false
 ### mod\_token
 
 ```gdscript
-func mod_token(token_name: String, mod: int = 1, set_to_mod: bool = false) -> int
+func mod_token(token_name: String, mod: int = 1, set_to_mod: bool = false, check: bool = false) -> int
 ```
 
 Adds a token to the card
@@ -591,6 +587,7 @@ Changes the hosted Control nodes filters
 
 ## Signals
 
+- signal initiated_targeting(): 
 - signal target_selected(card): Emitted whenever the card has selected a target.
 - signal card_rotated(card, trigger, details): Emitted whenever the card is rotated
 The signal must send its name as well (in the trigger var)
@@ -604,7 +601,10 @@ To filter.
 - signal card_token_modified(card, trigger, details): Emited whenever the card's tokens are modified
 - signal card_attached(card, trigger, details): Emited whenever the card attaches to another
 - signal card_unattached(card, trigger, details): Emited whenever the card unattaches from another
-- signal card_targeted(card, trigger, details): Emited whenever the card is targeted by another
+- signal card_targeted(card, trigger, details): Emited whenever the card is targeted by another card.
+This signal is not fired by this card directly, but by the card
+doing the targeting.
+warning-ignore:unused_signal
 
 ## Sub\-classes
 

@@ -123,7 +123,7 @@ The scale of a card while on the play area
 ### TARGETTING\_ARROW\_COLOUR
 
 ```gdscript
-const TARGET_HOVER_COLOUR: Color = "0,0.52,1.3,1.3"
+const TARGETTING_ARROW_COLOUR: Color = "0,0.52,1.3,1.3"
 ```
 
 The colour to use when hovering over a card with an targetting arrow
@@ -137,7 +137,7 @@ You can change the colour to something else if  you want however
 ### TARGET\_HOVER\_COLOUR
 
 ```gdscript
-const TARGET_HOVER_COLOUR: Color = "0,0.52,1.3,1.3"
+const TARGETTING_ARROW_COLOUR: Color = "0,0.52,1.3,1.3"
 ```
 
 The colour to use when hovering over a card with an targetting arrow
@@ -215,19 +215,19 @@ where it scales up the card itself.
 
 It will also mean you cannot focus on card on the table.
 
-### TOKENS\_ONLY\_ON\_BOARD
+### tokens\_only\_on\_board
 
 ```gdscript
-var TOKENS_ONLY_ON_BOARD: bool
+var tokens_only_on_board: bool
 ```
 
 If this is set to false, tokens on cards
 will not be removed when they exit the board
 
-### SHOW\_TOKEN\_BUTTONS
+### show\_token\_buttons
 
 ```gdscript
-var SHOW_TOKEN_BUTTONS
+var show_token_buttons
 ```
 
 If true, each token will have a convenient +/- button when expanded

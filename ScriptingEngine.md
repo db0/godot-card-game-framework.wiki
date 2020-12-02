@@ -19,13 +19,45 @@ back to the card object itself
 
 ## Property Descriptions
 
-### custom
+### costs\_dry\_run
 
 ```gdscript
-var custom: CustomScripts
+var costs_dry_run: bool
 ```
 
+This flag will be true if we're attempting to find if the card
+has costs that need to be paid, before the effects take place.
+
+### can\_all\_costs\_be\_paid
+
+```gdscript
+var can_all_costs_be_paid: bool
+```
+
+This is set to true whenever we're doing a cost dry-run
+and any task marked "is_cost" wil lnot be able to manipulate the
+game state as required, either because the board is already at the
+requested state, or because something prevents it.
+
+### all\_tasks\_completed
+
+```gdscript
+var all_tasks_completed: bool
+```
+
+This is checked by the yield in [Card](Card) execute_scripts()
+to know when the cost dry-run has completed, so that it can
+check the state of `can_all_costs_be_paid`.
+
 ## Method Descriptions
+
+### \_init
+
+```gdscript
+func _init(card_owner: Card, scripts_queue: Array, trigger_card: Card, signal_details: Dictionary, check_costs: bool = false) -> void
+```
+
+Sets the owner of this Scripting Engine
 
 ### run\_next\_script
 
@@ -41,10 +73,12 @@ send it to the appropriate tasks.
 ### rotate\_card
 
 ```gdscript
-func rotate_card(script: ScriptTask) -> void
+func rotate_card(script: ScriptTask) -> int
 ```
 
 Task for rotating cards
+
+Supports KEY_IS_COST.
 
 Requires the following keys:
 * "degrees": int
@@ -52,10 +86,12 @@ Requires the following keys:
 ### flip\_card
 
 ```gdscript
-func flip_card(script: ScriptTask) -> void
+func flip_card(script: ScriptTask) -> int
 ```
 
 Task for flipping cards
+
+Supports KEY_IS_COST.
 
 Requires the following keys:
 * "set_faceup": bool
@@ -122,10 +158,12 @@ Requires the following keys:
 ### mod\_tokens
 
 ```gdscript
-func mod_tokens(script: ScriptTask) -> void
+func mod_tokens(script: ScriptTask) -> int
 ```
 
 Task from modifying tokens on a card
+
+Supports KEY_IS_COST.
 
 Requires the following keys:
 * "token_name": String
@@ -173,4 +211,4 @@ Task for attaching another card to the owner
 
 ## Signals
 
-- signal scripts_completed(): Emitted when all scripts have finished running
+- signal tasks_completed(): Emitted when all tasks have been run succesfully

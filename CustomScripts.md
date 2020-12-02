@@ -10,7 +10,21 @@ This class contains very custom scripts definitionsa for objects that need them
 
 The definition happens via object name
 
+## Property Descriptions
+
+### costs\_dry\_run
+
+```gdscript
+var costs_dry_run: bool
+```
+
 ## Method Descriptions
+
+### \_init
+
+```gdscript
+func _init(dry_run_req) -> void
+```
 
 ### custom\_script
 

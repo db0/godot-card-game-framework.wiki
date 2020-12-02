@@ -90,9 +90,9 @@ Filter used for checking against TRIGGER_TOKEN_NAME
 const KEY_BOARD_POSITION: String = "board_position"
 ```
 
-Used when a script is using one of the following [ScriptingEngine](ScriptingEngine) methods
-* move_card_to_board()
-* move_card_cont_to_board()
+Used when a script is using one of the following tasks
+* move_card_to_board
+* move_card_cont_to_board
 
 If Vector2(-1,-1) is specified, it uses the mouse position
 which obviously not good for scripts
@@ -103,7 +103,7 @@ which obviously not good for scripts
 const KEY_CARD_SCENE: String = "card_scene"
 ```
 
-Used when a script is using the [ScriptingEngine](ScriptingEngine) spawn_card()
+Used when a script is using the spawn_card task
 
 This is the path to the card template scene to use for this card
 
@@ -126,7 +126,7 @@ requiring target, will use the previously selected one.
 const KEY_DEGREES: String = "degrees"
 ```
 
-Used when a script is using the [ScriptingEngine](ScriptingEngine) rotate_card()
+Used when a script is using the rotate_card task
 
 These are the degress in multiples of 90, that the subject will be rotated.
 
@@ -136,10 +136,10 @@ These are the degress in multiples of 90, that the subject will be rotated.
 const KEY_DEST_CONTAINER: String = "dest_container"
 ```
 
-Used when a script is using one of the following [ScriptingEngine](ScriptingEngine) methods
-* move_card_to_container()
-* move_card_cont_to_cont()
-* shuffle_container()
+Used when a script is using one of the following tasks
+* move_card_to_container
+* move_card_cont_to_cont
+* shuffle_container
 
 Specifies the destination container to manipulate
 
@@ -150,11 +150,28 @@ const KEY_DEST_INDEX: String = "dest_index"
 ```
 
 Used when placing a card inside a [CardContainer](CardContainer)
-in one of the follwing [ScriptingEngine](ScriptingEngine) tasks
-* move_card_to_container()
-* move_card_cont_to_cont()
+in one of the follwing tasks
+* move_card_to_container
+* move_card_cont_to_cont
 
 When -1 is defined, it is placed on the last position
+
+### KEY\_IS\_COST
+
+```gdscript
+const KEY_IS_COST: String = "is_cost"
+```
+
+This key is used to task a script as being a cost requirements befire the
+rest of the tasks can execute.
+
+If any tasks marked as costs will not be able to fulfil, then the whole
+script is not executed.
+
+The following tasks support being set as costs:
+* rotate_card
+* flip_card
+* mod_tokens
 
 ### KEY\_PILE\_INDEX
 
@@ -163,9 +180,9 @@ const KEY_PILE_INDEX: String = "pile_index"
 ```
 
 Used when we're seeking a card inside a [CardContainer](CardContainer)
-in one of the following [ScriptingEngine](ScriptingEngine) methods
-* move_card_cont_to_board()
-* move_card_cont_to_cont()
+in one of the following tasks
+* move_card_cont_to_board
+* move_card_cont_to_cont
 
 Default is to seek card at index 0
 
@@ -175,7 +192,7 @@ Default is to seek card at index 0
 const KEY_SET_FACEUP: String = "set_faceup"
 ```
 
-Used when a script is using the [ScriptingEngine](ScriptingEngine) flip_card(). Values are:
+Used when a script is using the flip_card task. Values are:
 * true: The card will be set face-up
 * false: The card will be set face-down
 
@@ -185,9 +202,9 @@ Used when a script is using the [ScriptingEngine](ScriptingEngine) flip_card(). 
 const KEY_SRC_CONTAINER: String = "src_container"
 ```
 
-Used when a script is using one of the following [ScriptingEngine](ScriptingEngine) methods
-* move_card_cont_to_cont()
-* move_card_cont_to_board()
+Used when a script is using one of the following tasks
+* move_card_cont_to_cont
+* move_card_cont_to_board
 
 Specifies the source container to pick the card from
 
@@ -209,7 +226,7 @@ to ask the player to find a appropriate target
 const KEY_TOKEN_MODIFICATION: String = "modification"
 ```
 
-Used when a script is using the [ScriptingEngine](ScriptingEngine) mod_tokens()
+Used when a script is using the mod_tokens task
 
 It specifies the amount we're setting/modifying
 or setting it to the exact one
@@ -220,7 +237,7 @@ or setting it to the exact one
 const KEY_TOKEN_NAME: String = "token_name"
 ```
 
-Used when a script is using the [ScriptingEngine](ScriptingEngine) mod_tokens()
+Used when a script is using the mod_tokens task
 
 It specifies the name of the token we're modifying
 
@@ -230,7 +247,7 @@ It specifies the name of the token we're modifying
 const KEY_TOKEN_SET_TO_MOD: String = "set_to_mod"
 ```
 
-Used when a script is using the [ScriptingEngine](ScriptingEngine) mod_tokens()
+Used when a script is using the mod_tokens task
 
 It specifies if we're modifying the existing amount
 or setting it to the exact one
