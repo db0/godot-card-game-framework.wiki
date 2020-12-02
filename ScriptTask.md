@@ -47,7 +47,7 @@ const FILTER_PROPERTIES: String = "filter_properties_"
 Filter used for checking against Card.properties
 
 This is open ended in the end, as the check can be run either
-against the trigger card, or the subject card
+against the trigger card, or the subjects card
 see _check_properties()
 
 ### FILTER\_SOURCE
@@ -128,7 +128,7 @@ const KEY_DEGREES: String = "degrees"
 
 Used when a script is using the rotate_card task
 
-These are the degress in multiples of 90, that the subject will be rotated.
+These are the degress in multiples of 90, that the subjects will be rotated.
 
 ### KEY\_DEST\_CONTAINER
 
@@ -173,19 +173,6 @@ Currently the following tasks support being set as costs:
 * flip_card
 * mod_tokens
 
-### KEY\_PILE\_INDEX
-
-```gdscript
-const KEY_PILE_INDEX: String = "pile_index"
-```
-
-Used when we're seeking a card inside a [CardContainer](CardContainer)
-in one of the following tasks
-* move_card_cont_to_board
-* move_card_cont_to_cont
-
-Default is to seek card at index 0
-
 ### KEY\_SET\_FACEUP
 
 ```gdscript
@@ -214,11 +201,65 @@ Specifies the source container to pick the card from
 const KEY_SUBJECT: String = "subject"
 ```
 
-Subject can be "self" or "target".
-* If the subject is "target", we initiate targetting from the owner card
-to ask the player to find a appropriate target
-* If the subject is "self", then the task effects the owner card
-* If not specified, we set value to null, assuming there's no subject needed.
+See the `KEY_SUBJECT_V_` consts for the possible values for this key
+
+If key does not exist, we set value to null, assuming there's no subjects needed.
+
+### KEY\_SUBJECT\_INDEX
+
+```gdscript
+const KEY_SUBJECT_INDEX: String = "subject_index"
+```
+
+Used when we're seeking a card inside a [CardContainer](CardContainer)
+in one of the following tasks
+* move_card_cont_to_board
+* move_card_cont_to_cont
+
+Default is to seek card at index 0
+
+### KEY\_SUBJECT\_V\_BOARDSEEK
+
+```gdscript
+const KEY_SUBJECT_V_BOARDSEEK: String = "boardseek"
+```
+
+* If this value is the "subjects", then we search all cards on the table
+by node order, and pick the first candidate that matches the filter
+
+### KEY\_SUBJECT\_V\_INDEX
+
+```gdscript
+const KEY_SUBJECT_V_INDEX: String = "index"
+```
+
+* If this value is the "subjects", then we pick the card on the specified
+source pile by its index among other cards.
+
+### KEY\_SUBJECT\_V\_SELF
+
+```gdscript
+const KEY_SUBJECT_V_SELF: String = "self"
+```
+
+* If this value is the "subjects", then the task effects the owner card
+
+### KEY\_SUBJECT\_V\_TARGET
+
+```gdscript
+const KEY_SUBJECT_V_TARGET: String = "target"
+```
+
+* If this value is the "subjects", we initiate targetting from the owner card
+
+### KEY\_SUBJECT\_V\_TUTOR
+
+```gdscript
+const KEY_SUBJECT_V_TUTOR: String = "tutor"
+```
+
+* If this value is the "subjects", then we search all cards on the specified
+pile by node order, and pick the first candidate that matches the filter
 
 ### KEY\_TOKEN\_MODIFICATION
 
@@ -273,7 +314,7 @@ const TRIGGER_DEGREES: String = "degrees"
 
 Filter value sent by the trigger Card `card_rotated` signal.
 
-These are the degress in multiples of 90, that the subject was rotated.
+These are the degress in multiples of 90, that the subjects was rotated.
 
 ### TRIGGER\_DESTINATION
 
@@ -388,13 +429,13 @@ The card which triggered this Task.
 It is typically `"self"` during manual execution,
 but is `"another"` card during signal-based execution
 
-### subject
+### subjects
 
 ```gdscript
-var subject: Card
+var subjects: Array
 ```
 
-The subject is typically a `Card` object
+The subjects is typically a `Card` object
 in the future might be other things
 
 ### task\_name
