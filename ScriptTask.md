@@ -227,7 +227,10 @@ const KEY_SUBJECT_V_BOARDSEEK: String = "boardseek"
 
 * If this is the value of the "subject" key,
 then we search all cards on the table
-by node order, and pick the first candidate that matches the filter
+by node order, and return **all** candidates that matches the filter
+
+This allows us to make tasks which will affect more than 1 card at
+the same time (e.g. "All Soldiers")
 
 ### KEY\_SUBJECT\_V\_INDEX
 
@@ -265,10 +268,7 @@ const KEY_SUBJECT_V_TUTOR: String = "tutor"
 
 * If this is the value of the "subject" key,
 then we search all cards on the specified
-pile by node order, and return **all** candidates that matches the filter
-
-This allows us to make tasks which will affect more than 1 card at
-the same time (e.g. "All Soldiers")
+pile by node order, and pick the first candidate that matches the filter
 
 ### KEY\_TOKEN\_MODIFICATION
 
