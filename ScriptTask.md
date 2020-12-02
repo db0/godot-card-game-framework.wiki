@@ -224,7 +224,8 @@ Default is to seek card at index 0
 const KEY_SUBJECT_V_BOARDSEEK: String = "boardseek"
 ```
 
-* If this value is the "subjects", then we search all cards on the table
+* If this is the value of the "subject" key,
+then we search all cards on the table
 by node order, and pick the first candidate that matches the filter
 
 ### KEY\_SUBJECT\_V\_INDEX
@@ -233,7 +234,8 @@ by node order, and pick the first candidate that matches the filter
 const KEY_SUBJECT_V_INDEX: String = "index"
 ```
 
-* If this value is the "subjects", then we pick the card on the specified
+* If this is the value of the "subject" key,
+then we pick the card on the specified
 source pile by its index among other cards.
 
 ### KEY\_SUBJECT\_V\_SELF
@@ -242,7 +244,8 @@ source pile by its index among other cards.
 const KEY_SUBJECT_V_SELF: String = "self"
 ```
 
-* If this value is the "subjects", then the task effects the owner card
+* If this is the value of the "subject" key,
+then the task effects the owner card
 
 ### KEY\_SUBJECT\_V\_TARGET
 
@@ -250,7 +253,8 @@ const KEY_SUBJECT_V_SELF: String = "self"
 const KEY_SUBJECT_V_TARGET: String = "target"
 ```
 
-* If this value is the "subjects", we initiate targetting from the owner card
+* If this is the value of the "subject" key,
+we initiate targetting from the owner card
 
 ### KEY\_SUBJECT\_V\_TUTOR
 
@@ -258,7 +262,8 @@ const KEY_SUBJECT_V_TARGET: String = "target"
 const KEY_SUBJECT_V_TUTOR: String = "tutor"
 ```
 
-* If this value is the "subjects", then we search all cards on the specified
+* If this is the value of the "subject" key,
+then we search all cards on the specified
 pile by node order, and pick the first candidate that matches the filter
 
 ### KEY\_TOKEN\_MODIFICATION
