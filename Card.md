@@ -580,7 +580,7 @@ func set_mouse_filters(value = true) -> void
 Changes the hosted Control nodes filters
 
 * When set to false, card cannot receive inputs anymore
-    (this is useful when card is in motion or in a pile)
+   (this is useful when card is in motion or in a pile)
 * When set to false, card can receive inputs again
 
 ## Signals

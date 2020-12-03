@@ -97,21 +97,6 @@ The amount of distance neighboring cards are pushed during card focus
 
 It's based on the card width. Bigger percentage means larger push.
 
-### NODES\_MAP
-
-```gdscript
-const NODES_MAP: Dictionary = {"board":"Board","deck":"Board/Deck","discard":"Board/DiscardPile","hand":"Board/Hand"}
-```
-
-The below vars predefine the position in your node structure
-to reach the nodes relevant to the cards.
-
-Adapt this according to your node structure. Do not prepent /root in front,
-as this is assumed.
-
-Optimally this should be moved to its own reference class
-and set in the autoloader
-
 ### PLAY\_AREA\_SCALE
 
 ```gdscript
@@ -147,21 +132,6 @@ We are using the same colour as the TARGET_HOVER_COLOUR since they
 they match purpose
 
 You can change the colour to something else if  you want however
-
-### TOKENS\_MAP
-
-```gdscript
-const TOKENS_MAP: Dictionary = {"bio":"green.svg","blood":"red.svg","gold coin":"yellow.svg","industry":"grey.svg","magic":"purple.svg","plasma":"blue.svg","tech":"blue.svg","void":"black.svg"}
-```
-
-This dictionary contains your defined tokens for cards
-
-The key is the name of the token as it will appear in your scene and labels
-
-The value is the filename which contains your token image. The full path will
-be constructed using the token_assets_path variable
-
-This allows us to reuse a token image for more than 1 token type
 
 ### TOKEN\_ASSETS\_PATH
 
