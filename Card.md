@@ -327,9 +327,8 @@ Setter for is_faceup
 
 Flips the card face-up/face-down
 
-Returns _ReturnCode.CHANGED if the card actually changed rotation
-
-Returns _ReturnCode.OK if the card was already in the correct rotation
+* Returns _ReturnCode.CHANGED if the card actually changed rotation
+* Returns _ReturnCode.OK if the card was already in the correct rotation
 
 ### get\_is\_faceup
 
@@ -349,11 +348,9 @@ Setter for is_faceup
 
 Flips the card face-up/face-down
 
-Returns _ReturnCode.CHANGED if the card actually changed view status
-
-Returns _ReturnCode.OK if the card was already in the correct view status
-
-Returns _ReturnCode.FAILED if changing the status is now allowed
+* Returns _ReturnCode.CHANGED if the card actually changed view status
+* Returns _ReturnCode.OK if the card was already in the correct view status
+* Returns _ReturnCode.FAILED if changing the status is now allowed
 
 ### get\_is\_viewed
 
@@ -404,11 +401,9 @@ If the caller specifies the degree the card already has,
 and they have enabled the toggle flag,
 then we just reset the card to 0 degrees.
 
-Returns _ReturnCode.CHANGED if the card actually changed rotation.
-
-Returns _ReturnCode.OK if the card was already in the correct rotation.
-
-Returns _ReturnCode.FAILED if an invalid rotation was specified.
+* Returns _ReturnCode.CHANGED if the card actually changed rotation.
+* Returns _ReturnCode.OK if the card was already in the correct rotation.
+* Returns _ReturnCode.FAILED if an invalid rotation was specified.
 
 ### get\_card\_rotation
 
@@ -429,8 +424,10 @@ Arranges so that the card enters the chosen container.
 Will take care of interpolation.
 
 If the target container is the board, the card will either be placed at the
-mouse position, or at the 'boardPosition' variable if it's provided
-index determines the card's position among other cards.
+mouse position, or at the 'boardPosition' variable.
+
+If placed in a pile, the index determines the card's position
+among other card. If it's -1, card will be placed on the bottom of the pile
 
 ### execute\_scripts
 
@@ -445,14 +442,6 @@ func attach_to_host(host: Card, is_following_previous_host = false) -> void
 ```
 
 Handles the card becoming an attachment for a specified host Card object
-
-### card\_action
-
-```gdscript
-func card_action() -> void
-```
-
-Executes card scripts
 
 ### get\_class
 
