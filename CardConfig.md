@@ -6,8 +6,8 @@
 
 ## Description
 
-This class defines how the properties of the [Card](Card)(Card) definition are to be
-used during [Card] `setup()`
+This class defines how the properties of the [Card](Card) definition are to be
+used during `setup()`
 
 ## Constants Descriptions
 

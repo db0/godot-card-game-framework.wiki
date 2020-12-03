@@ -107,19 +107,6 @@ Used when a script is using the spawn_card task
 
 This is the path to the card template scene to use for this card
 
-### KEY\_COMMON\_TARGET\_REQUEST
-
-```gdscript
-const KEY_COMMON_TARGET_REQUEST: String = "common_target_request"
-```
-
-Used when targeting is required.
-* If set to false, then it will reset the targetting, and any
-future scripts which require targetting will have to acquire a new
-target
-* If set to true (default), following tasks
-requiring target, will use the previously selected one.
-
 ### KEY\_DEGREES
 
 ```gdscript
@@ -201,6 +188,8 @@ Specifies the source container to pick the card from
 const KEY_SUBJECT: String = "subject"
 ```
 
+Determines which card, if any, this script will try to affect.
+
 See the `KEY_SUBJECT_V_` consts for the possible values for this key
 
 If key does not exist, we set value to [], assuming there's no subjects
@@ -227,7 +216,7 @@ const KEY_SUBJECT_V_BOARDSEEK: String = "boardseek"
 
 * If this is the value of the "subject" key,
 then we search all cards on the table
-by node order, and return **all** candidates that matches the filter
+by node order, and return **all** candidates that match the filter
 
 This allows us to make tasks which will affect more than 1 card at
 the same time (e.g. "All Soldiers")
@@ -242,6 +231,15 @@ const KEY_SUBJECT_V_INDEX: String = "index"
 then we pick the card on the specified
 source pile by its index among other cards.
 
+### KEY\_SUBJECT\_V\_PREVIOUS
+
+```gdscript
+const KEY_SUBJECT_V_PREVIOUS: String = "previous"
+```
+
+* If this is the value of the "subject" key,
+then we use the subject specified in the previous task
+
 ### KEY\_SUBJECT\_V\_SELF
 
 ```gdscript
@@ -249,7 +247,7 @@ const KEY_SUBJECT_V_SELF: String = "self"
 ```
 
 * If this is the value of the "subject" key,
-then the task effects the owner card
+then the task affects the owner card only.
 
 ### KEY\_SUBJECT\_V\_TARGET
 
@@ -495,7 +493,7 @@ A task is invalid to run if some filter does not match.
 ### \_init
 
 ```gdscript
-func _init(card: Card, trigger_card: Card, details: Dictionary, script: Dictionary) -> var
+func _init(card: Card, trigger_card: Card, details: Dictionary, script: Dictionary, prev_subjects: Array) -> var
 ```
 
 prepares the properties needed by the task to function.
@@ -508,12 +506,6 @@ func get(property: String)
 
 Returns the specified property of the string.
 Also sets appropriate defaults when then property has not beend defined.
-
-### finalize
-
-```gdscript
-func finalize()
-```
 
 ## Signals
 

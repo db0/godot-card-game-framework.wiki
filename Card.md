@@ -229,6 +229,15 @@ Used to store a card succesfully targeted.
 It should be cleared from whichever effect requires a target.
 once it is used
 
+### target\_dry\_run\_card
+
+```gdscript
+var target_dry_run_card: Card
+```
+
+Used to store a card targeted via the cost-dry-run mechanism.
+it is reset to null every time the properties check is not valid
+
 ### state
 
 ```gdscript
@@ -555,7 +564,7 @@ It also colours the highlight with the provided colour
 ### initiate\_targeting
 
 ```gdscript
-func initiate_targeting() -> void
+func initiate_targeting(dry_run: bool = false) -> void
 ```
 
 Will generate a targeting arrow on the card which will follow the mouse cursor.

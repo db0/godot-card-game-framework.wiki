@@ -62,7 +62,7 @@ Sets the owner of this Scripting Engine
 ### run\_next\_script
 
 ```gdscript
-func run_next_script(card_owner: Card, scripts_queue: Array, trigger_card: Card, signal_details: Dictionary) -> var
+func run_next_script(card_owner: Card, scripts_queue: Array, trigger_card: Card, signal_details: Dictionary, prev_subjects: Array) -> var
 ```
 
 The main engine starts here.
