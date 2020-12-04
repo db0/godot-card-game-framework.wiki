@@ -432,7 +432,7 @@ among other card. If it's -1, card will be placed on the bottom of the pile
 ### execute\_scripts
 
 ```gdscript
-func execute_scripts(trigger_card: Card, trigger: String = "manual", details: Dictionary)
+func execute_scripts(trigger_card: Card, trigger: String = "manual", signal_details: Dictionary)
 ```
 
 ### attach\_to\_host
@@ -582,6 +582,15 @@ Changes the hosted Control nodes filters
 * When set to false, card cannot receive inputs anymore
    (this is useful when card is in motion or in a pile)
 * When set to false, card can receive inputs again
+
+### recalculate\_position
+
+```gdscript
+func recalculate_position(index_diff = null) -> Vector2
+```
+
+Get card position in hand by index
+if use oval shape, the card has a certain offset according to the angle
 
 ## Signals
 

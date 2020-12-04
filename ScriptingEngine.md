@@ -54,7 +54,7 @@ check the state of `can_all_costs_be_paid`.
 ### \_init
 
 ```gdscript
-func _init(card_owner: Card, scripts_queue: Array, trigger_card: Card, signal_details: Dictionary, check_costs: bool = false) -> void
+func _init(card_owner: Card, scripts_queue: Array, check_costs: bool = false) -> void
 ```
 
 Sets the owner of this Scripting Engine
@@ -62,7 +62,7 @@ Sets the owner of this Scripting Engine
 ### run\_next\_script
 
 ```gdscript
-func run_next_script(card_owner: Card, scripts_queue: Array, trigger_card: Card, signal_details: Dictionary, prev_subjects: Array) -> var
+func run_next_script(card_owner: Card, scripts_queue: Array, prev_subjects: Array) -> var
 ```
 
 The main engine starts here.

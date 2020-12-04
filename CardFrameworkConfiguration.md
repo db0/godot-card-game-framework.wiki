@@ -244,17 +244,31 @@ var game_rng_seed: String
 The games initial Random Number Generator seed.
 When this stays the same, the game randomness will always play the predictable.
 
+### hand\_use\_oval\_shape
+
+```gdscript
+var hand_use_oval_shape: bool
+```
+
+If set to true, the hand will be presented in the form of an oval shape
+If set to false, the hand will be presented with all cards
+horizontally aligned
+
 ### card\_definitions
 
 ```gdscript
 var card_definitions: Dictionary
 ```
 
+This will store all card properties which are placed in the card labels
+
 ### signal\_propagator
 
 ```gdscript
 var signal_propagator
 ```
+
+A class to propagate script triggers to all cards.
 
 ### UT
 
