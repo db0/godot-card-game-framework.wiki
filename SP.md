@@ -6,7 +6,8 @@
 
 ## Description
 
-SP stands for ScriptProperties
+SP stands for "ScriptProperties".
+
 This class provides a library for constants which are used a key values
 in the Card Script Definition
 
@@ -423,6 +424,8 @@ const TRIGGER_V_TOKENS_INCREASED: String = "increased"
 func get_default(property: String)
 ```
 
+Returns the default value any script definition key should have
+
 ### filter\_trigger <small>(static)</small>
 
 ```gdscript
@@ -435,3 +438,8 @@ func filter_trigger(card_scripts, trigger_card, owner_card, signal_details) -> b
 func check_properties(card, card_scripts, type: String = "trigger") -> bool
 ```
 
+Checks the provided card properties against filters specified in
+the provided card_scripts.
+
+Returns true if all the filters match the card properties.
+Otherwise returns false.
