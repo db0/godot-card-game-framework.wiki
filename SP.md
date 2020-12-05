@@ -185,7 +185,7 @@ Example:
 	]}
 ```
 If you want to make a whole script optional, then you need to place it on
-the same level as the state and append the state to
+the same level as the state and append the state name
 Example:
 ```
 "card_flipped": {
