@@ -161,6 +161,47 @@ Currently the following tasks support being set as costs:
 * flip_card
 * mod_tokens
 
+### KEY\_IS\_OPTIONAL
+
+```gdscript
+const KEY_IS_OPTIONAL: String = "is_optional_"
+```
+
+Specifies whether this script or task can be skipped by the owner.
+
+This value needs to be prepended and placed
+depending on what it is making optional
+
+If it is making a sigle task optional, you need to add "task" at the end
+and place it inside a task definition
+Example:
+		"manual": {
+			"board": [
+				{"name": "rotate_card",
+				"is_optional_task": true,
+				"subject": "self",
+				"degrees": 90},
+			]}
+If you want to make a whole script optional, then you need to place it on
+the same level as the state and append the state to
+Example:
+		"card_flipped": {
+			"is_optional_board": true,
+			"board": [
+				{"name": "rotate_card",
+				"is_cost": true,
+				"subject": "self",
+				"degrees": 90}
+			]}
+
+When set to true, a confirmation window will appear to the player
+when this script/task is about to execute.
+
+At the task level, it will ask the player before activating that task only
+If that task is a cost, it will also prevent subsequent tasks from firing
+
+At the script level, the whole script if cancelled.
+
 ### KEY\_SET\_FACEUP
 
 ```gdscript

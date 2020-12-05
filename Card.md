@@ -581,7 +581,7 @@ Changes the hosted Control nodes filters
 
 * When set to false, card cannot receive inputs anymore
    (this is useful when card is in motion or in a pile)
-* When set to false, card can receive inputs again
+* When set to true, card can receive inputs again
 
 ### recalculate\_position
 

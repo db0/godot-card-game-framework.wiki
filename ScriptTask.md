@@ -85,12 +85,21 @@ var is_valid: bool
 If true if this task is valid to run.
 A task is invalid to run if some filter does not match.
 
+### is\_accepted
+
+```gdscript
+var is_accepted: bool
+```
+
+If true if this task has been confirmed to run by the player
+Only relevant for optional tasks (see [SP](SP).KEY_IS_OPTIONAL)
+
 ## Method Descriptions
 
 ### \_init
 
 ```gdscript
-func _init(card: Card, script: Dictionary, prev_subjects: Array) -> var
+func _init(card: Card, script: Dictionary, prev_subjects: Array, cost_dry_run: bool) -> var
 ```
 
 prepares the properties needed by the task to function.

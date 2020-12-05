@@ -35,7 +35,7 @@ var can_all_costs_be_paid: bool
 ```
 
 This is set to true whenever we're doing a cost dry-run
-and any task marked "is_cost" wil lnot be able to manipulate the
+and any task marked "is_cost" will not be able to manipulate the
 game state as required, either because the board is already at the
 requested state, or because something prevents it.
 

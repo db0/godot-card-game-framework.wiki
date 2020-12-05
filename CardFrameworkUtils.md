@@ -71,3 +71,10 @@ func find_card_script(card_name, trigger) -> Dictionary
 
 Seeks in the script definitions of all sets, and returns the script for
 the requested card
+
+### confirm <small>(static)</small>
+
+```gdscript
+func confirm(script: Dictionary, card_name: String, task_name: String, type: String = "task") -> var
+```
+
