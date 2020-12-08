@@ -28,6 +28,14 @@ func randi() -> int
 
 Mapping randi function
 
+### randf <small>(static)</small>
+
+```gdscript
+func randf() -> float
+```
+
+Mapping randf function
+
 ### randi\_range <small>(static)</small>
 
 ```gdscript
@@ -35,6 +43,14 @@ func randi_range(from: int, to: int) -> int
 ```
 
 Mapping randi_range function
+
+### randf\_range <small>(static)</small>
+
+```gdscript
+func randf_range(from: float, to: float) -> float
+```
+
+Mapping randf_range function
 
 ### array\_join <small>(static)</small>
 
@@ -55,14 +71,6 @@ Returns a an array of all files in a specific directory.
 If a prepend_needed String is passed, only returns files
 which start with that string.
 
-### load\_card\_definitions <small>(static)</small>
-
-```gdscript
-func load_card_definitions() -> Dictionary
-```
-
-Returns the combined Card definitions of all set files
-
 ### find\_card\_script <small>(static)</small>
 
 ```gdscript
@@ -78,3 +86,18 @@ the requested card
 func confirm(script: Dictionary, card_name: String, task_name: String, type: String = "task") -> var
 ```
 
+### sort\_index\_ascending <small>(static)</small>
+
+```gdscript
+func sort_index_ascending(c1, c2) -> bool
+```
+
+Used with sort_custom to find the highest child index among multiple cards
+
+### sort\_card\_containers <small>(static)</small>
+
+```gdscript
+func sort_card_containers(c1, c2) -> bool
+```
+
+Used with sort_custom to find the highest child index among multiple cards

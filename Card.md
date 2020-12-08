@@ -550,6 +550,17 @@ or targetting arrow, and highlights the one with the highest index among
 their common parent.
 It also colours the highlight with the provided colour
 
+### highlight\_potential\_container
+
+```gdscript
+func highlight_potential_container(colour: Color) -> void
+```
+
+Goes through all the potential cards we're currently hovering onto with a card
+or targetting arrow, and highlights the one with the highest index among
+their common parent.
+It also colours the highlight with the provided colour
+
 ### initiate\_targeting
 
 ```gdscript
@@ -571,10 +582,10 @@ Will end the targeting process.
 The top card which is hovered (if any) will become the target and inserted
 into the target_card property for future use.
 
-### set\_mouse\_filters
+### set\_control\_mouse\_filters
 
 ```gdscript
-func set_mouse_filters(value = true) -> void
+func set_control_mouse_filters(value = true) -> void
 ```
 
 Changes the hosted Control nodes filters
@@ -582,6 +593,18 @@ Changes the hosted Control nodes filters
 * When set to false, card cannot receive inputs anymore
    (this is useful when card is in motion or in a pile)
 * When set to true, card can receive inputs again
+
+### set\_manipulation\_button\_mouse\_filters
+
+```gdscript
+func set_manipulation_button_mouse_filters(value = true) -> void
+```
+
+Changes the hosted Manipulation button node mouse filters
+
+* When set to false, buttons cannot receive inputs anymore
+   (this is useful when card is in hand or a pile)
+* When set to true, buttons can receive inputs again
 
 ### recalculate\_position
 
@@ -591,6 +614,15 @@ func recalculate_position(index_diff = null) -> Vector2
 
 Get card position in hand by index
 if use oval shape, the card has a certain offset according to the angle
+
+### animate\_shuffle
+
+```gdscript
+func animate_shuffle(anim_speed: float, style: String = "corgi") -> var
+```
+
+Animates a card semi-randomly to make it looks like it's being shuffled
+Then it returns it to its original location
 
 ## Signals
 
@@ -612,17 +644,3 @@ To filter.
 This signal is not fired by this card directly, but by the card
 doing the targeting.
 warning-ignore:unused_signal
-
-## Sub\-classes
-
-### CardIndexSorter
-
-#### Method Descriptions
-
-### sort\_index\_ascending <small>(static)</small>
-
-```gdscript
-func sort_index_ascending(c1: Card, c2: Card)
-```
-
-Used with sort_custom to find the highest child index among multiple cards

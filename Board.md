@@ -10,6 +10,14 @@ Mean to serve as the main play area for [Card](Card) objects.
 
 It functions almost like a [CardContainer](CardContainer).
 
+## Property Descriptions
+
+### mouse\_pointer
+
+```gdscript
+var mouse_pointer: Node
+```
+
 ## Method Descriptions
 
 ### get\_all\_cards

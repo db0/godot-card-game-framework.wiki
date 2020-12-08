@@ -147,3 +147,11 @@ func translate_card_index_to_node_index(index: int) -> int
 Translates requested card index to true node index.
 By that, we mean the index the Card object it would have among all its
 siblings, inlcuding non-Card nodes
+
+### set\_highlight
+
+```gdscript
+func set_highlight(requestedFocus: bool, hoverColour) -> void
+```
+
+Changes card highlight colour.

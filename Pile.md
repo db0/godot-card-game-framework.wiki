@@ -28,6 +28,28 @@ var view_button: Node
 
 Popup View button for Piles
 
+### init\_position
+
+```gdscript
+var init_position
+```
+
+### shuffle\_position
+
+```gdscript
+var shuffle_position
+```
+
+Position of the container when shuffling
+
+### shuffle\_rotation
+
+```gdscript
+var shuffle_rotation
+```
+
+Angle of the container when shuffling
+
 ## Method Descriptions
 
 ### add\_child
@@ -48,6 +70,9 @@ directly there in that case.
 ```gdscript
 func reorganize_stack() -> void
 ```
+
+Rearranges the position of the contained cards slightly
+so that they appear to be stacked on top of each other
 
 ### move\_child
 
@@ -92,7 +117,8 @@ func get_stack_position(card: Card) -> Vector2
 ### shuffle\_cards
 
 ```gdscript
-func shuffle_cards() -> void
+func shuffle_cards(animate = true) -> var
 ```
 
 Randomly rearranges the order of the [Card](Card) nodes.
+Pile shuffling includes a fancy animation

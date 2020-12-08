@@ -254,6 +254,18 @@ If set to true, the hand will be presented in the form of an oval shape
 If set to false, the hand will be presented with all cards
 horizontally aligned
 
+### shuffle\_style
+
+```gdscript
+var shuffle_style: String
+```
+
+Options:
+* corgi: Looks better on a medium amount of cards (0 to 30)
+* wash: Looks better on a larger amount of cards (30+)
+* auto: Will choose a shuffle animation depending on the amount of
+  cards in the pile
+
 ### card\_definitions
 
 ```gdscript
@@ -261,6 +273,14 @@ var card_definitions: Dictionary
 ```
 
 This will store all card properties which are placed in the card labels
+
+### set\_scripts
+
+```gdscript
+var set_scripts: Dictionary
+```
+
+This will store all card scripts
 
 ### signal\_propagator
 
@@ -335,6 +355,23 @@ func instance_card(card_name: String) -> Card
 ```
 
 Instances and returns a Card object, based on its name.
+
+### load\_card\_definitions
+
+```gdscript
+func load_card_definitions() -> Dictionary
+```
+
+Returns the combined Card definitions of all set files
+
+### load\_script\_definitions
+
+```gdscript
+func load_script_definitions() -> Dictionary
+```
+
+Seeks in the script definitions of all sets, and returns the script for
+the requested card
 
 ## Sub\-classes
 
