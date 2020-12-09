@@ -26,16 +26,17 @@ The focus style used by the engine
 ### SHUFFLE\_STYLE
 
 ```gdscript
-const SHUFFLE_STYLE: Dictionary = {"auto":0,"corgi":3,"none":1,"random":2,"splash":4}
+const SHUFFLE_STYLE: Dictionary = {"auto":0,"corgi":3,"none":1,"random":2,"snap":5,"splash":4}
 ```
 
 Options for pile shuffle styles.
-* corgi: Looks better on a medium amount of cards (0 to 30)
-* splash: Looks better on a larger amount of cards (30+)
 * auto: Will choose a shuffle animation depending on the amount of
 	cards in the pile
-* random: Will choose a random shuffle style each time a shuffle is requested.
 * none: No shuffle animation for this pile.
+* random: Will choose a random shuffle style each time a shuffle is requested.
+* corgi: Looks better on a medium amount of cards (0 to 30)
+* splash: Looks better on a larger amount of cards (30+)
+* snap: For serious people with no time to waste.
 
 ## Constants Descriptions
 
@@ -76,6 +77,15 @@ The margin towards the bottom of the viewport on which to draw the cards.
 More than 0 and the card will appear hidden under the display area.
 
 Less than 0 and it will float higher than the bottom of the viewport
+
+### CARD\_SET\_NAME\_PREPEND
+
+```gdscript
+const CARD_SET_NAME_PREPEND: String = "SetDefinition_"
+```
+
+The text which is prepended to files to signify the contain
+Card definitions for a specific set
 
 ### FOCUS\_HOVER\_COLOUR
 
@@ -126,6 +136,60 @@ as this is assumed.
 Optimally this should be moved to its own reference class
 and set in the autoloader
 
+### PATH\_ASSETS
+
+```gdscript
+const PATH_ASSETS: String = "res://assets/"
+```
+
+The path where assets needed by this game are placed
+such as token images
+
+### PATH\_CARDS
+
+```gdscript
+const PATH_CARDS: String = "res://src/custom/cards/"
+```
+
+The path where card template scenes exist.
+These is usually one scene per type of card in the game
+
+### PATH\_CORE
+
+```gdscript
+const PATH_CORE: String = "res://src/core/"
+```
+
+The path where the Card Game Framework core files exist.
+(i.e. mandatory scenes and scripts)
+
+### PATH\_CUSTOM
+
+```gdscript
+const PATH_CUSTOM: String = "res://src/custom/"
+```
+
+The path where scenes and scripts customized for this specific game exist
+(e.g. board, card back etc)
+
+### PATH\_SETS
+
+```gdscript
+const PATH_SETS: String = "res://src/custom/cards/sets/"
+```
+
+The path where the set definitions exist.
+This includes Card definition and card script definitions.
+
+### PATH\_TOKENS
+
+```gdscript
+const PATH_TOKENS: String = "res://assets/tokens/"
+```
+
+This specifies the location of your token images.
+Tokens are always going to be seeked at this location
+
 ### PLAY\_AREA\_SCALE
 
 ```gdscript
@@ -133,6 +197,15 @@ const PLAY_AREA_SCALE: Vector2 = "(0.8, 0.8)"
 ```
 
 The scale of a card while on the play area
+
+### SCRRIPT\_SET\_NAME\_PREPEND
+
+```gdscript
+const SCRRIPT_SET_NAME_PREPEND: String = "SetScripts_"
+```
+
+The text which is prepended to files to signify the contain
+script definitions for a specific set
 
 ### TARGETTING\_ARROW\_COLOUR
 
@@ -173,18 +246,9 @@ This dictionary contains your defined tokens for cards
 The key is the name of the token as it will appear in your scene and labels
 
 The value is the filename which contains your token image. The full path will
-be constructed using the token_assets_path variable
+be constructed using the PATH_TOKENS variable
 
 This allows us to reuse a token image for more than 1 token type
-
-### TOKEN\_ASSETS\_PATH
-
-```gdscript
-const TOKEN_ASSETS_PATH: String = "res://assets/tokens/"
-```
-
-This specifies the location of your token images.
-Tokens are always going to be seeked at this location
 
 ### hand\_names
 
@@ -348,7 +412,7 @@ Game random number generator
 func set_seed(_seed: String) -> void
 ```
 
-Setter for seed.
+Setter for the ranom seed.
 
 ### instance\_card
 
@@ -364,7 +428,7 @@ Instances and returns a Card object, based on its name.
 func load_card_definitions() -> Dictionary
 ```
 
-Returns the combined Card definitions of all set files
+Returns a Dictionary with the combined Card definitions of all set files
 
 ### load\_script\_definitions
 
@@ -372,8 +436,7 @@ Returns the combined Card definitions of all set files
 func load_script_definitions() -> Dictionary
 ```
 
-Seeks in the script definitions of all sets, and returns the script for
-the requested card
+Returns a Dictionary with the combined Script definitions of all set files
 
 ## Sub\-classes
 

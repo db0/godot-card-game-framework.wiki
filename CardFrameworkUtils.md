@@ -71,15 +71,6 @@ Returns a an array of all files in a specific directory.
 If a prepend_needed String is passed, only returns files
 which start with that string.
 
-### find\_card\_script <small>(static)</small>
-
-```gdscript
-func find_card_script(card_name, trigger) -> Dictionary
-```
-
-Seeks in the script definitions of all sets, and returns the script for
-the requested card
-
 ### confirm <small>(static)</small>
 
 ```gdscript

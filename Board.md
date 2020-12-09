@@ -15,7 +15,7 @@ It functions almost like a [CardContainer](CardContainer).
 ### mouse\_pointer
 
 ```gdscript
-var mouse_pointer: Node
+var mouse_pointer
 ```
 
 ## Method Descriptions
