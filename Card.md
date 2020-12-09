@@ -618,7 +618,7 @@ if use oval shape, the card has a certain offset according to the angle
 ### animate\_shuffle
 
 ```gdscript
-func animate_shuffle(anim_speed: float, style: String = "corgi") -> var
+func animate_shuffle(anim_speed: float, style: int) -> var
 ```
 
 Animates a card semi-randomly to make it looks like it's being shuffled

@@ -11,6 +11,14 @@ to the player and provides methods for retrieving and viewing them
 
 ## Property Descriptions
 
+### shuffle\_style
+
+```gdscript
+export var shuffle_style = 0
+```
+
+The shuffle style chosen for this pile. See cfc.SHUFFLE_SYLE documentation.
+
 ### faceup\_cards
 
 ```gdscript
@@ -27,28 +35,6 @@ var view_button: Node
 ```
 
 Popup View button for Piles
-
-### init\_position
-
-```gdscript
-var init_position
-```
-
-### shuffle\_position
-
-```gdscript
-var shuffle_position
-```
-
-Position of the container when shuffling
-
-### shuffle\_rotation
-
-```gdscript
-var shuffle_rotation
-```
-
-Angle of the container when shuffling
 
 ## Method Descriptions
 

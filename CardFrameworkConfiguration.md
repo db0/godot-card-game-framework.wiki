@@ -12,6 +12,20 @@ Add it to your autoloads with the name 'cfc'
 
 ## Enumerations
 
+### SHUFFLE\_SYLE
+
+```gdscript
+const SHUFFLE_SYLE: Dictionary = {"auto":0,"corgi":3,"none":1,"random":2,"splash":4}
+```
+
+Options for pile shuffle styles.
+* corgi: Looks better on a medium amount of cards (0 to 30)
+* splash: Looks better on a larger amount of cards (30+)
+* auto: Will choose a shuffle animation depending on the amount of
+	cards in the pile
+* random: Will choose a random shuffle style each time a shuffle is requested.
+* none: No shuffle animation for this pile.
+
 ### FocusStyle
 
 ```gdscript
@@ -253,18 +267,6 @@ var hand_use_oval_shape: bool
 If set to true, the hand will be presented in the form of an oval shape
 If set to false, the hand will be presented with all cards
 horizontally aligned
-
-### shuffle\_style
-
-```gdscript
-var shuffle_style: String
-```
-
-Options:
-* corgi: Looks better on a medium amount of cards (0 to 30)
-* wash: Looks better on a larger amount of cards (30+)
-* auto: Will choose a shuffle animation depending on the amount of
-  cards in the pile
 
 ### card\_definitions
 
