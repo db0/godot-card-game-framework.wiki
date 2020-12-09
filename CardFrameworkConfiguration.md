@@ -12,20 +12,6 @@ Add it to your autoloads with the name 'cfc'
 
 ## Enumerations
 
-### SHUFFLE\_SYLE
-
-```gdscript
-const SHUFFLE_SYLE: Dictionary = {"auto":0,"corgi":3,"none":1,"random":2,"splash":4}
-```
-
-Options for pile shuffle styles.
-* corgi: Looks better on a medium amount of cards (0 to 30)
-* splash: Looks better on a larger amount of cards (30+)
-* auto: Will choose a shuffle animation depending on the amount of
-	cards in the pile
-* random: Will choose a random shuffle style each time a shuffle is requested.
-* none: No shuffle animation for this pile.
-
 ### FocusStyle
 
 ```gdscript
@@ -36,6 +22,20 @@ The focus style used by the engine
 * SCALED means that the cards simply scale up when moused over in the hand
 * VIEWPORT means that a larger version of the card appears when mousing over it
 * BOTH means SCALED + VIEWPORT
+
+### SHUFFLE\_STYLE
+
+```gdscript
+const SHUFFLE_STYLE: Dictionary = {"auto":0,"corgi":3,"none":1,"random":2,"splash":4}
+```
+
+Options for pile shuffle styles.
+* corgi: Looks better on a medium amount of cards (0 to 30)
+* splash: Looks better on a larger amount of cards (30+)
+* auto: Will choose a shuffle animation depending on the amount of
+	cards in the pile
+* random: Will choose a random shuffle style each time a shuffle is requested.
+* none: No shuffle animation for this pile.
 
 ## Constants Descriptions
 

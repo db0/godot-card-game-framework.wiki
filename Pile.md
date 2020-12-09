@@ -17,7 +17,7 @@ to the player and provides methods for retrieving and viewing them
 export var shuffle_style = 0
 ```
 
-The shuffle style chosen for this pile. See cfc.SHUFFLE_SYLE documentation.
+The shuffle style chosen for this pile. See cfc.SHUFFLE_STYLE documentation.
 
 ### faceup\_cards
 
