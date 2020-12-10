@@ -14,6 +14,17 @@ Tweak the values to match your game requirements.
 
 ## Enumerations
 
+### FocusStyle
+
+```gdscript
+const FocusStyle: Dictionary = {"BOTH":2,"SCALED":0,"VIEWPORT":1}
+```
+
+The focus style used by the engine
+* SCALED means that the cards simply scale up when moused over in the hand
+* VIEWPORT means that a larger version of the card appears when mousing over it
+* BOTH means SCALED + VIEWPORT
+
 ### ShuffleStyle
 
 ```gdscript
@@ -29,17 +40,6 @@ Options for pile shuffle styles.
 * splash: Looks better on a moderate amount of cards (30+)
 * snap: For serious people with no time to waste.
 * overhand: Shuffles deck in 3 vertical raises. Best fit for massive amounts (60+)
-
-### FocusStyle
-
-```gdscript
-const FocusStyle: Dictionary = {"BOTH":2,"SCALED":0,"VIEWPORT":1}
-```
-
-The focus style used by the engine
-* SCALED means that the cards simply scale up when moused over in the hand
-* VIEWPORT means that a larger version of the card appears when mousing over it
-* BOTH means SCALED + VIEWPORT
 
 ## Constants Descriptions
 
