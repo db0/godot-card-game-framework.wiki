@@ -10,14 +10,6 @@ Card Gaming Framework Utilities
 
 This is a library of static functions.
 
-## Constants Descriptions
-
-### OPTIONAL\_CONFIRM
-
-```gdscript
-const OPTIONAL_CONFIRM: PackedScene = preload("res://src/core/OptionalConfirmation.tscn")
-```
-
 ## Method Descriptions
 
 ### shuffle\_array <small>(static)</small>

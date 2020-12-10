@@ -6,7 +6,7 @@
 
 ## Description
 
-Card Gaming Framework global config and control singleton
+Card Gaming Framework Control Singleton
 
 Add it to your autoloads with the name 'cfc'
 
