@@ -1,0 +1,184 @@
+<!-- Auto-generated from JSON by GDScript docs maker. Do not edit this document directly. -->
+
+# CFControl
+
+**Extends:** [Node](../Node)
+
+## Description
+
+Card Gaming Framework global config and control singleton
+
+Add it to your autoloads with the name 'cfc'
+
+## Property Descriptions
+
+### fancy\_movement
+
+```gdscript
+var fancy_movement: bool
+```
+
+Switch this off to disable fancy movement of cards during draw/discard
+
+### focus\_style
+
+```gdscript
+var focus_style: int
+```
+
+If true, then the game will use the card focusing method
+where it scales up the card itself.
+
+It will also mean you cannot focus on card on the table.
+
+### hand\_use\_oval\_shape
+
+```gdscript
+var hand_use_oval_shape: bool
+```
+
+If set to true, the hand will be presented in the form of an oval shape
+If set to false, the hand will be presented with all cards
+horizontally aligned
+
+### ut
+
+```gdscript
+var ut: bool
+```
+
+Unit Testing flag
+
+### game\_rng\_seed
+
+```gdscript
+var game_rng_seed: String
+```
+
+- **Setter**: `set_seed`
+
+The games initial Random Number Generator seed.
+When this stays the same, the game randomness will always play the predictable.
+
+### card\_definitions
+
+```gdscript
+var card_definitions: Dictionary
+```
+
+This will store all card properties which are placed in the card labels
+
+### set\_scripts
+
+```gdscript
+var set_scripts: Dictionary
+```
+
+This will store all card scripts
+
+### signal\_propagator
+
+```gdscript
+var signal_propagator
+```
+
+A class to propagate script triggers to all cards.
+
+### NMAP
+
+```gdscript
+var NMAP: Dictionary
+```
+
+A dictionary of all our container nodes for easy access
+
+### piles
+
+```gdscript
+var piles: Array
+```
+
+All our pile nodes
+
+### hands
+
+```gdscript
+var hands: Array
+```
+
+All our hand nodes
+
+### card\_drag\_ongoing
+
+```gdscript
+var card_drag_ongoing: Card
+```
+
+The card actively being dragged
+
+### game\_rng
+
+```gdscript
+var game_rng: RandomNumberGenerator
+```
+
+Game random number generator
+
+## Method Descriptions
+
+### set\_seed
+
+```gdscript
+func set_seed(_seed: String) -> void
+```
+
+Setter for the ranom seed.
+
+### instance\_card
+
+```gdscript
+func instance_card(card_name: String) -> Card
+```
+
+Instances and returns a Card object, based on its name.
+
+### load\_card\_definitions
+
+```gdscript
+func load_card_definitions() -> Dictionary
+```
+
+Returns a Dictionary with the combined Card definitions of all set files
+
+### load\_script\_definitions
+
+```gdscript
+func load_script_definitions() -> Dictionary
+```
+
+Returns a Dictionary with the combined Script definitions of all set files
+
+## Sub\-classes
+
+### SignalPropagator
+
+#### Constants Descriptions
+
+### known\_card\_signals
+
+```gdscript
+const known_card_signals: Array = ["card_rotated","card_flipped","card_viewed","card_moved_to_board","card_moved_to_pile","card_moved_to_hand","card_token_modified","card_attached","card_unattached","card_targeted"]
+```
+
+The working signals cards might send depending on their status changes
+
+#### Method Descriptions
+
+### connect\_new\_card
+
+```gdscript
+func connect_new_card(card)
+```
+
+When a new card is instanced, it connects all its known signals
+to the SignalPropagator
