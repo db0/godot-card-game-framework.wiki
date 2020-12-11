@@ -25,6 +25,18 @@ The focus style used by the engine
 * VIEWPORT means that a larger version of the card appears when mousing over it
 * BOTH means SCALED + VIEWPORT
 
+### ReturnCode
+
+```gdscript
+const ReturnCode: Dictionary = {"CHANGED":1,"FAILED":2,"OK":0}
+```
+
+The possible return codes a function can return
+
+* OK is returned when the function did not end up doing any changes
+* CHANGE is returned when the function modified the card properties in some way
+* FAILED is returned when the function failed to modify the card for some reason
+
 ### ShuffleStyle
 
 ```gdscript

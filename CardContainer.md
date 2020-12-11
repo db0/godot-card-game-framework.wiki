@@ -11,6 +11,16 @@ and arrange their indexing and visibility
 
 ## Property Descriptions
 
+### all\_manipulation\_buttons
+
+```gdscript
+var all_manipulation_buttons: Array
+```
+
+- **Getter**: `get_all_manipulation_buttons`
+
+Cache control button
+
 ### manipulation\_buttons
 
 ```gdscript
@@ -43,15 +53,11 @@ var shuffle_button: Node
 
 Shuffle button
 
-### all\_manipulation\_buttons
+### highlight
 
 ```gdscript
-var all_manipulation_buttons: Array
+var highlight: Node
 ```
-
-- **Getter**: `get_all_manipulation_buttons`
-
-Cache control button
 
 ## Method Descriptions
 
@@ -147,11 +153,3 @@ func translate_card_index_to_node_index(index: int) -> int
 Translates requested card index to true node index.
 By that, we mean the index the Card object it would have among all its
 siblings, inlcuding non-Card nodes
-
-### set\_highlight
-
-```gdscript
-func set_highlight(requestedFocus: bool, hoverColour) -> void
-```
-
-Changes card highlight colour.

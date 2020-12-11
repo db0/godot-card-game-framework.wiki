@@ -14,10 +14,10 @@ the required objects in the game
 
 ## Property Descriptions
 
-### owner
+### owner\_card
 
 ```gdscript
-var owner: Card
+var owner_card: Card
 ```
 
 The card which owns this Task
