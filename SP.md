@@ -45,17 +45,20 @@ Filter for checking against TRIGGER_FACEUP
 const FILTER_MODIFIED_PROPERTIES: String = "filter_modified_properties"
 ```
 
-Filter key used for checking against card_properties_modified details
+Filter key used for checking against card_properties_modified details.
+
 Checking for modified properties is a bit trickier than other filters
 A signal emited from modified properties, will include as values the
 property name changed, and its new and old values.
+
 The filter specified in the card script definition, will have
 as the requested property filter, a dictionary inside the card_scripts
 with the key "filter_modified_properties".
+
 Inside that dictionary will be another dictionary with one key per
 property. That key inside will (optionally) have yet another dictionary
 within, with specific values to filter. A sample filter script for triggering
-only if a specific property was modified would look like this
+only if a specific property was modified would look like this:
 ```
 {"card_properties_modified": {
 	"hand": [{
