@@ -204,6 +204,12 @@ func setup(cname: String) -> void
 This function handles filling up the card's labels according to its
 card definition dictionary entry.
 
+### modify\_property
+
+```gdscript
+func modify_property(property: String, value, is_init = false, check: bool = false) -> int
+```
+
 ### set\_is\_attachment
 
 ```gdscript
@@ -447,6 +453,7 @@ To filter.
 warning-ignore:unused_signal
 - signal card_attached(card, trigger, details): Emited whenever the card attaches to another
 - signal card_unattached(card, trigger, details): Emited whenever the card unattaches from another
+- signal card_properties_modified(card, trigger, details): Emited whenever the card properties are modified
 - signal card_targeted(card, trigger, details): Emited whenever the card is targeted by another card.
 This signal is not fired by this card directly, but by the card
 doing the targeting.

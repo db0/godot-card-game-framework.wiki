@@ -92,22 +92,6 @@ var NMAP: Dictionary
 
 A dictionary of all our container nodes for easy access
 
-### piles
-
-```gdscript
-var piles: Array
-```
-
-All our pile nodes
-
-### hands
-
-```gdscript
-var hands: Array
-```
-
-All our hand nodes
-
 ### card\_drag\_ongoing
 
 ```gdscript
@@ -167,7 +151,7 @@ Returns a Dictionary with the combined Script definitions of all set files
 ### known\_card\_signals
 
 ```gdscript
-const known_card_signals: Array = ["card_rotated","card_flipped","card_viewed","card_moved_to_board","card_moved_to_pile","card_moved_to_hand","card_token_modified","card_attached","card_unattached","card_targeted"]
+const known_card_signals: Array = ["card_rotated","card_flipped","card_viewed","card_moved_to_board","card_moved_to_pile","card_moved_to_hand","card_token_modified","card_attached","card_unattached","card_targeted","card_properties_modified"]
 ```
 
 The working signals cards might send depending on their status changes

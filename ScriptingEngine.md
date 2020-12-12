@@ -209,6 +209,14 @@ func host_card(script: ScriptTask) -> void
 
 Task for attaching another card to the owner
 
+### modify\_properties
+
+```gdscript
+func modify_properties(script: ScriptTask) -> int
+```
+
+Task for modifying a card's properties
+
 ## Signals
 
 - signal tasks_completed(): Emitted when all tasks have been run succesfully

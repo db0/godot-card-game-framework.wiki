@@ -39,17 +39,80 @@ const FILTER_FACEUP: String = "filter_faceup"
 
 Filter for checking against TRIGGER_FACEUP
 
+### FILTER\_MODIFIED\_PROPERTIES
+
+```gdscript
+const FILTER_MODIFIED_PROPERTIES: String = "filter_modified_properties"
+```
+
+Filter key used for checking against card_properties_modified details
+Checking for modified properties is a bit trickier than other filters
+A signal emited from modified properties, will include as values the
+property name changed, and its new and old values.
+The filter specified in the card script definition, will have
+as the requested property filter, a dictionary inside the card_scripts
+with the key "filter_modified_properties".
+Inside that dictionary will be another dictionary with one key per
+property. That key inside will (optionally) have yet another dictionary
+within, with specific values to filter. A sample filter script for triggering
+only if a specific property was modified would look like this
+```
+{"card_properties_modified": {
+	"hand": [{
+		"name": "flip_card",
+		"subject": "self",
+		"set_faceup": false
+	}],
+	"filter_modified_properties":
+		{
+			"Type": {}
+		},
+	"trigger": "another"}
+}
+```
+The above example will trigger only if the "Type" property of another card
+is modified. But it does not care to what value the Type property changed.
+A more advanced trigger might look like this:
+```
+{"card_properties_modified": {
+	"hand": [{
+		"name": "flip_card",
+		"subject": "self",
+		"set_faceup": false
+		}],
+	"filter_modified_properties": {
+		"Type": {
+			"filter_property_new_value": "Orange",
+			"filter_property_previous_value": "Green"
+		}
+	},
+	"trigger": "another"}
+}
+```
+The above example will only trigger on the "Type" property changing on
+another card, and only if it changed from "Green" to "Orange"
+
+### FILTER\_MODIFIED\_PROPERTY\_NEW\_VALUE
+
+```gdscript
+const FILTER_MODIFIED_PROPERTY_NEW_VALUE: String = "filter_property_new_value"
+```
+
+Filter used for checking against TRIGGER_NEW_PROPERTY_VALUE
+
+### FILTER\_MODIFIED\_PROPERTY\_PREV\_VALUE
+
+```gdscript
+const FILTER_MODIFIED_PROPERTY_PREV_VALUE: String = "filter_property_previous_value"
+```
+
+Filter used for checking against TRIGGER_PREV_PROPERTY_VALUE
+
 ### FILTER\_PROPERTIES
 
 ```gdscript
 const FILTER_PROPERTIES: String = "filter_properties_"
 ```
-
-Filter used for checking against Card.properties
-
-This is open ended in the end, as the check can be run either
-against the trigger card, or the subjects card
-see _check_properties()
 
 ### FILTER\_SOURCE
 
@@ -204,6 +267,15 @@ At the task level, it will ask the player before activating that task only
 If that task is a cost, it will also prevent subsequent tasks from firing
 
 At the script level, the whole script if cancelled.
+
+### KEY\_MODIFY\_PROPERTIES
+
+```gdscript
+const KEY_MODIFY_PROPERTIES: String = "set_properties"
+```
+
+Used when a script is using the modify_properties task.
+The value is supposed to be a dictionary of `"property name": value` entries
 
 ### KEY\_SET\_FACEUP
 
@@ -395,7 +467,7 @@ This is the facing of trigger.
 ### TRIGGER\_HOST
 
 ```gdscript
-const TRIGGER_HOST: String = "token_name"
+const TRIGGER_HOST: String = "host"
 ```
 
 Filter value sent by the following signals.
@@ -403,6 +475,26 @@ Filter value sent by the following signals.
 * card_unattached
 It contains the host object onto which this card attached
 of from which it unattached
+
+### TRIGGER\_MODIFIED\_PROPERTY\_NAME
+
+```gdscript
+const TRIGGER_MODIFIED_PROPERTY_NAME: String = "property_name"
+```
+
+Filter value sent by the trigger Card `card_properties_modified` signal.
+
+This is the property name
+
+### TRIGGER\_NEW\_PROPERTY\_VALUE
+
+```gdscript
+const TRIGGER_NEW_PROPERTY_VALUE: String = "new_property_value"
+```
+
+Filter value sent by the trigger Card `card_properties_modified` signal.
+
+This is the current value of the property.
 
 ### TRIGGER\_NEW\_TOKEN\_VALUE
 
@@ -414,6 +506,16 @@ Filter value sent by the trigger Card `card_token_modified` signal.
 
 This is the current value of the token.
 If token was removed value will be 0
+
+### TRIGGER\_PREV\_PROPERTY\_VALUE
+
+```gdscript
+const TRIGGER_PREV_PROPERTY_VALUE: String = "previous_property_value"
+```
+
+Filter value sent by the trigger Card `card_properties_modified` signal.
+
+This is the value the property had before it was modified
 
 ### TRIGGER\_PREV\_TOKEN\_VALUE
 
@@ -454,11 +556,17 @@ This is the value of the token name modified
 const TRIGGER_V_TOKENS_DECREASED: String = "decreased"
 ```
 
+Value is sent by trigger when new token count is lower than old token count.
+Compared against FILTER_TOKEN_DIFFERENCE
+
 ### TRIGGER\_V\_TOKENS\_INCREASED
 
 ```gdscript
 const TRIGGER_V_TOKENS_INCREASED: String = "increased"
 ```
+
+Value is sent by trigger when new token count is higher than old token count.
+Compared against FILTER_TOKEN_DIFFERENCE
 
 ## Method Descriptions
 

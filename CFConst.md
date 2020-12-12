@@ -25,18 +25,6 @@ The focus style used by the engine
 * VIEWPORT means that a larger version of the card appears when mousing over it
 * BOTH means SCALED + VIEWPORT
 
-### ReturnCode
-
-```gdscript
-const ReturnCode: Dictionary = {"CHANGED":1,"FAILED":2,"OK":0}
-```
-
-The possible return codes a function can return
-
-* OK is returned when the function did not end up doing any changes
-* CHANGE is returned when the function modified the card properties in some way
-* FAILED is returned when the function failed to modify the card for some reason
-
 ### ShuffleStyle
 
 ```gdscript
@@ -52,6 +40,18 @@ Options for pile shuffle styles.
 * splash: Looks better on a moderate amount of cards (30+)
 * snap: For serious people with no time to waste.
 * overhand: Shuffles deck in 3 vertical raises. Best fit for massive amounts (60+)
+
+### ReturnCode
+
+```gdscript
+const ReturnCode: Dictionary = {"CHANGED":1,"FAILED":2,"OK":0}
+```
+
+The possible return codes a function can return
+
+* OK is returned when the function did not end up doing any changes
+* CHANGE is returned when the function modified the card properties in some way
+* FAILED is returned when the function failed to modify the card for some reason
 
 ## Constants Descriptions
 
@@ -187,16 +187,6 @@ as this is assumed.
 Optimally this should be moved to its own reference class
 and set in the autoloader
 
-### OPTIONAL\_CONFIRM
-
-```gdscript
-const OPTIONAL_CONFIRM: PackedScene = preload("res://src/core/OptionalConfirmation.tscn")
-```
-
-The optional confirm scene. Normally we would define this inside utils.gd
-where it's being used. But the parser gives an error when trying to set
-a const using cfc consts.
-
 ### PATH\_ASSETS
 
 ```gdscript
@@ -328,16 +318,3 @@ const TOKENS_ONLY_ON_BOARD: bool = true
 
 If this is set to false, tokens on cards
 will not be removed when they exit the board
-
-### hand\_names
-
-```gdscript
-const hand_names: Array = ["hand"]
-```
-
-### pile\_names
-
-```gdscript
-const pile_names: Array = ["deck","discard"]
-```
-
