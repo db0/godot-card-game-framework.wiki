@@ -75,6 +75,7 @@ only if a specific property was modified would look like this:
 ```
 The above example will trigger only if the "Type" property of another card
 is modified. But it does not care to what value the Type property changed.
+
 A more advanced trigger might look like this:
 ```
 {"card_properties_modified": {
@@ -85,8 +86,8 @@ A more advanced trigger might look like this:
 		}],
 	"filter_modified_properties": {
 		"Type": {
-			"filter_property_new_value": "Orange",
-			"filter_property_previous_value": "Green"
+			"new_value": "Orange",
+			"previous_value": "Green"
 		}
 	},
 	"trigger": "another"}
@@ -98,7 +99,7 @@ another card, and only if it changed from "Green" to "Orange"
 ### FILTER\_MODIFIED\_PROPERTY\_NEW\_VALUE
 
 ```gdscript
-const FILTER_MODIFIED_PROPERTY_NEW_VALUE: String = "filter_property_new_value"
+const FILTER_MODIFIED_PROPERTY_NEW_VALUE: String = "new_value"
 ```
 
 Filter used for checking against TRIGGER_NEW_PROPERTY_VALUE
@@ -106,7 +107,7 @@ Filter used for checking against TRIGGER_NEW_PROPERTY_VALUE
 ### FILTER\_MODIFIED\_PROPERTY\_PREV\_VALUE
 
 ```gdscript
-const FILTER_MODIFIED_PROPERTY_PREV_VALUE: String = "filter_property_previous_value"
+const FILTER_MODIFIED_PROPERTY_PREV_VALUE: String = "previous_value"
 ```
 
 Filter used for checking against TRIGGER_PREV_PROPERTY_VALUE
