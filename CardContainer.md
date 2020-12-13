@@ -136,6 +136,22 @@ func get_random_card() -> Card
 
 Returns a random card object among the children nodes
 
+### get\_last\_card
+
+```gdscript
+func get_last_card() -> Card
+```
+
+Return the card with the lowest index
+
+### get\_first\_card
+
+```gdscript
+func get_first_card() -> Card
+```
+
+Teturn the card with the highest index
+
 ### shuffle\_cards
 
 ```gdscript

@@ -84,7 +84,8 @@ Returns an array with all children nodes which are of Card class
 func get_top_card() -> Card
 ```
 
-Return the top a [Card](Card) object from the pile.
+A wrapper for the CardContainer's get_last_card()
+which make sense for the cards' index in a pile
 
 ### get\_bottom\_card
 
@@ -92,7 +93,8 @@ Return the top a [Card](Card) object from the pile.
 func get_bottom_card() -> Card
 ```
 
-Teturn the bottom [Card](Card) object from the pile.
+A wrapper for the CardContainer's get_first_card()
+which make sense for the cards' index in a pile
 
 ### get\_stack\_position
 

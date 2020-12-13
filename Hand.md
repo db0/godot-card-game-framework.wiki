@@ -31,6 +31,24 @@ Offsets the hand position based on the configuration
 
 ## Method Descriptions
 
+### get\_rightmost\_card
+
+```gdscript
+func get_rightmost_card() -> Card
+```
+
+A wrapper for the CardContainer's get_last_card()
+which make sense for the cards' index in a hand
+
+### get\_leftmost\_card
+
+```gdscript
+func get_leftmost_card() -> Card
+```
+
+A wrapper for the CardContainer's get_first_card()
+which make sense for the cards' index in a hand
+
 ### shuffle\_cards
 
 ```gdscript

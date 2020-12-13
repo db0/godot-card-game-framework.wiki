@@ -94,12 +94,31 @@ var is_accepted: bool
 If true if this task has been confirmed to run by the player
 Only relevant for optional tasks (see [SP](SP).KEY_IS_OPTIONAL)
 
+### stored\_integer
+
+```gdscript
+var stored_integer: int
+```
+
+This is passed from the [ScriptingEngine](ScriptingEngine) and it stores a value retrieved
+using an ask_integer task. This might be used in this task
+when retrieving subjects if [SP](SP).VALUE_RETRIEVE_INTEGER is used.
+
+### requested\_subjects
+
+```gdscript
+var requested_subjects: int
+```
+
+The amount of subjects card the script requested to modify
+We use this to compare against costs during dry_runs
+
 ## Method Descriptions
 
 ### \_init
 
 ```gdscript
-func _init(card: Card, script: Dictionary, prev_subjects: Array, cost_dry_run: bool) -> var
+func _init(card: Card, script: Dictionary, prev_subjects: Array, cost_dry_run: bool, sceng_stored_int) -> var
 ```
 
 prepares the properties needed by the task to function.

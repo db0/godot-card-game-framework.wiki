@@ -49,6 +49,23 @@ This is checked by the yield in [Card](Card) execute_scripts()
 to know when the cost dry-run has completed, so that it can
 check the state of `can_all_costs_be_paid`.
 
+### stored\_integer
+
+```gdscript
+var stored_integer: int
+```
+
+Stores the inputed integer from the ask_integer task
+
+### wait\_for\_tasks
+
+```gdscript
+var wait_for_tasks
+```
+
+These task will require input from the player, so the subsequent task execution
+needs to wait for their completion
+
 ## Method Descriptions
 
 ### \_init
@@ -99,7 +116,7 @@ Requires the following keys:
 ### move\_card\_to\_container
 
 ```gdscript
-func move_card_to_container(script: ScriptTask) -> void
+func move_card_to_container(script: ScriptTask) -> var
 ```
 
 Task for moving cards to other containers
@@ -116,7 +133,7 @@ The index position the card can be placed in, are:
 ### move\_card\_to\_board
 
 ```gdscript
-func move_card_to_board(script: ScriptTask) -> void
+func move_card_to_board(script: ScriptTask) -> var
 ```
 
 Task for moving card to the board
@@ -127,7 +144,7 @@ Requires the following keys:
 ### move\_card\_cont\_to\_cont
 
 ```gdscript
-func move_card_cont_to_cont(script: ScriptTask) -> void
+func move_card_cont_to_cont(script: ScriptTask) -> var
 ```
 
 Task for moving card from one container to another
@@ -146,7 +163,7 @@ The index position the card can be placed in, are:
 ### move\_card\_cont\_to\_board
 
 ```gdscript
-func move_card_cont_to_board(script: ScriptTask) -> void
+func move_card_cont_to_board(script: ScriptTask) -> var
 ```
 
 Task for playing a card to the board from a container directly.
@@ -216,6 +233,15 @@ func modify_properties(script: ScriptTask) -> int
 ```
 
 Task for modifying a card's properties
+
+### ask\_integer
+
+```gdscript
+func ask_integer(script: ScriptTask) -> var
+```
+
+Requests the player input an integer, then stores it in a script-global
+variable to be used by any subsequent task
 
 ## Signals
 
