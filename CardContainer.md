@@ -14,8 +14,12 @@ and arrange their indexing and visibility
 ### Placements
 
 ```gdscript
-const Placements: Dictionary = {"BOTTOM_LEFT":7,"BOTTOM_MIDDLE":6,"BOTTOM_RIGHT":5,"LEFT_MIDDLE":4,"RIGHT_MIDDLE":3,"TOP_LEFT":2,"TOP_MIDDLE":1,"TOP_RIGHT":0}
+const Placements: Dictionary = {"BOTTOM_LEFT":8,"BOTTOM_MIDDLE":7,"BOTTOM_RIGHT":6,"LEFT_MIDDLE":5,"NONE":0,"RIGHT_MIDDLE":4,"TOP_LEFT":3,"TOP_MIDDLE":2,"TOP_RIGHT":1}
 ```
+
+The various automatic placements possible on a card
+None means the container will not be adjusted as the viewport changes
+All other options will automatically adjust themselves.
 
 ## Property Descriptions
 
@@ -34,6 +38,9 @@ Cache control button
 ```gdscript
 export var placement = 0
 ```
+
+This variable spefifies the position of the card on the game layout
+This position will be retained as the window is resized.
 
 ### manipulation\_buttons
 
