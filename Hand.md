@@ -66,3 +66,13 @@ func draw_card(pile: Pile) -> Card
 Takes the top card from the specified [CardContainer](CardContainer)
 and adds it to this node
 Returns a card object drawn
+
+### re\_place
+
+```gdscript
+func re_place() -> void
+```
+
+Overrides the re_place() function of [CardContainer](CardContainer) in order
+to also resize the hand rect, according to how many other
+CardContainers exist in the same row/column

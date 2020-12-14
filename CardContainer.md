@@ -9,6 +9,14 @@
 The CardContainer is meant to have [Card](Card) objects as children nodes
 and arrange their indexing and visibility
 
+## Enumerations
+
+### Placements
+
+```gdscript
+const Placements: Dictionary = {"BOTTOM_LEFT":7,"BOTTOM_MIDDLE":6,"BOTTOM_RIGHT":5,"LEFT_MIDDLE":4,"RIGHT_MIDDLE":3,"TOP_LEFT":2,"TOP_MIDDLE":1,"TOP_RIGHT":0}
+```
+
 ## Property Descriptions
 
 ### all\_manipulation\_buttons
@@ -20,6 +28,12 @@ var all_manipulation_buttons: Array
 - **Getter**: `get_all_manipulation_buttons`
 
 Cache control button
+
+### placement
+
+```gdscript
+export var placement = 0
+```
 
 ### manipulation\_buttons
 
@@ -169,3 +183,12 @@ func translate_card_index_to_node_index(index: int) -> int
 Translates requested card index to true node index.
 By that, we mean the index the Card object it would have among all its
 siblings, inlcuding non-Card nodes
+
+### re\_place
+
+```gdscript
+func re_place()
+```
+
+Adjusts the placement of the node, according to the placement var
+So that it always stays in the same approximate location

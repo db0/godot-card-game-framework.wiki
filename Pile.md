@@ -110,3 +110,12 @@ func shuffle_cards(animate = true) -> var
 
 Randomly rearranges the order of the [Card](Card) nodes.
 Pile shuffling includes a fancy animation
+
+### re\_place
+
+```gdscript
+func re_place() -> void
+```
+
+Overrides the re_place() function of [Pile](Pile) in order
+to also restack the cards

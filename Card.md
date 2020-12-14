@@ -361,10 +361,10 @@ func get_class()
 Overrides the built-in get_class to
 Returns "Card" instead of "Area2D"
 
-### reorganizeSelf
+### reorganize\_self
 
 ```gdscript
-func reorganizeSelf() -> void
+func reorganize_self() -> void
 ```
 
 Ensures the card is placed in the right position in the hand
