@@ -11,15 +11,21 @@ and arrange their indexing and visibility
 
 ## Enumerations
 
-### Placements
+### Anchors
 
 ```gdscript
-const Placements: Dictionary = {"BOTTOM_LEFT":8,"BOTTOM_MIDDLE":7,"BOTTOM_RIGHT":6,"LEFT_MIDDLE":5,"NONE":0,"RIGHT_MIDDLE":4,"TOP_LEFT":3,"TOP_MIDDLE":2,"TOP_RIGHT":1}
+const Anchors: Dictionary = {"BOTTOM_LEFT":8,"BOTTOM_MIDDLE":7,"BOTTOM_RIGHT":6,"LEFT_MIDDLE":5,"NONE":0,"RIGHT_MIDDLE":4,"TOP_LEFT":3,"TOP_MIDDLE":2,"TOP_RIGHT":1}
 ```
 
-The various automatic placements possible on a card
-None means the container will not be adjusted as the viewport changes
-All other options will automatically adjust themselves.
+The various automatic Anchors possible for a CardContainer
+NONE means the container will not stay anchored to the screen
+and will not adjust its position if the viewport changes.
+Use this setting if your game is not expected to use different resolutions
+or you want this CardContainer to be placed somewhere other than the
+edge of the viewport (although you could adjust that in code as well)
+
+All other options will automatically adjust the position of the
+CardContainer if the resolution changes
 
 ## Property Descriptions
 
@@ -39,8 +45,36 @@ Cache control button
 export var placement = 0
 ```
 
-This variable spefifies the position of the card on the game layout
-This position will be retained as the window is resized.
+Spefifies the anchor of the card on the screen layout
+This placement will be retained as the window is resized.
+
+### overlap\_shift\_direction
+
+```gdscript
+export var overlap_shift_direction = 0
+```
+
+In case of multiple CardContainers using the same anchor placement,
+specifies whether this container should displace itself to make space
+for the others, and how.
+
+### index\_shift\_priority
+
+```gdscript
+export var index_shift_priority = 0
+```
+
+In case of multiple CardContainers using the same anchor placement
+specifies which container should be displaced more.
+
+### accumulated\_shift
+
+```gdscript
+var accumulated_shift: Vector2
+```
+
+Stores how much this container has moved from its original anchor placement
+as a result of other containers sharing the same anchor placement
 
 ### manipulation\_buttons
 
@@ -79,6 +113,8 @@ Shuffle button
 ```gdscript
 var highlight: Node
 ```
+
+Container higlight
 
 ## Method Descriptions
 

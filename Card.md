@@ -325,7 +325,7 @@ Getter for card_rotation
 ### move\_to
 
 ```gdscript
-func move_to(targetHost: Node2D, index: int = -1, boardPosition: Vector2 = "(-1, -1)") -> var
+func move_to(targetHost, index: int = -1, boardPosition: Vector2 = "(-1, -1)") -> var
 ```
 
 Arranges so that the card enters the chosen container.

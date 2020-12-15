@@ -92,3 +92,12 @@ func sort_card_containers(c1, c2) -> bool
 ```
 
 Used with sort_custom to find the highest child index among multiple cards
+
+### sort\_by\_shift\_priority <small>(static)</small>
+
+```gdscript
+func sort_by_shift_priority(c1, c2) -> bool
+```
+
+Returns an array of CardContainers sorted reverse order of whichever
+has to be shifted first to resolve duplicate anchor placement
