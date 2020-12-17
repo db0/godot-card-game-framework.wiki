@@ -36,6 +36,12 @@ var view_button: Node
 
 Popup View button for Piles
 
+### card\_count\_label
+
+```gdscript
+var card_count_label: Node
+```
+
 ## Method Descriptions
 
 ### add\_child
@@ -50,6 +56,12 @@ This way the control node intercepts any inputs.
 
 Also checks if the popup window is currently open, and puts the card
 directly there in that case.
+
+### remove\_child
+
+```gdscript
+func remove_child(node, _legible_unique_name = false) -> void
+```
 
 ### reorganize\_stack
 

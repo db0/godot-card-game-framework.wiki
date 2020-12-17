@@ -48,6 +48,9 @@ a cyclic reference as the scripting engine refers back to the Card class.
 export var properties: Dictionary = {}
 ```
 
+The properties dictionary will be filled in by the setup() code
+according to the card definintion.
+
 ### scripts
 
 ```gdscript
@@ -113,6 +116,15 @@ If not set, will be set to the value of the Name label in the front.
 if that is also not set, will be set.
 to the human-readable value of the "name" node property.
 
+### card\_back\_design
+
+```gdscript
+export var card_back_design = "[PackedScene:5518]"
+```
+
+Contains the scene which has the Card Back design to use for this card type
+It needs to be scene which uses a CardBack class script.
+
 ### state
 
 ```gdscript
@@ -153,11 +165,12 @@ If true, the card will be displayed faceup. If false, it will be facedown
 ### card\_back
 
 ```gdscript
-var card_back
+var card_back: CardBack
 ```
 
-The node which has the image of the card back
+The node which has the design of the card back
 And the methods which are used for its potential animation.
+This will be loaded in `_init_card_back()`
 
 ### buttons
 
@@ -198,7 +211,7 @@ The node which manipulates the highlight borders.
 ### setup
 
 ```gdscript
-func setup(cname: String) -> void
+func setup() -> void
 ```
 
 This function handles filling up the card's labels according to its
@@ -209,6 +222,10 @@ card definition dictionary entry.
 ```gdscript
 func modify_property(property: String, value, is_init = false, check: bool = false) -> int
 ```
+
+Changes the property stored in the properties dictionary of this card
+and modified the card front labels so that they display the correct
+text
 
 ### set\_is\_attachment
 
