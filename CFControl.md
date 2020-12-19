@@ -49,6 +49,12 @@ var ut: bool
 
 Unit Testing flag
 
+### are\_all\_nodes\_mapped
+
+```gdscript
+var are_all_nodes_mapped: bool
+```
+
 ### game\_rng\_seed
 
 ```gdscript
@@ -110,6 +116,15 @@ Game random number generator
 
 ## Method Descriptions
 
+### map\_node
+
+```gdscript
+func map_node(node) -> void
+```
+
+The below code allows us to quickly refer to nodes meant to host cards
+(i.e. parents) using an human-readable name
+
 ### set\_seed
 
 ```gdscript
@@ -141,6 +156,10 @@ func load_script_definitions() -> Dictionary
 ```
 
 Returns a Dictionary with the combined Script definitions of all set files
+
+## Signals
+
+- signal all_nodes_mapped(): 
 
 ## Sub\-classes
 

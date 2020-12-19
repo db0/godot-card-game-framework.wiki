@@ -29,16 +29,6 @@ CardContainer if the resolution changes
 
 ## Property Descriptions
 
-### all\_manipulation\_buttons
-
-```gdscript
-var all_manipulation_buttons: Array
-```
-
-- **Getter**: `get_all_manipulation_buttons`
-
-Cache control button
-
 ### placement
 
 ```gdscript

@@ -2,7 +2,7 @@
 
 # Board
 
-**Extends:** [Node2D](../Node2D)
+**Extends:** [Control](../Control)
 
 ## Description
 

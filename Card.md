@@ -119,11 +119,17 @@ to the human-readable value of the "name" node property.
 ### card\_back\_design
 
 ```gdscript
-export var card_back_design = "[PackedScene:5518]"
+export var card_back_design: PackedScene = "[Object:null]"
 ```
 
 Contains the scene which has the Card Back design to use for this card type
 It needs to be scene which uses a CardBack class script.
+
+### card\_front\_design
+
+```gdscript
+export var card_front_design: PackedScene = "[Object:null]"
+```
 
 ### state
 
@@ -171,6 +177,12 @@ var card_back: CardBack
 The node which has the design of the card back
 And the methods which are used for its potential animation.
 This will be loaded in `_init_card_back()`
+
+### card\_front
+
+```gdscript
+var card_front: CardFront
+```
 
 ### buttons
 

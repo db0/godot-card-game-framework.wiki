@@ -25,22 +25,6 @@ The focus style used by the engine
 * VIEWPORT means that a larger version of the card appears when mousing over it
 * BOTH means SCALED + VIEWPORT
 
-### ShuffleStyle
-
-```gdscript
-const ShuffleStyle: Dictionary = {"AUTO":0,"CORGI":3,"NONE":1,"OVERHAND":6,"RANDOM":2,"SNAP":5,"SPLASH":4}
-```
-
-Options for pile shuffle styles.
-* auto: Will choose a shuffle animation depending on the amount of
-	cards in the pile.
-* none: No shuffle animation for this pile.
-* random: Will choose a random shuffle style each time a shuffle is requested.
-* corgi: Looks better on a small amount of cards (0 to 30)
-* splash: Looks better on a moderate amount of cards (30+)
-* snap: For serious people with no time to waste.
-* overhand: Shuffles deck in 3 vertical raises. Best fit for massive amounts (60+)
-
 ### ReturnCode
 
 ```gdscript
@@ -52,19 +36,6 @@ The possible return codes a function can return
 * OK is returned when the function did not end up doing any changes
 * CHANGE is returned when the function modified the card properties in some way
 * FAILED is returned when the function failed to modify the card for some reason
-
-### IndexShiftPriority
-
-```gdscript
-const IndexShiftPriority: Dictionary = {"HIGHER":1,"LOWER":0}
-```
-
-Options for displacing choosing which of the [CardContainer](CardContainer)s
-sharing the same anchor to displace more.
-* LOWER: The CardContainer with the lowest index will be displaced more
-* HIGHER: The CardContainer with the highest index will be displaced more
-Do not mix containers using both of these settings, unless the conflicting
-container's OverlapShiftDirection is set to "NONE"
 
 ### OverlapShiftDirection
 
@@ -82,6 +53,35 @@ Options for displacing [CardContainer](CardContainer)s sharing the same anchor
 	this container is using one of the right anchors.
 * RIGHT: This CardContainer will be displaced rightwards.Typically used when
 	this container is using one of the left anchors.
+
+### ShuffleStyle
+
+```gdscript
+const ShuffleStyle: Dictionary = {"AUTO":0,"CORGI":3,"NONE":1,"OVERHAND":6,"RANDOM":2,"SNAP":5,"SPLASH":4}
+```
+
+Options for pile shuffle styles.
+* auto: Will choose a shuffle animation depending on the amount of
+	cards in the pile.
+* none: No shuffle animation for this pile.
+* random: Will choose a random shuffle style each time a shuffle is requested.
+* corgi: Looks better on a small amount of cards (0 to 30)
+* splash: Looks better on a moderate amount of cards (30+)
+* snap: For serious people with no time to waste.
+* overhand: Shuffles deck in 3 vertical raises. Best fit for massive amounts (60+)
+
+### IndexShiftPriority
+
+```gdscript
+const IndexShiftPriority: Dictionary = {"HIGHER":1,"LOWER":0}
+```
+
+Options for displacing choosing which of the [CardContainer](CardContainer)s
+sharing the same anchor to displace more.
+* LOWER: The CardContainer with the lowest index will be displaced more
+* HIGHER: The CardContainer with the highest index will be displaced more
+Do not mix containers using both of these settings, unless the conflicting
+container's OverlapShiftDirection is set to "NONE"
 
 ## Constants Descriptions
 
@@ -141,6 +141,17 @@ const CARD_SET_NAME_PREPEND: String = "SetDefinition_"
 
 The text which is prepended to files to signify the contain
 Card definitions for a specific set
+
+### CRITICAL\_NODES
+
+```gdscript
+const CRITICAL_NODES: Array = ["board","hand","deck","discard"]
+```
+
+This list needs to hold the names of all your critical nodes
+by which we mean, the Board and all CardContainers.
+
+**Do not list Main**
 
 ### DISABLE\_BOARD\_DROP
 
@@ -211,21 +222,6 @@ const NEIGHBOUR_PUSH: float = 0.75
 The amount of distance neighboring cards are pushed during card focus
 
 It's based on the card width. Bigger percentage means larger push.
-
-### NODES\_MAP
-
-```gdscript
-const NODES_MAP: Dictionary = {"board":"Board","deck":"Board/Deck","discard":"Board/DiscardPile","hand":"Board/Hand"}
-```
-
-The below vars predefine the position in your node structure
-to reach the nodes relevant to the cards.
-
-Adapt this according to your node structure. Do not prepent /root in front,
-as this is assumed.
-
-Optimally this should be moved to its own reference class
-and set in the autoloader
 
 ### PATH\_ASSETS
 
@@ -310,7 +306,7 @@ to allow the player to add a remove more of the same
 ### TARGETTING\_ARROW\_COLOUR
 
 ```gdscript
-const TARGET_HOVER_COLOUR: Color = "0,0.52,1.3,1.3"
+const TARGETTING_ARROW_COLOUR: Color = "0,0.52,1.3,1.3"
 ```
 
 The colour to use when hovering over a card with an targetting arrow
@@ -324,7 +320,7 @@ You can change the colour to something else if  you want however
 ### TARGET\_HOVER\_COLOUR
 
 ```gdscript
-const TARGET_HOVER_COLOUR: Color = "0,0.52,1.3,1.3"
+const TARGETTING_ARROW_COLOUR: Color = "0,0.52,1.3,1.3"
 ```
 
 The colour to use when hovering over a card with an targetting arrow

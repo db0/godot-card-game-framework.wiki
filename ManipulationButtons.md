@@ -8,6 +8,17 @@
 
 ## Property Descriptions
 
+### needed\_buttons
+
+```gdscript
+var needed_buttons: Dictionary
+```
+
+This variable hold definitions for which buttons to create on this card.
+
+The dictionary key is the button name, and the value is the text to add
+to the button label.
+
 ### owner\_node
 
 ```gdscript
@@ -17,6 +28,14 @@ var owner_node
 Hold the node which owns this node.
 
 ## Method Descriptions
+
+### spawn\_manipulation\_buttons
+
+```gdscript
+func spawn_manipulation_buttons() -> void
+```
+
+Adds an amount of manipulation buttons to the card
 
 ### are\_hovered
 
@@ -54,7 +73,7 @@ Changes the hosted button node mouse filters
 ### set\_button\_visible
 
 ```gdscript
-func set_button_visible(button: String, value: bool) -> void
+func set_button_visible(button_name: String, value: bool) -> void
 ```
 
 Sets one specific button to be (in)visible (and thus active) on demand

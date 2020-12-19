@@ -11,6 +11,17 @@ to the player and provides methods for retrieving and viewing them
 
 ## Property Descriptions
 
+### pile\_name
+
+```gdscript
+export var pile_name: String = ""
+```
+
+- **Setter**: `set_pile_name`
+
+The pile's name. If this value is changed, it will change the
+`pile_name_label` text.
+
 ### shuffle\_style
 
 ```gdscript
@@ -36,13 +47,32 @@ var view_button: Node
 
 Popup View button for Piles
 
+### pile\_name\_label
+
+```gdscript
+var pile_name_label: Node
+```
+
+The label node where the pile_name is written.
+
 ### card\_count\_label
 
 ```gdscript
 var card_count_label: Node
 ```
 
+The label node which shows the amount of cards in the pile.
+
 ## Method Descriptions
+
+### set\_pile\_name
+
+```gdscript
+func set_pile_name(value: String) -> void
+```
+
+Setter for pile_name.
+Also sets `pile_name_label` to the provided value.
 
 ### add\_child
 
@@ -62,6 +92,10 @@ directly there in that case.
 ```gdscript
 func remove_child(node, _legible_unique_name = false) -> void
 ```
+
+Overrides the function which removed chilren nodes so that it detects
+when a Card class is removed. In that case it also shows
+this container's "floor" if it was the last card in the pile.
 
 ### reorganize\_stack
 
@@ -113,6 +147,8 @@ which make sense for the cards' index in a pile
 ```gdscript
 func get_stack_position(card: Card) -> Vector2
 ```
+
+Returns the position among other cards the specified card should have.
 
 ### shuffle\_cards
 
