@@ -55,6 +55,9 @@ Unit Testing flag
 var are_all_nodes_mapped: bool
 ```
 
+If this is false, all CardContainers will pause in their ready() scene
+until all other CardContainers have been mapped.
+
 ### game\_rng\_seed
 
 ```gdscript
@@ -123,7 +126,11 @@ func map_node(node) -> void
 ```
 
 The below code allows us to quickly refer to nodes meant to host cards
-(i.e. parents) using an human-readable name
+(i.e. parents) using an human-readable name.
+
+Since the fully mapped NMAP variable is critical for the good functioning
+of the framework, all CardContainers will wait in their ready() process
+for NMAP to be completed.
 
 ### set\_seed
 

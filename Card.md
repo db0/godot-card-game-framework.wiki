@@ -131,6 +131,16 @@ It needs to be scene which uses a CardBack class script.
 export var card_front_design: PackedScene = "[Object:null]"
 ```
 
+### card\_size
+
+```gdscript
+var card_size: Vector2
+```
+
+- **Setter**: `set_card_size`
+
+Ensures all nodes fit inside this rect.
+
 ### state
 
 ```gdscript
@@ -238,6 +248,12 @@ func modify_property(property: String, value, is_init = false, check: bool = fal
 Changes the property stored in the properties dictionary of this card
 and modified the card front labels so that they display the correct
 text
+
+### set\_card\_size
+
+```gdscript
+func set_card_size(value: Vector2) -> void
+```
 
 ### set\_is\_attachment
 

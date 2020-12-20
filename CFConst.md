@@ -37,22 +37,18 @@ The possible return codes a function can return
 * CHANGE is returned when the function modified the card properties in some way
 * FAILED is returned when the function failed to modify the card for some reason
 
-### OverlapShiftDirection
+### IndexShiftPriority
 
 ```gdscript
-const OverlapShiftDirection: Dictionary = {"DOWN":2,"LEFT":3,"NONE":0,"RIGHT":4,"UP":1}
+const IndexShiftPriority: Dictionary = {"HIGHER":1,"LOWER":0}
 ```
 
-Options for displacing [CardContainer](CardContainer)s sharing the same anchor
-* NONE: This CardContainer will never be displaced from its position
-* UP: This CardContainer will be displaced upwards. Typically used when
-	this container is using one of the bottom anchors.
-* DOWN: This CardContainer will be displaced downwards.Typically used when
-	this container is using one of the top anchors.
-* LEFT: This CardContainer will be displaced leftwards. Typically used when
-	this container is using one of the right anchors.
-* RIGHT: This CardContainer will be displaced rightwards.Typically used when
-	this container is using one of the left anchors.
+Options for displacing choosing which of the [CardContainer](CardContainer)s
+sharing the same anchor to displace more.
+* LOWER: The CardContainer with the lowest index will be displaced more
+* HIGHER: The CardContainer with the highest index will be displaced more
+Do not mix containers using both of these settings, unless the conflicting
+container's OverlapShiftDirection is set to "NONE"
 
 ### ShuffleStyle
 
@@ -70,18 +66,22 @@ Options for pile shuffle styles.
 * snap: For serious people with no time to waste.
 * overhand: Shuffles deck in 3 vertical raises. Best fit for massive amounts (60+)
 
-### IndexShiftPriority
+### OverlapShiftDirection
 
 ```gdscript
-const IndexShiftPriority: Dictionary = {"HIGHER":1,"LOWER":0}
+const OverlapShiftDirection: Dictionary = {"DOWN":2,"LEFT":3,"NONE":0,"RIGHT":4,"UP":1}
 ```
 
-Options for displacing choosing which of the [CardContainer](CardContainer)s
-sharing the same anchor to displace more.
-* LOWER: The CardContainer with the lowest index will be displaced more
-* HIGHER: The CardContainer with the highest index will be displaced more
-Do not mix containers using both of these settings, unless the conflicting
-container's OverlapShiftDirection is set to "NONE"
+Options for displacing [CardContainer](CardContainer)s sharing the same anchor
+* NONE: This CardContainer will never be displaced from its position
+* UP: This CardContainer will be displaced upwards. Typically used when
+	this container is using one of the bottom anchors.
+* DOWN: This CardContainer will be displaced downwards.Typically used when
+	this container is using one of the top anchors.
+* LEFT: This CardContainer will be displaced leftwards. Typically used when
+	this container is using one of the right anchors.
+* RIGHT: This CardContainer will be displaced rightwards.Typically used when
+	this container is using one of the left anchors.
 
 ## Constants Descriptions
 
@@ -142,16 +142,16 @@ const CARD_SET_NAME_PREPEND: String = "SetDefinition_"
 The text which is prepended to files to signify the contain
 Card definitions for a specific set
 
-### CRITICAL\_NODES
+### CARD\_SIZE
 
 ```gdscript
-const CRITICAL_NODES: Array = ["board","hand","deck","discard"]
+const CARD_SIZE: Vector2 = "(150, 240)"
 ```
 
-This list needs to hold the names of all your critical nodes
-by which we mean, the Board and all CardContainers.
-
-**Do not list Main**
+The card size you want your  cards to have.
+This will also adjust all CardContainers to match
+If you modify this property, you **must** adjust
+the min_rect of the various control nodes inside the card front and back scenes.
 
 ### DISABLE\_BOARD\_DROP
 
@@ -306,7 +306,7 @@ to allow the player to add a remove more of the same
 ### TARGETTING\_ARROW\_COLOUR
 
 ```gdscript
-const TARGETTING_ARROW_COLOUR: Color = "0,0.52,1.3,1.3"
+const TARGET_HOVER_COLOUR: Color = "0,0.52,1.3,1.3"
 ```
 
 The colour to use when hovering over a card with an targetting arrow
@@ -320,7 +320,7 @@ You can change the colour to something else if  you want however
 ### TARGET\_HOVER\_COLOUR
 
 ```gdscript
-const TARGETTING_ARROW_COLOUR: Color = "0,0.52,1.3,1.3"
+const TARGET_HOVER_COLOUR: Color = "0,0.52,1.3,1.3"
 ```
 
 The colour to use when hovering over a card with an targetting arrow

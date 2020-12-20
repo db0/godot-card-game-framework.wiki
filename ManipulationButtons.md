@@ -8,6 +8,12 @@
 
 ## Property Descriptions
 
+### manipulation\_button
+
+```gdscript
+export var manipulation_button: PackedScene = "[Object:null]"
+```
+
 ### needed\_buttons
 
 ```gdscript
