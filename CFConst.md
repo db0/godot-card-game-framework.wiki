@@ -54,6 +54,19 @@ Options for displacing [CardContainer](CardContainer)s sharing the same anchor
 * RIGHT: This CardContainer will be displaced rightwards.Typically used when
 	this container is using one of the left anchors.
 
+### IndexShiftPriority
+
+```gdscript
+const IndexShiftPriority: Dictionary = {"HIGHER":1,"LOWER":0}
+```
+
+Options for displacing choosing which of the [CardContainer](CardContainer)s
+sharing the same anchor to displace more.
+* LOWER: The CardContainer with the lowest index will be displaced more
+* HIGHER: The CardContainer with the highest index will be displaced more
+Do not mix containers using both of these settings, unless the conflicting
+container's OverlapShiftDirection is set to "NONE"
+
 ### ShuffleStyle
 
 ```gdscript
@@ -69,19 +82,6 @@ Options for pile shuffle styles.
 * splash: Looks better on a moderate amount of cards (30+)
 * snap: For serious people with no time to waste.
 * overhand: Shuffles deck in 3 vertical raises. Best fit for massive amounts (60+)
-
-### IndexShiftPriority
-
-```gdscript
-const IndexShiftPriority: Dictionary = {"HIGHER":1,"LOWER":0}
-```
-
-Options for displacing choosing which of the [CardContainer](CardContainer)s
-sharing the same anchor to displace more.
-* LOWER: The CardContainer with the lowest index will be displaced more
-* HIGHER: The CardContainer with the highest index will be displaced more
-Do not mix containers using both of these settings, unless the conflicting
-container's OverlapShiftDirection is set to "NONE"
 
 ## Constants Descriptions
 
@@ -357,7 +357,7 @@ to allow the player to add a remove more of the same
 ### TARGETTING\_ARROW\_COLOUR
 
 ```gdscript
-const TARGET_HOVER_COLOUR: Color = "0,0.52,1.3,1.3"
+const TARGETTING_ARROW_COLOUR: Color = "0,0.52,1.3,1.3"
 ```
 
 The colour to use when hovering over a card with an targetting arrow
@@ -371,7 +371,7 @@ You can change the colour to something else if  you want however
 ### TARGET\_HOVER\_COLOUR
 
 ```gdscript
-const TARGET_HOVER_COLOUR: Color = "0,0.52,1.3,1.3"
+const TARGETTING_ARROW_COLOUR: Color = "0,0.52,1.3,1.3"
 ```
 
 The colour to use when hovering over a card with an targetting arrow

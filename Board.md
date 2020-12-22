@@ -51,3 +51,11 @@ func get_card_index(card: Card) -> int
 ```
 
 Returns an int of the index of the card object requested
+
+### get\_grid
+
+```gdscript
+func get_grid(grid_name: String) -> BoardPlacementGrid
+```
+
+Returns the BoardPlacementGrid object with the specified name

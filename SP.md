@@ -215,6 +215,8 @@ Used when a script is using one of the following tasks
 * shuffle_container
 
 Specifies the destination container to manipulate
+Allowed values:
+* Pile class object
 
 ### KEY\_DEST\_INDEX
 
@@ -228,6 +230,23 @@ in one of the follwing tasks
 * move_card_cont_to_cont
 
 When -1 is defined, it is placed on the last position
+
+### KEY\_GRID\_NAME
+
+```gdscript
+const KEY_GRID_NAME: String = "grid_name"
+```
+
+Used when a script is using one of the following tasks
+* move_card_to_board
+* move_card_cont_to_board
+
+If specified, it will take priority over KEY_BOARD_POSITION
+The card will be placed to the specified grid on the board
+
+This task will not check that the grid exists or that the card's
+mandatory grid name matches the grid name. The game has to be developed
+to not cause this situation.
 
 ### KEY\_IS\_COST
 
@@ -390,6 +409,9 @@ in one of the following tasks
 * move_card_cont_to_cont
 
 Default is to seek card at index 0
+but value can also be set to one of the following
+* KEY_SUBJECT_INDEX_V_TOP
+* KEY_SUBJECT_INDEX_V_BOTTOM
 
 ### KEY\_SUBJECT\_INDEX\_V\_BOTTOM
 

@@ -27,6 +27,15 @@ export var highlight = "0,0.52,1.3,1.3"
 
 Set the highlight colour for all contained BoardPlacementSlot slots
 
+### auto\_extend
+
+```gdscript
+export var auto_extend: bool = false
+```
+
+If set to true, the grid will automatically add more slots
+when find_available_slot() is used and there's no more available slots
+
 ### name\_label
 
 ```gdscript

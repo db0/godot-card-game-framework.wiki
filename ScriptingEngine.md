@@ -169,8 +169,18 @@ func move_card_cont_to_board(script: ScriptTask) -> var
 Task for playing a card to the board from a container directly.
 
 Requires the following keys:
-* "card_index": int
-* "src_container": CardContainer
+* [SP#KEY_SUBJECT]: Can accept one of the following values:
+	* [KEY_SUBJECT_V_TUTOR](SP#KEY_SUBJECT_V_TUTOR)
+	* [KEY_SUBJECT_V_INDEX](SP#KEY_SUBJECT_V_TUTOR)
+* [KEY_SUBJECT_INDEX](SP#KEY_SUBJECT_INDEX): Can accept one of the following values:
+	* int: An integer within the size of the container
+	* [KEY_SUBJECT_INDEX_V_TOP](SP#KEY_SUBJECT_INDEX_V_TOP)
+	* [KEY_SUBJECT_INDEX_V_BOTTOM](SP#KEY_SUBJECT_INDEX_V_BOTTOM)
+	* [VALUE_RETRIEVE_INTEGER](SP#VALUE_RETRIEVE_INTEGER)
+* [KEY_SRC_CONTAINER](SP#KEY_SRC_CONTAINER): [Pile]
+* One of the following keys:
+	* [KEY_GRID_NAME](SP#KEY_SUBJECT_V_TUTOR)
+	* [KEY_BOARD_POSITION](SP#KEY_SUBJECT_V_TUTOR)
 
 ### mod\_tokens
 
