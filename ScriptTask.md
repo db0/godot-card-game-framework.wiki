@@ -123,14 +123,16 @@ func _init(card: Card, script: Dictionary, prev_subjects: Array, cost_dry_run: b
 
 prepares the properties needed by the task to function.
 
-### get
+### get\_property
 
 ```gdscript
-func get(property: String)
+func get_property(property: String, default = null)
 ```
 
 Returns the specified property of the string.
 Also sets appropriate defaults when then property has not beend defined.
+A default value can also be passed directly, which is useful when
+ScriptingEngine has been extended by custom tasks.
 
 ## Signals
 

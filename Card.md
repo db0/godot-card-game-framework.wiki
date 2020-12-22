@@ -19,7 +19,7 @@ If your card node type is not Area2D, make sure you change the extends type.
 ### CardState
 
 ```gdscript
-const CardState: Dictionary = {"DRAGGED":5,"DROPPING_INTO_PILE":9,"DROPPING_TO_BOARD":6,"FOCUSED_IN_HAND":1,"FOCUSED_IN_POPUP":12,"FOCUSED_ON_BOARD":8,"IN_HAND":0,"IN_PILE":10,"IN_POPUP":11,"MOVING_TO_CONTAINER":2,"ON_PLAY_BOARD":7,"PUSHED_ASIDE":4,"REORGANIZING":3,"VIEWPORT_FOCUS":13}
+const CardState: Dictionary = {"DRAGGED":5,"DROPPING_TO_BOARD":6,"FOCUSED_IN_HAND":1,"FOCUSED_IN_POPUP":11,"FOCUSED_ON_BOARD":8,"IN_HAND":0,"IN_PILE":9,"IN_POPUP":10,"MOVING_TO_CONTAINER":2,"ON_PLAY_BOARD":7,"PUSHED_ASIDE":4,"REORGANIZING":3,"VIEWPORT_FOCUS":12}
 ```
 
 All the Card's Finite State Machine states
@@ -28,19 +28,21 @@ This simply is a way to refer to the values with a human-readable name.
 
 See _process_card_state()
 
-## Property Descriptions
-
-### scripting\_engine
+### BoardPlacement
 
 ```gdscript
-var scripting_engine
+const BoardPlacement: Dictionary = {"ANYWHERE":3,"ANY_GRID":2,"NONE":0,"SPECIFIC_GRID":1}
 ```
 
-We cannot preload the scripting engine as a const for the same reason
-We cannot refer to it via class name.
+Specifies where a card is allowed to drop on the board
 
-If we do, it is parsed by the compiler who then considers it
-a cyclic reference as the scripting engine refers back to the Card class.
+* NONE:  Cards cannot be manually dropped on the board
+* SPECIFIC_GRID: Cards can only be manually dropped in Grids of a specific
+name on the board. They will use mandatory_grid_name to specify which grid.
+* ANY_GRID: Cards can only be manually dropped in BoardPlacementGrids
+* ANYWHERE: Cards can only be manually dropped anywhere on the board
+
+## Property Descriptions
 
 ### properties
 
@@ -101,6 +103,20 @@ export var card_rotation: int = 0
 
 Specifies the card rotation in increments of 90 degrees
 
+### board\_placement
+
+```gdscript
+export var board_placement: int = 3
+```
+
+Specifies where on the board the card may be placed
+
+### mandatory\_grid\_name
+
+```gdscript
+export var mandatory_grid_name: String = ""
+```
+
 ### card\_name
 
 ```gdscript
@@ -130,6 +146,18 @@ It needs to be scene which uses a CardBack class script.
 ```gdscript
 export var card_front_design: PackedScene = "[Object:null]"
 ```
+
+### scripting\_engine
+
+```gdscript
+var scripting_engine
+```
+
+We cannot preload the scripting engine as a const for the same reason
+We cannot refer to it via class name.
+
+If we do, it is parsed by the compiler who then considers it
+a cyclic reference as the scripting engine refers back to the Card class.
 
 ### card\_size
 
@@ -177,6 +205,24 @@ var is_faceup: bool
 - **Getter**: `get_is_faceup`
 
 If true, the card will be displayed faceup. If false, it will be facedown
+
+### potential\_host
+
+```gdscript
+var potential_host: Card
+```
+
+We use this to track multiple cards
+when our card is about to drop onto or target them
+
+### potential\_container
+
+```gdscript
+var potential_container
+```
+
+We use this to track multiple [CardContainer](CardContainer)s
+when our card is about to drop onto them
 
 ### card\_back
 
@@ -367,6 +413,14 @@ func get_card_rotation() -> int
 
 Getter for card_rotation
 
+### get\_potential\_placement\_slot
+
+```gdscript
+func get_potential_placement_slot() -> BoardPlacementSlot
+```
+
+Discovers if a grid placement slot is currently highlighted to be used
+
 ### move\_to
 
 ```gdscript
@@ -482,6 +536,22 @@ func animate_shuffle(anim_speed: float, style: int) -> var
 
 Animates a card semi-randomly to make it looks like it's being shuffled
 Then it returns it to its original location
+
+### check\_play\_costs
+
+```gdscript
+func check_play_costs() -> bool
+```
+
+This function can be overriden by any class extending Card, in order to provide
+a way of checking if a card can be played before dragging it out of the hand.
+
+This method will be called while the card is being focused by the player
+If it returns true, the card will be highlighted as normal and the player
+will be able to drag it out of the hand
+
+If it returns false, the card will be highlighted with a red tint, and the
+player will not be able to drag it out of the hand.
 
 ## Signals
 

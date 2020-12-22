@@ -13,6 +13,19 @@ such as:
 * https://github.com/godotengine/godot/issues/16854
 * https://github.com/godotengine/godot/issues/44138
 
+## Constants Descriptions
+
+### MOUSE\_RADIUS
+
+```gdscript
+const MOUSE_RADIUS: int = 2
+```
+
+The amount of radius in pixels that the mouse collision area
+
+This const is sometimes looked-up by other nodes to determine
+their own properties
+
 ## Property Descriptions
 
 ### current\_focused\_card

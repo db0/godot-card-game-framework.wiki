@@ -1,0 +1,88 @@
+<!-- Auto-generated from JSON by GDScript docs maker. Do not edit this document directly. -->
+
+# BoardPlacementGrid
+
+**Extends:** [Control](../Control)
+
+## Description
+
+Creates a GridContainer in which cards can be placed organized next
+to each other.
+
+To use this scene properly, create an inherited scene,
+then add as many instanced BoardPlacementSlots as you need this grid to hold
+
+Adjust its highlight colour and the amount of columns it should have as well
+
+The BoardPlacementSlots will adjust to CFConst.CARD_SIZE on runtime, but
+If you want to visually see on the editor your result
+
+## Property Descriptions
+
+### highlight
+
+```gdscript
+export var highlight = "0,0.52,1.3,1.3"
+```
+
+Set the highlight colour for all contained BoardPlacementSlot slots
+
+### name\_label
+
+```gdscript
+var name_label
+```
+
+Sets a custom label for this grid
+
+## Method Descriptions
+
+### get\_highlighted\_slot
+
+```gdscript
+func get_highlighted_slot() -> BoardPlacementSlot
+```
+
+If a BoardPlacementSlot object child in this container is highlighted
+Returns the object. Else returns null
+
+### get\_slot
+
+```gdscript
+func get_slot(idx: int) -> BoardPlacementSlot
+```
+
+Returns the slot at the specified index.
+
+### add\_slot
+
+```gdscript
+func add_slot() -> BoardPlacementSlot
+```
+
+Adds new placement slot to the grid.
+Returns the slot object
+
+### find\_available\_slot
+
+```gdscript
+func find_available_slot() -> BoardPlacementSlot
+```
+
+Returns a slot that is not currently occupied by a card
+
+### get\_all\_slots
+
+```gdscript
+func get_all_slots() -> Array
+```
+
+Returns an array containing all the BoardPlacementSlots
+
+### get\_slot\_count
+
+```gdscript
+func get_slot_count() -> int
+```
+
+Returns the amount of BoardPlacementSlot contained.

@@ -37,18 +37,22 @@ The possible return codes a function can return
 * CHANGE is returned when the function modified the card properties in some way
 * FAILED is returned when the function failed to modify the card for some reason
 
-### IndexShiftPriority
+### OverlapShiftDirection
 
 ```gdscript
-const IndexShiftPriority: Dictionary = {"HIGHER":1,"LOWER":0}
+const OverlapShiftDirection: Dictionary = {"DOWN":2,"LEFT":3,"NONE":0,"RIGHT":4,"UP":1}
 ```
 
-Options for displacing choosing which of the [CardContainer](CardContainer)s
-sharing the same anchor to displace more.
-* LOWER: The CardContainer with the lowest index will be displaced more
-* HIGHER: The CardContainer with the highest index will be displaced more
-Do not mix containers using both of these settings, unless the conflicting
-container's OverlapShiftDirection is set to "NONE"
+Options for displacing [CardContainer](CardContainer)s sharing the same anchor
+* NONE: This CardContainer will never be displaced from its position
+* UP: This CardContainer will be displaced upwards. Typically used when
+	this container is using one of the bottom anchors.
+* DOWN: This CardContainer will be displaced downwards.Typically used when
+	this container is using one of the top anchors.
+* LEFT: This CardContainer will be displaced leftwards. Typically used when
+	this container is using one of the right anchors.
+* RIGHT: This CardContainer will be displaced rightwards.Typically used when
+	this container is using one of the left anchors.
 
 ### ShuffleStyle
 
@@ -66,22 +70,18 @@ Options for pile shuffle styles.
 * snap: For serious people with no time to waste.
 * overhand: Shuffles deck in 3 vertical raises. Best fit for massive amounts (60+)
 
-### OverlapShiftDirection
+### IndexShiftPriority
 
 ```gdscript
-const OverlapShiftDirection: Dictionary = {"DOWN":2,"LEFT":3,"NONE":0,"RIGHT":4,"UP":1}
+const IndexShiftPriority: Dictionary = {"HIGHER":1,"LOWER":0}
 ```
 
-Options for displacing [CardContainer](CardContainer)s sharing the same anchor
-* NONE: This CardContainer will never be displaced from its position
-* UP: This CardContainer will be displaced upwards. Typically used when
-	this container is using one of the bottom anchors.
-* DOWN: This CardContainer will be displaced downwards.Typically used when
-	this container is using one of the top anchors.
-* LEFT: This CardContainer will be displaced leftwards. Typically used when
-	this container is using one of the right anchors.
-* RIGHT: This CardContainer will be displaced rightwards.Typically used when
-	this container is using one of the left anchors.
+Options for displacing choosing which of the [CardContainer](CardContainer)s
+sharing the same anchor to displace more.
+* LOWER: The CardContainer with the lowest index will be displaced more
+* HIGHER: The CardContainer with the highest index will be displaced more
+Do not mix containers using both of these settings, unless the conflicting
+container's OverlapShiftDirection is set to "NONE"
 
 ## Constants Descriptions
 
@@ -123,6 +123,18 @@ More than 0 and the card will appear hidden under the display area.
 
 Less than 0 and it will float higher than the bottom of the viewport
 
+### CANNOT\_PAY\_COST\_COLOUR
+
+```gdscript
+const CANNOT_PAY_COST_COLOUR: Color = "1.3,0,0,1.3"
+```
+
+The colour to use when hovering over a card in hand and the
+`_check_play_costs()` function returns false, signifying the card
+should be be draggable out of the hand
+
+Reduce the multiplier to reduce glow effect or stop it altogether
+
 ### CARD\_SCALE\_WHILE\_DRAGGING
 
 ```gdscript
@@ -153,15 +165,44 @@ This will also adjust all CardContainers to match
 If you modify this property, you **must** adjust
 the min_rect of the various control nodes inside the card front and back scenes.
 
-### DISABLE\_BOARD\_DROP
+### DISABLE\_DRAGGING\_FROM\_BOARD
 
 ```gdscript
-const DISABLE_BOARD_DROP: bool = false
+const DISABLE_DRAGGING_FROM_BOARD: bool = false
 ```
 
-When this is set, the player cannot drop cards on the board.
-If the card is not hovering over a pile when it is dropped, it will
-simply return to its originating container
+If true, the player will not be able to drag cards around the board manually
+
+### DISABLE\_DRAGGING\_FROM\_HAND
+
+```gdscript
+const DISABLE_DRAGGING_FROM_HAND: bool = false
+```
+
+If true, the player will not be able to drag cards out of the hand manually
+
+### DISABLE\_DRAGGING\_FROM\_PILE
+
+```gdscript
+const DISABLE_DRAGGING_FROM_PILE: bool = false
+```
+
+If true, the player will not be able to drag cards out of piles
+(Either directly from top, or from popup windows)
+
+### DISABLE\_DROPPING\_TO\_CARDCONTAINERS
+
+```gdscript
+const DISABLE_DROPPING_TO_CARDCONTAINERS: bool = false
+```
+
+If true, the player will not be able to drop dragged cards back into
+CardContainers. The player will only be allowed to drop cards to the board
+or back into the container they picked them front
+The game logic will have to provide another way to send cards to the various
+piles
+Be careful with this setting, as it will allow the player to drop cards
+on top of the hand or pile areas.
 
 ### FANCY\_MOVEMENT
 
@@ -258,6 +299,16 @@ const PATH_CUSTOM: String = "res://src/custom/"
 
 The path where scenes and scripts customized for this specific game exist
 (e.g. board, card back etc)
+
+### PATH\_SCRIPTING\_ENGINE
+
+```gdscript
+const PATH_SCRIPTING_ENGINE: String = "res://src/core/ScriptingEngine.gd"
+```
+
+This specifie the path the the Scripting Engine. If you wish to extend
+The scripting engine functionality with your own tasks,
+Point this to your own script file.
 
 ### PATH\_SETS
 
