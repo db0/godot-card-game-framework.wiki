@@ -21,7 +21,7 @@ It also provides a few static functions for comparing filters
 const FILTER_DEGREES: String = "filter_degrees"
 ```
 
-Filter used in for checking against [TRIGGER_DEGREES](#KEY_TOKEN_MODIFICATION)
+Filter used in for checking against [TRIGGER_DEGREES](#KEY_MODIFICATION)
 
 ### FILTER\_DESTINATION
 
@@ -53,7 +53,7 @@ property name changed, and its new and old values.
 
 The filter specified in the card script definition, will have
 as the requested property filter, a dictionary inside the card_scripts
-with the key FILTER_MODIFIED_PROPERTIES(#FILTER_MODIFIED_PROPERTIES).
+with the key [FILTER_MODIFIED_PROPERTIES](#FILTER_MODIFIED_PROPERTIES).
 
 Inside that dictionary will be another dictionary with one key per
 property. That key inside will (optionally) have yet another dictionary
@@ -158,8 +158,8 @@ Filter used for checking against [TRIGGER_TOKEN_NAME](#TRIGGER_TOKEN_NAME)
 const KEY_ASK_INTEGER_MAX: String = "ask_int_max"
 ```
 
-Used by the "ask_integer" task. Specifies the maximum value the number
-needs to have
+Used by the [ask_integer](ScriptingEngine#ask_integer) task.
+Specifies the maximum value the number needs to have
 
 ### KEY\_ASK\_INTEGER\_MIN
 
@@ -167,8 +167,8 @@ needs to have
 const KEY_ASK_INTEGER_MIN: String = "ask_int_min"
 ```
 
-Used by the "ask_integer" task. Specifies the minimum value the number
-needs to have
+Used by the [ask_integer](ScriptingEngine#ask_integer) task.
+Specifies the minimum value the number needs to have
 
 ### KEY\_BOARD\_POSITION
 
@@ -176,7 +176,8 @@ needs to have
 const KEY_BOARD_POSITION: String = "board_position"
 ```
 
-Used when a script is using the move_card_to_board task
+Used when a script is using the
+[move_card_to_board](ScriptingEngine#move_card_to_board) task
 
 If Vector2(-1,-1) is specified, it uses the mouse position
 which obviously not good for scripts
@@ -187,7 +188,7 @@ which obviously not good for scripts
 const KEY_CARD_SCENE: String = "card_scene"
 ```
 
-Used when a script is using the spawn_card task
+Used when a script is using the [spawn_card](ScriptingEngine#spawn_card) task.
 
 This is the path to the card template scene to use for this card
 
@@ -197,7 +198,7 @@ This is the path to the card template scene to use for this card
 const KEY_DEGREES: String = "degrees"
 ```
 
-Used when a script is using the rotate_card task
+Used when a script is using the [rotate_card](ScriptingEngine#rotate_card) task.
 
 These are the degress in multiples of 90, that the subjects will be rotated.
 
@@ -238,7 +239,8 @@ can also be used instead of 0 and -1.
 const KEY_GRID_NAME: String = "grid_name"
 ```
 
-Used when a script is using the move_card_to_board task
+Used when a script is using the
+[move_card_to_board](ScriptingEngine#move_card_to_board) task
 
 If specified, it will take priority over [KEY_BOARD_POSITION](#KEY_BOARD_POSITION)
 The card will be placed to the specified grid on the board
@@ -310,6 +312,18 @@ If that task is a cost, it will also prevent subsequent tasks from firing
 
 At the script level, the whole script if cancelled.
 
+### KEY\_MODIFICATION
+
+```gdscript
+const KEY_MODIFICATION: String = "modification"
+```
+
+Used when a script is using one of the following tasks:
+* [mod_tokens](ScriptingEngine#mod_tokens)
+
+It specifies the amount we're setting/modifying
+or setting it to the exact one
+
 ### KEY\_MODIFY\_PROPERTIES
 
 ```gdscript
@@ -325,9 +339,22 @@ The value is supposed to be a dictionary of `"property name": value` entries
 const KEY_SET_FACEUP: String = "set_faceup"
 ```
 
-Used when a script is using the flip_card task. Values are:
+Used when a script is using the [flip_card](ScriptingEngine#flip_card) task.
+Values are:
 * true: The card will be set face-up
 * false: The card will be set face-down
+
+### KEY\_SET\_TO\_MOD
+
+```gdscript
+const KEY_SET_TO_MOD: String = "set_to_mod"
+```
+
+Used when a script is using one of the following tasks:
+* [mod_tokens](ScriptingEngine#mod_tokens)
+
+It specifies if we're modifying the existing amount
+or setting it to the exact one
 
 ### KEY\_SRC\_CONTAINER
 
@@ -488,37 +515,15 @@ const KEY_SUBJECT_V_TUTOR: String = "tutor"
 then we search all cards on the specified
 pile by node order, and pick the first candidate that matches the filter
 
-### KEY\_TOKEN\_MODIFICATION
-
-```gdscript
-const KEY_TOKEN_MODIFICATION: String = "modification"
-```
-
-Used when a script is using the mod_tokens task
-
-It specifies the amount we're setting/modifying
-or setting it to the exact one
-
 ### KEY\_TOKEN\_NAME
 
 ```gdscript
 const KEY_TOKEN_NAME: String = "token_name"
 ```
 
-Used when a script is using the mod_tokens task
+Used when a script is using the [mod_tokens](ScriptingEngine#mod_tokens) task.
 
 It specifies the name of the token we're modifying
-
-### KEY\_TOKEN\_SET\_TO\_MOD
-
-```gdscript
-const KEY_TOKEN_SET_TO_MOD: String = "set_to_mod"
-```
-
-Used when a script is using the mod_tokens task
-
-It specifies if we're modifying the existing amount
-or setting it to the exact one
 
 ### KEY\_TRIGGER
 
@@ -678,11 +683,12 @@ const VALUE_RETRIEVE_INTEGER: String = "retrieve_integer"
 ```
 
 This is a versatile value that can be inserted into any various keys
-when a task needs to use a previously inputed integer.
+when a task needs to use a previously inputed integer provided
+with a [ask_integer](ScriptingEngine#ask_integer) task.
 When detected ,the task will retrieve the stored number and use it as specified
 
 The following keys support this value
-* [KEY_TOKEN_MODIFICATION](#KEY_TOKEN_MODIFICATION)
+* [KEY_MODIFICATION](#KEY_MODIFICATION)
 * [KEY_SUBJECT_COUNT](#KEY_SUBJECT_COUNT) (only for specific tasks, see documentation)
 
 ## Method Descriptions

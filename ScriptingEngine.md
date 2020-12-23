@@ -95,10 +95,10 @@ func rotate_card(script: ScriptTask) -> int
 
 Task for rotating cards
 
-Supports KEY_IS_COST.
+Supports [KEY_IS_COST](SP#KEY_IS_COST).
 
 Requires the following keys:
-* "degrees": int
+* [KEY_DEGREES](SP#KEY_DEGREES)
 
 ### flip\_card
 
@@ -108,10 +108,10 @@ func flip_card(script: ScriptTask) -> int
 
 Task for flipping cards
 
-Supports KEY_IS_COST.
+Supports [KEY_IS_COST](SP#KEY_IS_COST).
 
 Requires the following keys:
-* "set_faceup": bool
+* [KEY_SET_FACEUP](SP#KEY_SET_FACEUP)
 
 ### move\_card\_to\_container
 
@@ -121,7 +121,9 @@ func move_card_to_container(script: ScriptTask) -> var
 
 Task for moving card to a [CardContainer](CardContainer)
 
-* [KEY_DEST_CONTAINER](SP#KEY_DEST_CONTAINER): CardContainer
+Supports [KEY_IS_COST](SP#KEY_IS_COST).
+
+* [KEY_DEST_CONTAINER](SP#KEY_DEST_CONTAINER): [CardContainer]
 * (Optional) [KEY_DEST_INDEX](SP#KEY_DEST_INDEX): int
 
 ### move\_card\_to\_board
@@ -132,9 +134,13 @@ func move_card_to_board(script: ScriptTask) -> var
 
 Task for playing a card to the board directly.
 
+Supports [KEY_IS_COST](SP#KEY_IS_COST).#
+
 Requires one of the following keys
-* [KEY_GRID_NAME](SP#KEY_GRID_NAME): The board grid to place the card.
-* [KEY_BOARD_POSITION](SP#KEY_BOARD_POSITION): The exact position to place the card.
+* [KEY_GRID_NAME](SP#KEY_GRID_NAME): String.
+	The board grid name to place the card.
+* [KEY_BOARD_POSITION](SP#KEY_BOARD_POSITION): Vector2.
+	The exact position to place the card.
 
 ### mod\_tokens
 
@@ -144,12 +150,12 @@ func mod_tokens(script: ScriptTask) -> int
 
 Task from modifying tokens on a card
 
-Supports KEY_IS_COST.
+Supports [KEY_IS_COST](SP#KEY_IS_COST).
 
 Requires the following keys:
 * "token_name": String
-* "modification": int
-* (Optional) "set_to_mod": bool
+* [KEY_MODIFICATION](SP#KEY_MODIFICATION): int
+* (Optional) KEY_SET_TO_MOD(SP#KEY_SET_TO_MOD): bool
 
 ### spawn\_card
 
@@ -160,8 +166,8 @@ func spawn_card(script: ScriptTask) -> void
 Task from creating a new card instance on the board
 
 Requires the following keys:
-* "card_scene": path to .tscn file
-* "board_position": Vector2
+* [KEY_CARD_SCENE](SP#KEY_CARD_SCENE): path to .tscn file
+* [KEY_BOARD_POSITION](SP#KEY_BOARD_POSITION): Vector2
 
 ### shuffle\_container
 
@@ -172,7 +178,7 @@ func shuffle_container(script: ScriptTask) -> void
 Task from shuffling a CardContainer
 
 Requires the following keys:
-* "container": CardContainer
+* [KEY_DEST_CONTAINER](SP#KEY_DEST_CONTAINER): [CardContainer]
 
 ### attach\_to\_card
 
@@ -197,6 +203,9 @@ func modify_properties(script: ScriptTask) -> int
 ```
 
 Task for modifying a card's properties
+
+Requires the following values:
+* [KEY_MODIFY_PROPERTIES](SP#KEY_MODIFY_PROPERTIES)
 
 ### ask\_integer
 
