@@ -21,7 +21,7 @@ It also provides a few static functions for comparing filters
 const FILTER_DEGREES: String = "filter_degrees"
 ```
 
-Filter used in for checking against TRIGGER_DEGREES
+Filter used in for checking against [TRIGGER_DEGREES](#KEY_TOKEN_MODIFICATION)
 
 ### FILTER\_DESTINATION
 
@@ -29,7 +29,7 @@ Filter used in for checking against TRIGGER_DEGREES
 const FILTER_DESTINATION: String = "filter_destination"
 ```
 
-Filter for checking against TRIGGER_DESTINATION
+Filter for checking against [TRIGGER_DESTINATION](#TRIGGER_DESTINATION)
 
 ### FILTER\_FACEUP
 
@@ -37,7 +37,7 @@ Filter for checking against TRIGGER_DESTINATION
 const FILTER_FACEUP: String = "filter_faceup"
 ```
 
-Filter for checking against TRIGGER_FACEUP
+Filter for checking against [TRIGGER_FACEUP](#TRIGGER_FACEUP)
 
 ### FILTER\_MODIFIED\_PROPERTIES
 
@@ -102,7 +102,7 @@ another card, and only if it changed from "Green" to "Orange"
 const FILTER_MODIFIED_PROPERTY_NEW_VALUE: String = "new_value"
 ```
 
-Filter used for checking against TRIGGER_NEW_PROPERTY_VALUE
+Filter used for checking against [TRIGGER_NEW_PROPERTY_VALUE](#TRIGGER_NEW_PROPERTY_VALUE)
 
 ### FILTER\_MODIFIED\_PROPERTY\_PREV\_VALUE
 
@@ -110,7 +110,7 @@ Filter used for checking against TRIGGER_NEW_PROPERTY_VALUE
 const FILTER_MODIFIED_PROPERTY_PREV_VALUE: String = "previous_value"
 ```
 
-Filter used for checking against TRIGGER_PREV_PROPERTY_VALUE
+Filter used for checking against [TRIGGER_PREV_PROPERTY_VALUE](#TRIGGER_PREV_PROPERTY_VALUE)
 
 ### FILTER\_PROPERTIES
 
@@ -124,7 +124,7 @@ const FILTER_PROPERTIES: String = "filter_properties_"
 const FILTER_SOURCE: String = "filter_source"
 ```
 
-Filter for checking against TRIGGER_SOURCE
+Filter for checking against [TRIGGER_SOURCE](#TRIGGER_SOURCE)
 
 ### FILTER\_TOKEN\_COUNT
 
@@ -132,7 +132,7 @@ Filter for checking against TRIGGER_SOURCE
 const FILTER_TOKEN_COUNT: String = "filter_token_count"
 ```
 
-Filter used for checking against TRIGGER_NEW_TOKEN_VALUE
+Filter used for checking against [TRIGGER_NEW_TOKEN_VALUE](#TRIGGER_NEW_TOKEN_VALUE)
 
 ### FILTER\_TOKEN\_DIFFERENCE
 
@@ -141,8 +141,8 @@ const FILTER_TOKEN_DIFFERENCE: String = "filter_token_difference"
 ```
 
  Filter compared against
-* TRIGGER_V_TOKENS_INCREASED
-* TRIGGER_V_TOKENS_DECREASED
+* [TRIGGER_V_TOKENS_INCREASED](#TRIGGER_V_TOKENS_INCREASED)
+* [TRIGGER_V_TOKENS_DECREASED](#TRIGGER_V_TOKENS_DECREASED)
 
 ### FILTER\_TOKEN\_NAME
 
@@ -150,7 +150,7 @@ const FILTER_TOKEN_DIFFERENCE: String = "filter_token_difference"
 const FILTER_TOKEN_NAME: String = "filter_token_name"
 ```
 
-Filter used for checking against TRIGGER_TOKEN_NAME
+Filter used for checking against [TRIGGER_TOKEN_NAME](#TRIGGER_TOKEN_NAME)
 
 ### KEY\_ASK\_INTEGER\_MAX
 
@@ -208,8 +208,8 @@ const KEY_DEST_CONTAINER: String = "dest_container"
 ```
 
 Used when a script is using one of the following tasks
-* move_card_to_container
-* shuffle_container
+* [move_card_to_container](ScriptingEngine#move_card_to_container)
+* [shuffle_container](ScriptingEngine#shuffle_container)
 
 Specifies the destination container to manipulate
 Allowed values:
@@ -228,8 +228,8 @@ The index position the card can be placed in, are:
 * index == -1 means last card in the CardContainer
 * index == 0 means the the first card in the CardContainer
 * index > 0 means the specific index among other cards.
-[KEY_SUBJECT_INDEX_V_TOP](SP#KEY_SUBJECT_INDEX_V_TOP)
-and [KEY_SUBJECT_INDEX_V_BOTTOM](SP#KEY_SUBJECT_INDEX_V_BOTTOM)
+[KEY_SUBJECT_INDEX_V_TOP](#KEY_SUBJECT_INDEX_V_TOP)
+and [KEY_SUBJECT_INDEX_V_BOTTOM](#KEY_SUBJECT_INDEX_V_BOTTOM)
 can also be used instead of 0 and -1.
 
 ### KEY\_GRID\_NAME
@@ -240,7 +240,7 @@ const KEY_GRID_NAME: String = "grid_name"
 
 Used when a script is using the move_card_to_board task
 
-If specified, it will take priority over KEY_BOARD_POSITION
+If specified, it will take priority over [KEY_BOARD_POSITION](#KEY_BOARD_POSITION)
 The card will be placed to the specified grid on the board
 
 This task will not check that the grid exists or that the card's
@@ -336,11 +336,11 @@ const KEY_SRC_CONTAINER: String = "src_container"
 ```
 
 Used when a script is using one of the following tasks
-* move_card_to_cont
-* move_card_to_board
+* [move_card_to_board](ScriptingEngine#move_card_to_board)
+* [move_card_to_container](ScriptingEngine#move_card_to_container)
 When the following [KEY_SUBJECT](#KEY_SUBJECT) values are also used:
-* KEY_SUBJECT_V_TUTOR
-* KEY_SUBJECT_V_INDEX
+* [KEY_SUBJECT_V_TUTOR](#KEY_SUBJECT_V_TUTOR)
+* [KEY_SUBJECT_V_INDEX](#KEY_SUBJECT_V_INDEX)
 Specifies the source container to pick the card from
 
 ### KEY\_SUBJECT
@@ -397,16 +397,16 @@ const KEY_SUBJECT_INDEX: String = "subject_index"
 
 Used when we're seeking a card inside a [CardContainer](CardContainer)
 in one of the following tasks
-* move_card_to_board
-* move_card_to_container
+* [move_card_to_board](ScriptingEngine#move_card_to_board)
+* [move_card_to_container](ScriptingEngine#move_card_to_container)
 when KEY_SUBJECT_V_INDEX is also used:
 
 Default is to seek card at index 0
 but value can also be set to one of the following
 * any integer
-* KEY_SUBJECT_INDEX_V_TOP
-* KEY_SUBJECT_INDEX_V_BOTTOM
-* VALUE_RETRIEVE_INTEGER
+* [KEY_SUBJECT_INDEX_V_TOP](#KEY_SUBJECT_INDEX_V_TOP)
+* [KEY_SUBJECT_INDEX_V_BOTTOM](#KEY_SUBJECT_INDEX_V_BOTTOM)
+* [VALUE_RETRIEVE_INTEGER](#VALUE_RETRIEVE_INTEGER)
 
 ### KEY\_SUBJECT\_INDEX\_V\_BOTTOM
 
@@ -414,7 +414,7 @@ but value can also be set to one of the following
 const KEY_SUBJECT_INDEX_V_BOTTOM: String = "bottom"
 ```
 
-Special entry to be used with KEY_SUBJECT_INDEX instead of an integer
+Special entry to be used with [KEY_SUBJECT_INDEX](#KEY_SUBJECT_INDEX) instead of an integer
 If specified, explicitly looks for the "bottom" card of a pile
 
 ### KEY\_SUBJECT\_INDEX\_V\_TOP
@@ -423,7 +423,7 @@ If specified, explicitly looks for the "bottom" card of a pile
 const KEY_SUBJECT_INDEX_V_TOP: String = "top"
 ```
 
-Special entry to be used with KEY_SUBJECT_INDEX instead of an integer
+Special entry to be used with [KEY_SUBJECT_INDEX](#KEY_SUBJECT_INDEX) instead of an integer
 If specified, explicitly looks for the top "card" of a pile
 
 ### KEY\_SUBJECT\_V\_BOARDSEEK
@@ -548,7 +548,7 @@ These are the degress in multiples of 90, that the subjects was rotated.
 const TRIGGER_DESTINATION: String = "destination"
 ```
 
-Filter value sent by one of the trigger [Card](Card)'s following signals:
+Filter value sent by one of the trigger [Card](Card)'s following signals(Card#signals):
 * card_moved_to_board
 * card_moved_to_pile
 * card_moved_to_hand
@@ -572,7 +572,7 @@ This is the facing of trigger.
 const TRIGGER_HOST: String = "host"
 ```
 
-Filter value sent by the following signals.
+Filter value sent by the following signals(Card#signals).
 * card_attached
 * card_unattached
 It contains the host object onto which this card attached
@@ -584,7 +584,7 @@ of from which it unattached
 const TRIGGER_MODIFIED_PROPERTY_NAME: String = "property_name"
 ```
 
-Filter value sent by the trigger Card `card_properties_modified` signal.
+Filter value sent by the trigger [card_properties_modified](Card#signals) signal.
 
 This is the property name
 
@@ -594,7 +594,7 @@ This is the property name
 const TRIGGER_NEW_PROPERTY_VALUE: String = "new_property_value"
 ```
 
-Filter value sent by the trigger Card `card_properties_modified` signal.
+Filter value sent by the trigger [card_properties_modified](Card#signals) signal.
 
 This is the current value of the property.
 
@@ -604,7 +604,7 @@ This is the current value of the property.
 const TRIGGER_NEW_TOKEN_VALUE: String = "new_token_value"
 ```
 
-Filter value sent by the trigger Card `card_token_modified` signal.
+Filter value sent by the trigger Card `card_token_modified` signal(Card#signals).
 
 This is the current value of the token.
 If token was removed value will be 0
@@ -615,7 +615,7 @@ If token was removed value will be 0
 const TRIGGER_PREV_PROPERTY_VALUE: String = "previous_property_value"
 ```
 
-Filter value sent by the trigger Card `card_properties_modified` signal.
+Filter value sent by the trigger [card_properties_modified](Card#signals) signal.
 
 This is the value the property had before it was modified
 
@@ -625,7 +625,7 @@ This is the value the property had before it was modified
 const TRIGGER_PREV_TOKEN_VALUE: String = "previous_token_value"
 ```
 
-Filter value sent by the trigger Card `card_token_modified` signal.
+Filter value sent by the trigger Card `card_token_modified` signal(Card#signals).
 
 This is the value the token had before it was modified
 If token was removed value will be 0
@@ -636,7 +636,7 @@ If token was removed value will be 0
 const TRIGGER_SOURCE: String = "source"
 ```
 
-Filter value sent by one of the trigger Card's following signals:
+Filter value sent by one of the trigger Card's following signals(Card#signals):
 * card_moved_to_board
 * card_moved_to_pile
 * card_moved_to_hand
@@ -648,7 +648,7 @@ The value will be the node name the Card left
 const TRIGGER_TOKEN_NAME: String = "token_name"
 ```
 
-Filter value sent by the trigger Card `card_token_modified` signal.
+Filter value sent by the trigger Card `card_token_modified` signal(Card#signals).
 
 This is the value of the token name modified
 
@@ -659,7 +659,7 @@ const TRIGGER_V_TOKENS_DECREASED: String = "decreased"
 ```
 
 Value is sent by trigger when new token count is lower than old token count.
-Compared against FILTER_TOKEN_DIFFERENCE
+Compared against [FILTER_TOKEN_DIFFERENCE](#FILTER_TOKEN_DIFFERENCE)
 
 ### TRIGGER\_V\_TOKENS\_INCREASED
 
@@ -668,7 +668,7 @@ const TRIGGER_V_TOKENS_INCREASED: String = "increased"
 ```
 
 Value is sent by trigger when new token count is higher than old token count.
-Compared against FILTER_TOKEN_DIFFERENCE
+Compared against [FILTER_TOKEN_DIFFERENCE](#FILTER_TOKEN_DIFFERENCE)
 
 ### VALUE\_RETRIEVE\_INTEGER
 
@@ -681,8 +681,8 @@ when a task needs to use a previously inputed integer.
 When detected ,the task will retrieve the stored number and use it as specified
 
 The following keys support this value
-* KEY_TOKEN_MODIFICATION
-* KEY_SUBJECT_COUNT (only for specific tasks, see documentation)
+* [KEY_TOKEN_MODIFICATION](#KEY_TOKEN_MODIFICATION)
+* [KEY_SUBJECT_COUNT](#KEY_SUBJECT_COUNT) (only for specific tasks, see documentation)
 
 ## Method Descriptions
 
