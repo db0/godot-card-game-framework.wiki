@@ -176,9 +176,7 @@ needs to have
 const KEY_BOARD_POSITION: String = "board_position"
 ```
 
-Used when a script is using one of the following tasks
-* move_card_to_board
-* move_card_cont_to_board
+Used when a script is using the move_card_to_board task
 
 If Vector2(-1,-1) is specified, it uses the mouse position
 which obviously not good for scripts
@@ -211,7 +209,6 @@ const KEY_DEST_CONTAINER: String = "dest_container"
 
 Used when a script is using one of the following tasks
 * move_card_to_container
-* move_card_cont_to_cont
 * shuffle_container
 
 Specifies the destination container to manipulate
@@ -225,11 +222,15 @@ const KEY_DEST_INDEX: String = "dest_index"
 ```
 
 Used when placing a card inside a [CardContainer](CardContainer)
-in one of the follwing tasks
-* move_card_to_container
-* move_card_cont_to_cont
+using the [move_card_to_container](ScriptingEngine#move_card_to_container) task
 
-When -1 is defined, it is placed on the last position
+The index position the card can be placed in, are:
+* index == -1 means last card in the CardContainer
+* index == 0 means the the first card in the CardContainer
+* index > 0 means the specific index among other cards.
+[KEY_SUBJECT_INDEX_V_TOP](SP#KEY_SUBJECT_INDEX_V_TOP)
+and [KEY_SUBJECT_INDEX_V_BOTTOM](SP#KEY_SUBJECT_INDEX_V_BOTTOM)
+can also be used instead of 0 and -1.
 
 ### KEY\_GRID\_NAME
 
@@ -237,9 +238,7 @@ When -1 is defined, it is placed on the last position
 const KEY_GRID_NAME: String = "grid_name"
 ```
 
-Used when a script is using one of the following tasks
-* move_card_to_board
-* move_card_cont_to_board
+Used when a script is using the move_card_to_board task
 
 If specified, it will take priority over KEY_BOARD_POSITION
 The card will be placed to the specified grid on the board
@@ -264,8 +263,8 @@ Currently the following tasks support being set as costs:
 * rotate_card
 * flip_card
 * mod_tokens
-* move_card_cont_to_cont
-* move_card_cont_to_board
+* move_card_to_container
+* move_card_to_board
 
 ### KEY\_IS\_OPTIONAL
 
@@ -337,9 +336,11 @@ const KEY_SRC_CONTAINER: String = "src_container"
 ```
 
 Used when a script is using one of the following tasks
-* move_card_cont_to_cont
-* move_card_cont_to_board
-
+* move_card_to_cont
+* move_card_to_board
+When the following KEY_SUBJECT values are also used:
+* KEY_SUBJECT_V_TUTOR
+* KEY_SUBJECT_V_INDEX
 Specifies the source container to pick the card from
 
 ### KEY\_SUBJECT
@@ -363,17 +364,12 @@ const KEY_SUBJECT_COUNT: String = "subject_count"
 
 Used when we're seeking a card
 to limit the amount to retrieve to this amount
-Work with the following task/key combinations:
-* move_card_cont_to_board
-  * KEY_SUBJECT_V_TUTOR
-  * KEY_SUBJECT_V_INDEX
-* move_card_cont_to_cont
-  * KEY_SUBJECT_V_TUTOR
-  * KEY_SUBJECT_V_INDEX
-* move_card_to_container
-  * KEY_SUBJECT_V_BOARDSEEK
-* move_card_to_board
-  * KEY_SUBJECT_V_BOARDSEEK
+Work with the following tasks and KEY_SUBJECT values:
+* [move_card_to_container](ScriptingEngine#move_card_to_container)
+and [move_card_to_board](ScriptingEngine#move_card_to_board).
+	* KEY_SUBJECT_V_BOARDSEEK
+	* KEY_SUBJECT_V_TUTOR
+	* KEY_SUBJECT_V_INDEX
 Default is to seek only 1 card.
 when used in combination with KEY_SUBJECT_V_BOARDSEEK value can
 also be KEY_SUBJECT_COUNT_V_ALL which will simply set all cards
@@ -388,14 +384,10 @@ const KEY_SUBJECT_COUNT_V_ALL: String = "all"
 When specified as the value of KEY_SUBJECT_COUNT, will retrieve as many
 cards as match the criteria.
 Useful with the following KEY/VALUE combinations
-* move_card_cont_to_board
-  * KEY_SUBJECT_V_TUTOR
-* move_card_cont_to_cont
-  * KEY_SUBJECT_V_TUTOR
-* move_card_to_container
+* [move_card_to_container](ScriptingEngine#move_card_to_container)
+and [move_card_to_board](ScriptingEngine#move_card_to_board).
   * KEY_SUBJECT_V_BOARDSEEK
-* move_card_to_board
-  * KEY_SUBJECT_V_BOARDSEEK
+	* KEY_SUBJECT_V_TUTOR
 
 ### KEY\_SUBJECT\_INDEX
 
@@ -405,13 +397,16 @@ const KEY_SUBJECT_INDEX: String = "subject_index"
 
 Used when we're seeking a card inside a [CardContainer](CardContainer)
 in one of the following tasks
-* move_card_cont_to_board
-* move_card_cont_to_cont
+* move_card_to_board
+* move_card_to_container
+when KEY_SUBJECT_V_INDEX is also used:
 
 Default is to seek card at index 0
 but value can also be set to one of the following
+* any integer
 * KEY_SUBJECT_INDEX_V_TOP
 * KEY_SUBJECT_INDEX_V_BOTTOM
+* VALUE_RETRIEVE_INTEGER
 
 ### KEY\_SUBJECT\_INDEX\_V\_BOTTOM
 

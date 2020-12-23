@@ -35,6 +35,7 @@ export var auto_extend: bool = false
 
 If set to true, the grid will automatically add more slots
 when find_available_slot() is used and there's no more available slots
+(only useful when using the ScriptingEngine)
 
 ### name\_label
 
@@ -86,7 +87,7 @@ Returns a slot that is not currently occupied by a card
 func get_all_slots() -> Array
 ```
 
-Returns an array containing all the BoardPlacementSlots
+Returns an array containing all the BoardPlacementSlot nodes
 
 ### get\_slot\_count
 
@@ -95,3 +96,19 @@ func get_slot_count() -> int
 ```
 
 Returns the amount of BoardPlacementSlot contained.
+
+### get\_available\_slots
+
+```gdscript
+func get_available_slots() -> Array
+```
+
+Returns an array with all slots not occupied by a card
+
+### count\_available\_slots
+
+```gdscript
+func count_available_slots() -> int
+```
+
+Returns the count of all available slots

@@ -119,16 +119,10 @@ Requires the following keys:
 func move_card_to_container(script: ScriptTask) -> var
 ```
 
-Task for moving cards to other containers
+Task for moving card to a [CardContainer](CardContainer)
 
-Requires the following keys:
-* "container": CardContainer
-* (Optional) "dest_index": int
-
-The index position the card can be placed in, are:
-* index ==  -1 means last card in the CardContainer
-* index == 0 means the the first card in the CardContainer
-* index > 0 means the specific index among other cards.
+* [KEY_DEST_CONTAINER](SP#KEY_DEST_CONTAINER): CardContainer
+* (Optional) [KEY_DEST_INDEX](SP#KEY_DEST_INDEX): int
 
 ### move\_card\_to\_board
 
@@ -136,51 +130,11 @@ The index position the card can be placed in, are:
 func move_card_to_board(script: ScriptTask) -> var
 ```
 
-Task for moving card to the board
+Task for playing a card to the board directly.
 
-Requires the following keys:
-* "container": CardContainer
-
-### move\_card\_cont\_to\_cont
-
-```gdscript
-func move_card_cont_to_cont(script: ScriptTask) -> var
-```
-
-Task for moving card from one container to another
-
-Requires the following keys:
-* "card_index": int
-* "src_container": CardContainer
-* "dest_container": CardContainer
-* (Optional) "dest_index": int
-
-The index position the card can be placed in, are:
-* index ==  -1 means last card in the CardContainer
-* index == 0 means the the first card in the CardContainer
-* index > 0 means the specific index among other cards.
-
-### move\_card\_cont\_to\_board
-
-```gdscript
-func move_card_cont_to_board(script: ScriptTask) -> var
-```
-
-Task for playing a card to the board from a container directly.
-
-Requires the following keys:
-* [SP#KEY_SUBJECT]: Can accept one of the following values:
-	* [KEY_SUBJECT_V_TUTOR](SP#KEY_SUBJECT_V_TUTOR)
-	* [KEY_SUBJECT_V_INDEX](SP#KEY_SUBJECT_V_TUTOR)
-* [KEY_SUBJECT_INDEX](SP#KEY_SUBJECT_INDEX): Can accept one of the following values:
-	* int: An integer within the size of the container
-	* [KEY_SUBJECT_INDEX_V_TOP](SP#KEY_SUBJECT_INDEX_V_TOP)
-	* [KEY_SUBJECT_INDEX_V_BOTTOM](SP#KEY_SUBJECT_INDEX_V_BOTTOM)
-	* [VALUE_RETRIEVE_INTEGER](SP#VALUE_RETRIEVE_INTEGER)
-* [KEY_SRC_CONTAINER](SP#KEY_SRC_CONTAINER): [Pile]
-* One of the following keys:
-	* [KEY_GRID_NAME](SP#KEY_SUBJECT_V_TUTOR)
-	* [KEY_BOARD_POSITION](SP#KEY_SUBJECT_V_TUTOR)
+Requires one of the following keys
+* [KEY_GRID_NAME](SP#KEY_GRID_NAME): The board grid to place the card.
+* [KEY_BOARD_POSITION](SP#KEY_BOARD_POSITION): The exact position to place the card.
 
 ### mod\_tokens
 
