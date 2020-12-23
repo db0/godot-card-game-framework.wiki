@@ -474,7 +474,7 @@ then the task affects the owner card only.
 const KEY_SUBJECT_V_TARGET: String = "target"
 ```
 
-* If this is the value of the "subject" key,
+* If this is the value of the [KEY_SUBJECT](#KEY_SUBJECT) key,
 we initiate targetting from the owner card
 
 ### KEY\_SUBJECT\_V\_TUTOR
