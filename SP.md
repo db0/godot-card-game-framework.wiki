@@ -260,11 +260,11 @@ If any tasks marked as costs will not be able to fulfil, then the whole
 script is not executed.
 
 Currently the following tasks support being set as costs:
-* rotate_card
-* flip_card
-* mod_tokens
-* move_card_to_container
-* move_card_to_board
+* [rotate_card](ScriptingEngine#rotate_card)
+* [flip_card](ScriptingEngine#flip_card)
+* [mod_tokens](ScriptingEngine#mod_tokens)
+* [move_card_to_container](ScriptingEngine#move_card_to_container)
+* [move_card_to_board](ScriptingEngine#move_card_to_board)
 
 ### KEY\_IS\_OPTIONAL
 
@@ -338,7 +338,7 @@ const KEY_SRC_CONTAINER: String = "src_container"
 Used when a script is using one of the following tasks
 * move_card_to_cont
 * move_card_to_board
-When the following KEY_SUBJECT values are also used:
+When the following [KEY_SUBJECT](#KEY_SUBJECT) values are also used:
 * KEY_SUBJECT_V_TUTOR
 * KEY_SUBJECT_V_INDEX
 Specifies the source container to pick the card from
@@ -364,16 +364,16 @@ const KEY_SUBJECT_COUNT: String = "subject_count"
 
 Used when we're seeking a card
 to limit the amount to retrieve to this amount
-Work with the following tasks and KEY_SUBJECT values:
+Work with the following tasks and [KEY_SUBJECT](#KEY_SUBJECT) values:
 * [move_card_to_container](ScriptingEngine#move_card_to_container)
 and [move_card_to_board](ScriptingEngine#move_card_to_board).
-	* KEY_SUBJECT_V_BOARDSEEK
-	* KEY_SUBJECT_V_TUTOR
-	* KEY_SUBJECT_V_INDEX
+	* [KEY_SUBJECT_V_BOARDSEEK](#KEY_SUBJECT_V_BOARDSEEK)
+	* [KEY_SUBJECT_V_TUTOR](#KEY_SUBJECT_V_TUTOR)
+	* [KEY_SUBJECT_V_INDEX](#KEY_SUBJECT_V_INDEX)
 Default is to seek only 1 card.
-when used in combination with KEY_SUBJECT_V_BOARDSEEK value can
-also be KEY_SUBJECT_COUNT_V_ALL which will simply set all cards
-that match the filters as subjects
+when used in combination with [KEY_SUBJECT_V_BOARDSEEK](#KEY_SUBJECT_V_BOARDSEEK)
+value can also be [KEY_SUBJECT_COUNT_V_ALL](#KEY_SUBJECT_COUNT_V_ALL)
+which will simply set all cards that match the filters as subjects
 
 ### KEY\_SUBJECT\_COUNT\_V\_ALL
 
@@ -381,13 +381,13 @@ that match the filters as subjects
 const KEY_SUBJECT_COUNT_V_ALL: String = "all"
 ```
 
-When specified as the value of KEY_SUBJECT_COUNT, will retrieve as many
-cards as match the criteria.
+When specified as the value of [KEY_SUBJECT_COUNT](#KEY_SUBJECT_COUNT),
+will retrieve as many cards as match the criteria.
 Useful with the following KEY/VALUE combinations
 * [move_card_to_container](ScriptingEngine#move_card_to_container)
 and [move_card_to_board](ScriptingEngine#move_card_to_board).
-  * KEY_SUBJECT_V_BOARDSEEK
-	* KEY_SUBJECT_V_TUTOR
+	* [KEY_SUBJECT_V_BOARDSEEK](#KEY_SUBJECT_V_BOARDSEEK)
+	* [KEY_SUBJECT_V_TUTOR](#KEY_SUBJECT_V_TUTOR)
 
 ### KEY\_SUBJECT\_INDEX
 
@@ -432,7 +432,7 @@ If specified, explicitly looks for the top "card" of a pile
 const KEY_SUBJECT_V_BOARDSEEK: String = "boardseek"
 ```
 
-* If this is the value of the "subject" key,
+* If this is the value of the [KEY_SUBJECT](#KEY_SUBJECT) key,
 then we search all cards on the table
 by node order, and return candidates equal to KEY_SUBJECT_COUNT
 that match the filters
@@ -446,7 +446,7 @@ the same time (e.g. "All Soldiers")
 const KEY_SUBJECT_V_INDEX: String = "index"
 ```
 
-* If this is the value of the "subject" key,
+* If this is the value of the [KEY_SUBJECT](#KEY_SUBJECT) key,
 then we pick the card on the specified
 source pile by its index among other cards.
 
@@ -456,7 +456,7 @@ source pile by its index among other cards.
 const KEY_SUBJECT_V_PREVIOUS: String = "previous"
 ```
 
-* If this is the value of the "subject" key,
+* If this is the value of the [KEY_SUBJECT](#KEY_SUBJECT) key,
 then we use the subject specified in the previous task
 
 ### KEY\_SUBJECT\_V\_SELF
@@ -465,7 +465,7 @@ then we use the subject specified in the previous task
 const KEY_SUBJECT_V_SELF: String = "self"
 ```
 
-* If this is the value of the "subject" key,
+* If this is the value of the [KEY_SUBJECT](#KEY_SUBJECT) key,
 then the task affects the owner card only.
 
 ### KEY\_SUBJECT\_V\_TARGET
@@ -483,7 +483,7 @@ we initiate targetting from the owner card
 const KEY_SUBJECT_V_TUTOR: String = "tutor"
 ```
 
-* If this is the value of the "subject" key,
+* If this is the value of the [KEY_SUBJECT](#KEY_SUBJECT) key,
 then we search all cards on the specified
 pile by node order, and pick the first candidate that matches the filter
 
