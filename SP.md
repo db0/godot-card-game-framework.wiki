@@ -549,7 +549,7 @@ These are the degress in multiples of 90, that the subjects was rotated.
 const TRIGGER_DESTINATION: String = "destination"
 ```
 
-Filter value sent by one of the trigger [Card](Card)(Card#signals):
+Filter value sent by one of the trigger Card's following [signals](Card#signals):
 * card_moved_to_board
 * card_moved_to_pile
 * card_moved_to_hand
