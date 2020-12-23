@@ -178,7 +178,7 @@ func shuffle_container(script: ScriptTask) -> void
 Task from shuffling a CardContainer
 
 Requires the following keys:
-* [KEY_DEST_CONTAINER](SP#KEY_DEST_CONTAINER): [CardContainer]
+* [KEY_DEST_CONTAINER](SP#KEY_DEST_CONTAINER): CardContainer
 
 ### attach\_to\_card
 
