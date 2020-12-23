@@ -66,6 +66,8 @@ var wait_for_tasks
 These task will require input from the player, so the subsequent task execution
 needs to wait for their completion
 
+This variable can be extended when this class is extended with new tasks
+
 ## Method Descriptions
 
 ### \_init
@@ -134,7 +136,7 @@ func move_card_to_board(script: ScriptTask) -> var
 
 Task for playing a card to the board directly.
 
-Supports [KEY_IS_COST](SP#KEY_IS_COST).#
+Supports [KEY_IS_COST](SP#KEY_IS_COST).
 
 Requires one of the following keys
 * [KEY_GRID_NAME](SP#KEY_GRID_NAME): String.

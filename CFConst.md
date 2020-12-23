@@ -357,7 +357,7 @@ to allow the player to add a remove more of the same
 ### TARGETTING\_ARROW\_COLOUR
 
 ```gdscript
-const TARGET_HOVER_COLOUR: Color = "0,0.52,1.3,1.3"
+const TARGETTING_ARROW_COLOUR: Color = "0,0.52,1.3,1.3"
 ```
 
 The colour to use when hovering over a card with an targetting arrow
@@ -371,7 +371,7 @@ You can change the colour to something else if  you want however
 ### TARGET\_HOVER\_COLOUR
 
 ```gdscript
-const TARGET_HOVER_COLOUR: Color = "0,0.52,1.3,1.3"
+const TARGETTING_ARROW_COLOUR: Color = "0,0.52,1.3,1.3"
 ```
 
 The colour to use when hovering over a card with an targetting arrow
