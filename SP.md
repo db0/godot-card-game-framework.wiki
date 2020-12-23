@@ -341,6 +341,7 @@ Used when a script is using one of the following tasks
 When the following [KEY_SUBJECT](#KEY_SUBJECT) values are also used:
 * [KEY_SUBJECT_V_TUTOR](#KEY_SUBJECT_V_TUTOR)
 * [KEY_SUBJECT_V_INDEX](#KEY_SUBJECT_V_INDEX)
+
 Specifies the source container to pick the card from
 
 ### KEY\_SUBJECT
@@ -548,7 +549,7 @@ These are the degress in multiples of 90, that the subjects was rotated.
 const TRIGGER_DESTINATION: String = "destination"
 ```
 
-Filter value sent by one of the trigger [Card](Card)'s following signals(Card#signals):
+Filter value sent by one of the trigger [Card](Card)(Card#signals):
 * card_moved_to_board
 * card_moved_to_pile
 * card_moved_to_hand
@@ -572,7 +573,7 @@ This is the facing of trigger.
 const TRIGGER_HOST: String = "host"
 ```
 
-Filter value sent by the following signals(Card#signals).
+Filter value sent by the following [signals](Card#signals).
 * card_attached
 * card_unattached
 It contains the host object onto which this card attached
@@ -604,7 +605,7 @@ This is the current value of the property.
 const TRIGGER_NEW_TOKEN_VALUE: String = "new_token_value"
 ```
 
-Filter value sent by the trigger Card `card_token_modified` signal(Card#signals).
+Filter value sent by the trigger Card `card_token_modified` [signal](Card#signals).
 
 This is the current value of the token.
 If token was removed value will be 0
@@ -625,7 +626,7 @@ This is the value the property had before it was modified
 const TRIGGER_PREV_TOKEN_VALUE: String = "previous_token_value"
 ```
 
-Filter value sent by the trigger Card `card_token_modified` signal(Card#signals).
+Filter value sent by the trigger Card `card_token_modified` [signal](Card#signals).
 
 This is the value the token had before it was modified
 If token was removed value will be 0
@@ -636,7 +637,7 @@ If token was removed value will be 0
 const TRIGGER_SOURCE: String = "source"
 ```
 
-Filter value sent by one of the trigger Card's following signals(Card#signals):
+Filter value sent by one of the trigger Card's following [signals](Card#signals):
 * card_moved_to_board
 * card_moved_to_pile
 * card_moved_to_hand
@@ -648,7 +649,7 @@ The value will be the node name the Card left
 const TRIGGER_TOKEN_NAME: String = "token_name"
 ```
 
-Filter value sent by the trigger Card `card_token_modified` signal(Card#signals).
+Filter value sent by the trigger Card `card_token_modified` [signal](Card#signals).
 
 This is the value of the token name modified
 
