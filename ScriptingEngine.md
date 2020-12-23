@@ -162,14 +162,19 @@ Requires the following keys:
 ### spawn\_card
 
 ```gdscript
-func spawn_card(script: ScriptTask) -> void
+func spawn_card(script: ScriptTask) -> var
 ```
 
 Task from creating a new card instance on the board
 
 Requires the following keys:
 * [KEY_CARD_SCENE](SP#KEY_CARD_SCENE): path to .tscn file
-* [KEY_BOARD_POSITION](SP#KEY_BOARD_POSITION): Vector2
+* One of the following:
+	* [KEY_GRID_NAME](SP#KEY_GRID_NAME): String.
+	The board grid name to place the card.
+	* [KEY_BOARD_POSITION](SP#KEY_BOARD_POSITION): Vector2.
+	The exact position to place the card.
+* (Optional) [KEY_OBJECT_COUNT](SP#KEY_OBJECT_COUNT): int
 
 ### shuffle\_container
 

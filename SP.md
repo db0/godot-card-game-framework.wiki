@@ -333,6 +333,17 @@ const KEY_MODIFY_PROPERTIES: String = "set_properties"
 Used when a script is using the modify_properties task.
 The value is supposed to be a dictionary of `"property name": value` entries
 
+### KEY\_OBJECT\_COUNT
+
+```gdscript
+const KEY_OBJECT_COUNT: String = "object_count"
+```
+
+Used in conjunction with the following tasks
+* [spawn_card](ScriptingEngine#spawn_card)
+
+specified how many of the "thing" done by the task, to perform.
+
 ### KEY\_SET\_FACEUP
 
 ```gdscript
