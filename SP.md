@@ -53,7 +53,7 @@ property name changed, and its new and old values.
 
 The filter specified in the card script definition, will have
 as the requested property filter, a dictionary inside the card_scripts
-with the key "filter_modified_properties".
+with the key FILTER_MODIFIED_PROPERTIES(#FILTER_MODIFIED_PROPERTIES).
 
 Inside that dictionary will be another dictionary with one key per
 property. That key inside will (optionally) have yet another dictionary

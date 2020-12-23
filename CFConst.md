@@ -25,23 +25,6 @@ The focus style used by the engine
 * VIEWPORT means that a larger version of the card appears when mousing over it
 * BOTH means SCALED + VIEWPORT
 
-### OverlapShiftDirection
-
-```gdscript
-const OverlapShiftDirection: Dictionary = {"DOWN":2,"LEFT":3,"NONE":0,"RIGHT":4,"UP":1}
-```
-
-Options for displacing [CardContainer](CardContainer)s sharing the same anchor
-* NONE: This CardContainer will never be displaced from its position
-* UP: This CardContainer will be displaced upwards. Typically used when
-	this container is using one of the bottom anchors.
-* DOWN: This CardContainer will be displaced downwards.Typically used when
-	this container is using one of the top anchors.
-* LEFT: This CardContainer will be displaced leftwards. Typically used when
-	this container is using one of the right anchors.
-* RIGHT: This CardContainer will be displaced rightwards.Typically used when
-	this container is using one of the left anchors.
-
 ### ShuffleStyle
 
 ```gdscript
@@ -82,6 +65,23 @@ The possible return codes a function can return
 * OK is returned when the function did not end up doing any changes
 * CHANGE is returned when the function modified the card properties in some way
 * FAILED is returned when the function failed to modify the card for some reason
+
+### OverlapShiftDirection
+
+```gdscript
+const OverlapShiftDirection: Dictionary = {"DOWN":2,"LEFT":3,"NONE":0,"RIGHT":4,"UP":1}
+```
+
+Options for displacing [CardContainer](CardContainer)s sharing the same anchor
+* NONE: This CardContainer will never be displaced from its position
+* UP: This CardContainer will be displaced upwards. Typically used when
+	this container is using one of the bottom anchors.
+* DOWN: This CardContainer will be displaced downwards.Typically used when
+	this container is using one of the top anchors.
+* LEFT: This CardContainer will be displaced leftwards. Typically used when
+	this container is using one of the right anchors.
+* RIGHT: This CardContainer will be displaced rightwards.Typically used when
+	this container is using one of the left anchors.
 
 ## Constants Descriptions
 
@@ -357,7 +357,7 @@ to allow the player to add a remove more of the same
 ### TARGETTING\_ARROW\_COLOUR
 
 ```gdscript
-const TARGET_HOVER_COLOUR: Color = "0,0.52,1.3,1.3"
+const TARGETTING_ARROW_COLOUR: Color = "0,0.52,1.3,1.3"
 ```
 
 The colour to use when hovering over a card with an targetting arrow
@@ -371,7 +371,7 @@ You can change the colour to something else if  you want however
 ### TARGET\_HOVER\_COLOUR
 
 ```gdscript
-const TARGET_HOVER_COLOUR: Color = "0,0.52,1.3,1.3"
+const TARGETTING_ARROW_COLOUR: Color = "0,0.52,1.3,1.3"
 ```
 
 The colour to use when hovering over a card with an targetting arrow
