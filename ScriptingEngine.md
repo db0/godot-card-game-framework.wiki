@@ -155,7 +155,7 @@ Task from modifying tokens on a card
 Supports [KEY_IS_COST](SP#KEY_IS_COST).
 
 Requires the following keys:
-* "token_name": String
+* [KEY_TOKEN_NAME](SP#KEY_TOKEN_NAME): String
 * [KEY_MODIFICATION](SP#KEY_MODIFICATION): int
 * (Optional) [KEY_SET_TO_MOD](SP#KEY_SET_TO_MOD): bool
 
