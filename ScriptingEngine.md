@@ -155,7 +155,7 @@ Supports [KEY_IS_COST](SP#KEY_IS_COST).
 Requires the following keys:
 * "token_name": String
 * [KEY_MODIFICATION](SP#KEY_MODIFICATION): int
-* (Optional) KEY_SET_TO_MOD(SP#KEY_SET_TO_MOD): bool
+* (Optional) [KEY_SET_TO_MOD](SP#KEY_SET_TO_MOD): bool
 
 ### spawn\_card
 
