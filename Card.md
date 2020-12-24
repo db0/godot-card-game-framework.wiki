@@ -16,17 +16,11 @@ If your card node type is not Area2D, make sure you change the extends type.
 
 ## Enumerations
 
-### CardState
+### AttachmentOffset
 
 ```gdscript
-const CardState: Dictionary = {"DRAGGED":5,"DROPPING_TO_BOARD":6,"FOCUSED_IN_HAND":1,"FOCUSED_IN_POPUP":11,"FOCUSED_ON_BOARD":8,"IN_HAND":0,"IN_PILE":9,"IN_POPUP":10,"MOVING_TO_CONTAINER":2,"ON_PLAY_BOARD":7,"PUSHED_ASIDE":4,"REORGANIZING":3,"VIEWPORT_FOCUS":12}
+const AttachmentOffset: Dictionary = {"BOTTOM":6,"BOTTOM_LEFT":5,"BOTTOM_RIGHT":7,"LEFT":4,"RIGHT":3,"TOP":1,"TOP_LEFT":0,"TOP_RIGHT":2}
 ```
-
-All the Card's Finite State Machine states
-
-This simply is a way to refer to the values with a human-readable name.
-
-See _process_card_state()
 
 ### BoardPlacement
 
@@ -42,11 +36,17 @@ name on the board. They will use mandatory_grid_name to specify which grid.
 * ANY_GRID: Cards can only be manually dropped in BoardPlacementGrids
 * ANYWHERE: Cards can only be manually dropped anywhere on the board
 
-### AttachmentOffset
+### CardState
 
 ```gdscript
-const AttachmentOffset: Dictionary = {"BOTTOM":6,"BOTTOM_LEFT":5,"BOTTOM_RIGHT":7,"LEFT":4,"RIGHT":3,"TOP":1,"TOP_LEFT":0,"TOP_RIGHT":2}
+const CardState: Dictionary = {"DRAGGED":5,"DROPPING_TO_BOARD":6,"FOCUSED_IN_HAND":1,"FOCUSED_IN_POPUP":11,"FOCUSED_ON_BOARD":8,"IN_HAND":0,"IN_PILE":9,"IN_POPUP":10,"MOVING_TO_CONTAINER":2,"ON_PLAY_BOARD":7,"PUSHED_ASIDE":4,"REORGANIZING":3,"VIEWPORT_FOCUS":12}
 ```
+
+All the Card's Finite State Machine states
+
+This simply is a way to refer to the values with a human-readable name.
+
+See _process_card_state()
 
 ## Property Descriptions
 

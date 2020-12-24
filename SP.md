@@ -496,9 +496,8 @@ const KEY_SUBJECT_COUNT_V_ALL: String = "all"
 
 When specified as the value of [KEY_SUBJECT_COUNT](#KEY_SUBJECT_COUNT),
 will retrieve as many cards as match the criteria.
-Useful with the following KEY/VALUE combinations
-* [move_card_to_container](ScriptingEngine#move_card_to_container)
-and [move_card_to_board](ScriptingEngine#move_card_to_board).
+
+Useful with the following VALUES:
 	* [KEY_SUBJECT_V_BOARDSEEK](#KEY_SUBJECT_V_BOARDSEEK)
 	* [KEY_SUBJECT_V_TUTOR](#KEY_SUBJECT_V_TUTOR)
 
