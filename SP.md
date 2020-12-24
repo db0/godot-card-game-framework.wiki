@@ -32,8 +32,8 @@ const FILTER_DESTINATION: String = "filter_destination"
 ```
 
 Value Type: Dynamic.
-* [BoardTemplate](BoardTemplate)
-* [CardContainer](CardContainer)(CardContainer)
+* [Board](Board)(Board)
+* [CardContainer](CardContainer)
 
 Filter for checking against [TRIGGER_DESTINATION](#TRIGGER_DESTINATION)
 
@@ -139,9 +139,8 @@ const FILTER_SOURCE: String = "filter_source"
 ```
 
 Value Type: Dynamic.
-* [BoardTemplate](BoardTemplate)
-* [CardContainer](CardContainer)(CardContainer)
-
+* [Board](Board)(Board)
+* [CardContainer](CardContainer)#
 Filter for checking against [TRIGGER_SOURCE](#TRIGGER_SOURCE)
 
 ### FILTER\_TOKEN\_COUNT
@@ -638,8 +637,8 @@ const TRIGGER_DESTINATION: String = "destination"
 ```
 
 Value Type: Dynamic.
-* [BoardTemplate](BoardTemplate)
-* [CardContainer](CardContainer)(CardContainer)
+* [Board](Board)(Board)
+* [CardContainer](CardContainer)
 
 Filter value sent by one of the trigger Card's following [signals](Card#signals):
 * card_moved_to_board
@@ -744,8 +743,8 @@ const TRIGGER_SOURCE: String = "source"
 ```
 
 Value Type: Dynamic.
-* [BoardTemplate](BoardTemplate)
-* [CardContainer](CardContainer)(CardContainer)
+* [Board](Board)(Board)
+* [CardContainer](CardContainer)
 
 Filter value sent by one of the trigger Card's following [signals](Card#signals):
 * card_moved_to_board
