@@ -16,12 +16,6 @@ If your card node type is not Area2D, make sure you change the extends type.
 
 ## Enumerations
 
-### AttachmentOffset
-
-```gdscript
-const AttachmentOffset: Dictionary = {"BOTTOM":6,"BOTTOM_LEFT":5,"BOTTOM_RIGHT":7,"LEFT":4,"RIGHT":3,"TOP":1,"TOP_LEFT":0,"TOP_RIGHT":2}
-```
-
 ### CardState
 
 ```gdscript
@@ -37,7 +31,7 @@ See _process_card_state()
 ### BoardPlacement
 
 ```gdscript
-const BoardPlacement: Dictionary = {"ANYWHERE":3,"ANY_GRID":2,"NONE":0,"SPECIFIC_GRID":1}
+const BoardPlacement: Dictionary = {"ANYWHERE":4,"ANY_GRID":3,"GRID_AUTOPLACEMENT":2,"NONE":0,"SPECIFIC_GRID":1}
 ```
 
 Specifies where a card is allowed to drop on the board
@@ -47,6 +41,12 @@ Specifies where a card is allowed to drop on the board
 name on the board. They will use mandatory_grid_name to specify which grid.
 * ANY_GRID: Cards can only be manually dropped in BoardPlacementGrids
 * ANYWHERE: Cards can only be manually dropped anywhere on the board
+
+### AttachmentOffset
+
+```gdscript
+const AttachmentOffset: Dictionary = {"BOTTOM":6,"BOTTOM_LEFT":5,"BOTTOM_RIGHT":7,"LEFT":4,"RIGHT":3,"TOP":1,"TOP_LEFT":0,"TOP_RIGHT":2}
+```
 
 ## Property Descriptions
 
@@ -120,7 +120,7 @@ Specifies the card rotation in increments of 90 degrees
 ### board\_placement
 
 ```gdscript
-export var board_placement: int = 3
+export var board_placement: int = 4
 ```
 
 Specifies where on the board the card may be placed
@@ -438,7 +438,7 @@ Discovers if a grid placement slot is currently highlighted to be used
 ### move\_to
 
 ```gdscript
-func move_to(targetHost, index: int = -1, boardPosition: Vector2 = "(-1, -1)") -> var
+func move_to(targetHost, index: int = -1, board_position = null) -> var
 ```
 
 Arranges so that the card enters the chosen container.

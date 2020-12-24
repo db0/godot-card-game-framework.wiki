@@ -168,7 +168,7 @@ func spawn_card(script: ScriptTask) -> var
 Task from creating a new card instance on the board
 
 Requires the following keys:
-* [KEY_CARD_SCENE](SP#KEY_CARD_SCENE): path to .tscn file
+* [KEY_SCENE_PATH](SP#KEY_SCENE_PATH): path to CardTemplate .tscn file
 * One of the following:
 	* [KEY_GRID_NAME](SP#KEY_GRID_NAME): String.
 	The board grid name to place the card.
@@ -222,6 +222,20 @@ func ask_integer(script: ScriptTask) -> var
 
 Requests the player input an integer, then stores it in a script-global
 variable to be used by any subsequent task
+
+### add\_grid
+
+```gdscript
+func add_grid(script: ScriptTask) -> var
+```
+
+Adds a specified BoardPlacementGrid scene to the board at the specified position
+
+Requires the following keys:
+* [KEY_SCENE_PATH](SP#KEY_SCENE_PATH): path to BoardPlacementGrid .tscn file
+* (Optional) [KEY_GRID_NAME](SP#KEY_GRID_NAME): String.
+* [KEY_BOARD_POSITION](SP#KEY_BOARD_POSITION): Vector2.
+* (Optional) [KEY_OBJECT_COUNT](SP#KEY_OBJECT_COUNT): int
 
 ## Signals
 
