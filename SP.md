@@ -545,8 +545,8 @@ const KEY_SUBJECT_V_BOARDSEEK: String = "boardseek"
 
 * If this is the value of the [KEY_SUBJECT](#KEY_SUBJECT) key,
 then we search all cards on the table
-by node order, and return candidates equal to KEY_SUBJECT_COUNT
-that match the filters
+by node order, and return candidates equal to
+[KEY_SUBJECT_COUNT](#KEY_SUBJECT_COUNT) that match the filters.
 
 This allows us to make tasks which will affect more than 1 card at
 the same time (e.g. "All Soldiers")

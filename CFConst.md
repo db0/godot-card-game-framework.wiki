@@ -53,19 +53,6 @@ Options for pile shuffle styles.
 * snap: For serious people with no time to waste.
 * overhand: Shuffles deck in 3 vertical raises. Best fit for massive amounts (60+)
 
-### IndexShiftPriority
-
-```gdscript
-const IndexShiftPriority: Dictionary = {"HIGHER":1,"LOWER":0}
-```
-
-Options for displacing choosing which of the [CardContainer](CardContainer)s
-sharing the same anchor to displace more.
-* LOWER: The CardContainer with the lowest index will be displaced more
-* HIGHER: The CardContainer with the highest index will be displaced more
-Do not mix containers using both of these settings, unless the conflicting
-container's OverlapShiftDirection is set to "NONE"
-
 ### OverlapShiftDirection
 
 ```gdscript
@@ -82,6 +69,19 @@ Options for displacing [CardContainer](CardContainer)s sharing the same anchor
 	this container is using one of the right anchors.
 * RIGHT: This CardContainer will be displaced rightwards.Typically used when
 	this container is using one of the left anchors.
+
+### IndexShiftPriority
+
+```gdscript
+const IndexShiftPriority: Dictionary = {"HIGHER":1,"LOWER":0}
+```
+
+Options for displacing choosing which of the [CardContainer](CardContainer)s
+sharing the same anchor to displace more.
+* LOWER: The CardContainer with the lowest index will be displaced more
+* HIGHER: The CardContainer with the highest index will be displaced more
+Do not mix containers using both of these settings, unless the conflicting
+container's OverlapShiftDirection is set to "NONE"
 
 ## Constants Descriptions
 
