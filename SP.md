@@ -232,7 +232,7 @@ These are the degress in multiples of 90, that the subjects will be rotated.
 const KEY_DEST_CONTAINER: String = "dest_container"
 ```
 
-Value Type: [Pile](Pile)(Pile).
+Value Type: [Pile](Pile).
 
 Used when a script is using one of the following tasks
 * [move_card_to_container](ScriptingEngine#move_card_to_container)
@@ -434,7 +434,7 @@ or setting it to the exact one
 const KEY_SRC_CONTAINER: String = "src_container"
 ```
 
-Value Type: [Pile](Pile)(Pile).
+Value Type: [Pile](Pile).
 
 Used when a script is using one of the following tasks
 * [move_card_to_board](ScriptingEngine#move_card_to_board)
