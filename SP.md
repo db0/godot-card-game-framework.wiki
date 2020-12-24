@@ -498,8 +498,8 @@ When specified as the value of [KEY_SUBJECT_COUNT](#KEY_SUBJECT_COUNT),
 will retrieve as many cards as match the criteria.
 
 Useful with the following VALUES:
-	* [KEY_SUBJECT_V_BOARDSEEK](#KEY_SUBJECT_V_BOARDSEEK)
-	* [KEY_SUBJECT_V_TUTOR](#KEY_SUBJECT_V_TUTOR)
+* [KEY_SUBJECT_V_BOARDSEEK](#KEY_SUBJECT_V_BOARDSEEK)
+* [KEY_SUBJECT_V_TUTOR](#KEY_SUBJECT_V_TUTOR)
 
 ### KEY\_SUBJECT\_INDEX
 
