@@ -484,10 +484,6 @@ Works with the following tasks and [KEY_SUBJECT](#KEY_SUBJECT) values:
 * [KEY_SUBJECT_V_TUTOR](#KEY_SUBJECT_V_TUTOR)
 * [KEY_SUBJECT_V_INDEX](#KEY_SUBJECT_V_INDEX)
 
-When used in combination with [KEY_SUBJECT_V_BOARDSEEK](#KEY_SUBJECT_V_BOARDSEEK)
-value can also be [KEY_SUBJECT_COUNT_V_ALL](#KEY_SUBJECT_COUNT_V_ALL)
-which will simply set all cards that match the filters as subjects
-
 ### KEY\_SUBJECT\_COUNT\_V\_ALL
 
 ```gdscript
