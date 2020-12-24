@@ -472,14 +472,17 @@ in the task.
 const KEY_SUBJECT_COUNT: String = "subject_count"
 ```
 
+Value Type:
+* int
+* [KEY_SUBJECT_COUNT_V_ALL](#KEY_SUBJECT_COUNT_V_ALL)
+* [VALUE_RETRIEVE_INTEGER](#VALUE_RETRIEVE_INTEGER)
+
 Used when we're seeking a card
 to limit the amount to retrieve to this amount
-Work with the following tasks and [KEY_SUBJECT](#KEY_SUBJECT) values:
-* [move_card_to_container](ScriptingEngine#move_card_to_container)
-and [move_card_to_board](ScriptingEngine#move_card_to_board).
-	* [KEY_SUBJECT_V_BOARDSEEK](#KEY_SUBJECT_V_BOARDSEEK)
-	* [KEY_SUBJECT_V_TUTOR](#KEY_SUBJECT_V_TUTOR)
-	* [KEY_SUBJECT_V_INDEX](#KEY_SUBJECT_V_INDEX)
+Works with the following tasks and [KEY_SUBJECT](#KEY_SUBJECT) values:
+* [KEY_SUBJECT_V_BOARDSEEK](#KEY_SUBJECT_V_BOARDSEEK)
+* [KEY_SUBJECT_V_TUTOR](#KEY_SUBJECT_V_TUTOR)
+* [KEY_SUBJECT_V_INDEX](#KEY_SUBJECT_V_INDEX)
 Default is to seek only 1 card.
 when used in combination with [KEY_SUBJECT_V_BOARDSEEK](#KEY_SUBJECT_V_BOARDSEEK)
 value can also be [KEY_SUBJECT_COUNT_V_ALL](#KEY_SUBJECT_COUNT_V_ALL)
@@ -490,10 +493,6 @@ which will simply set all cards that match the filters as subjects
 ```gdscript
 const KEY_SUBJECT_COUNT_V_ALL: String = "all"
 ```
-
-Value Type:
-* int
-* [VALUE_RETRIEVE_INTEGER](#VALUE_RETRIEVE_INTEGER)
 
 When specified as the value of [KEY_SUBJECT_COUNT](#KEY_SUBJECT_COUNT),
 will retrieve as many cards as match the criteria.
