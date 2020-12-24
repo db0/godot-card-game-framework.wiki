@@ -37,6 +37,22 @@ The possible return codes a function can return
 * CHANGE is returned when the function modified the card properties in some way
 * FAILED is returned when the function failed to modify the card for some reason
 
+### ShuffleStyle
+
+```gdscript
+const ShuffleStyle: Dictionary = {"AUTO":0,"CORGI":3,"NONE":1,"OVERHAND":6,"RANDOM":2,"SNAP":5,"SPLASH":4}
+```
+
+Options for pile shuffle styles.
+* auto: Will choose a shuffle animation depending on the amount of
+	cards in the pile.
+* none: No shuffle animation for this pile.
+* random: Will choose a random shuffle style each time a shuffle is requested.
+* corgi: Looks better on a small amount of cards (0 to 30)
+* splash: Looks better on a moderate amount of cards (30+)
+* snap: For serious people with no time to waste.
+* overhand: Shuffles deck in 3 vertical raises. Best fit for massive amounts (60+)
+
 ### OverlapShiftDirection
 
 ```gdscript
@@ -66,22 +82,6 @@ sharing the same anchor to displace more.
 * HIGHER: The CardContainer with the highest index will be displaced more
 Do not mix containers using both of these settings, unless the conflicting
 container's OverlapShiftDirection is set to "NONE"
-
-### ShuffleStyle
-
-```gdscript
-const ShuffleStyle: Dictionary = {"AUTO":0,"CORGI":3,"NONE":1,"OVERHAND":6,"RANDOM":2,"SNAP":5,"SPLASH":4}
-```
-
-Options for pile shuffle styles.
-* auto: Will choose a shuffle animation depending on the amount of
-	cards in the pile.
-* none: No shuffle animation for this pile.
-* random: Will choose a random shuffle style each time a shuffle is requested.
-* corgi: Looks better on a small amount of cards (0 to 30)
-* splash: Looks better on a moderate amount of cards (30+)
-* snap: For serious people with no time to waste.
-* overhand: Shuffles deck in 3 vertical raises. Best fit for massive amounts (60+)
 
 ## Constants Descriptions
 

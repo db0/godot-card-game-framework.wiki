@@ -401,8 +401,8 @@ Value Type: String
 Used in conjunction with the following tasks
 * [spawn_card](ScriptingEngine#spawn_card)
 * [add_grid](ScriptingEngine#add_grid)
-#
-This is the path to the scene we wuill add to the game.
+
+This is the path to the scene we will add to the game.
 
 ### KEY\_SET\_FACEUP
 
@@ -441,6 +441,7 @@ Value Type: [Pile](Pile).
 Used when a script is using one of the following tasks
 * [move_card_to_board](ScriptingEngine#move_card_to_board)
 * [move_card_to_container](ScriptingEngine#move_card_to_container)
+
 When the following [KEY_SUBJECT](#KEY_SUBJECT) values are also used:
 * [KEY_SUBJECT_V_TUTOR](#KEY_SUBJECT_V_TUTOR)
 * [KEY_SUBJECT_V_INDEX](#KEY_SUBJECT_V_INDEX)
