@@ -398,9 +398,11 @@ const KEY_SCENE_PATH: String = "scene_path"
 
 Value Type: String
 
-Used when a script is using the [spawn_card](ScriptingEngine#spawn_card) task.
-
-This is the path to the card template scene to use for this card
+Used in conjunction with the following tasks
+* [spawn_card](ScriptingEngine#spawn_card)
+* [add_grid](ScriptingEngine#add_grid)
+#
+This is the path to the scene we wuill add to the game.
 
 ### KEY\_SET\_FACEUP
 
