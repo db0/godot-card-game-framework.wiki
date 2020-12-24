@@ -472,7 +472,7 @@ in the task.
 const KEY_SUBJECT_COUNT: String = "subject_count"
 ```
 
-Value Type:
+Value Type: Dynamic (Default = 1)
 * int
 * [KEY_SUBJECT_COUNT_V_ALL](#KEY_SUBJECT_COUNT_V_ALL)
 * [VALUE_RETRIEVE_INTEGER](#VALUE_RETRIEVE_INTEGER)
@@ -483,8 +483,8 @@ Works with the following tasks and [KEY_SUBJECT](#KEY_SUBJECT) values:
 * [KEY_SUBJECT_V_BOARDSEEK](#KEY_SUBJECT_V_BOARDSEEK)
 * [KEY_SUBJECT_V_TUTOR](#KEY_SUBJECT_V_TUTOR)
 * [KEY_SUBJECT_V_INDEX](#KEY_SUBJECT_V_INDEX)
-Default is to seek only 1 card.
-when used in combination with [KEY_SUBJECT_V_BOARDSEEK](#KEY_SUBJECT_V_BOARDSEEK)
+
+When used in combination with [KEY_SUBJECT_V_BOARDSEEK](#KEY_SUBJECT_V_BOARDSEEK)
 value can also be [KEY_SUBJECT_COUNT_V_ALL](#KEY_SUBJECT_COUNT_V_ALL)
 which will simply set all cards that match the filters as subjects
 
