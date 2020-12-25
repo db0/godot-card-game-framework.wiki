@@ -9,17 +9,15 @@
 A type of [CardContainer](CardContainer) that stores its Card objects with full visibility
 to the player and provides methods for adding new ones and reorganizing them
 
-## Constants Descriptions
+## Property Descriptions
 
 ### hand\_size
 
 ```gdscript
-const hand_size: int = 12
+var hand_size: int
 ```
 
 The maximum amount of cards allowed to draw in this hand
-
-## Property Descriptions
 
 ### bottom\_margin
 

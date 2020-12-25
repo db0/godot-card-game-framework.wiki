@@ -19,6 +19,15 @@ front.
 
 ## Constants Descriptions
 
+### NUMBERS\_HIDDEN\_ON\_0
+
+```gdscript
+const NUMBERS_HIDDEN_ON_0: Array = []
+```
+
+These are number carrying properties, which we want to hide their label
+when they're 0, to allow more space for other labels.
+
 ### PROPERTIES\_ARRAYS
 
 ```gdscript

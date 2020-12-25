@@ -42,10 +42,10 @@ lead to cards with a lot of text, having it overflow their boundaries
 This dictionary is set inside the script extending this class
 according to the needs of the labels defined within.
 
-### shrink\_label
+### compensation\_label
 
 ```gdscript
-var shrink_label: String
+var compensation_label: String
 ```
 
 If the card text is about to exceed the card's rect due to too much
