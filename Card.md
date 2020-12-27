@@ -16,12 +16,6 @@ If your card node type is not Area2D, make sure you change the extends type.
 
 ## Enumerations
 
-### AttachmentOffset
-
-```gdscript
-const AttachmentOffset: Dictionary = {"BOTTOM":6,"BOTTOM_LEFT":5,"BOTTOM_RIGHT":7,"LEFT":4,"RIGHT":3,"TOP":1,"TOP_LEFT":0,"TOP_RIGHT":2}
-```
-
 ### BoardPlacement
 
 ```gdscript
@@ -47,6 +41,12 @@ All the Card's Finite State Machine states
 This simply is a way to refer to the values with a human-readable name.
 
 See _process_card_state()
+
+### AttachmentOffset
+
+```gdscript
+const AttachmentOffset: Dictionary = {"BOTTOM":6,"BOTTOM_LEFT":5,"BOTTOM_RIGHT":7,"LEFT":4,"RIGHT":3,"TOP":1,"TOP_LEFT":0,"TOP_RIGHT":2}
+```
 
 ## Property Descriptions
 
@@ -160,18 +160,6 @@ It needs to be scene which uses a CardBack class script.
 ```gdscript
 export var card_front_design: PackedScene = "[Object:null]"
 ```
-
-### scripting\_engine
-
-```gdscript
-var scripting_engine
-```
-
-We cannot preload the scripting engine as a const for the same reason
-We cannot refer to it via class name.
-
-If we do, it is parsed by the compiler who then considers it
-a cyclic reference as the scripting engine refers back to the Card class.
 
 ### card\_size
 

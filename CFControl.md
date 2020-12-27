@@ -117,6 +117,30 @@ var game_rng: RandomNumberGenerator
 
 Game random number generator
 
+### scripting\_engine
+
+```gdscript
+var scripting_engine
+```
+
+We cannot preload the scripting engine as a const for the same reason
+We cannot refer to it via class name.
+
+If we do, it is parsed by the compiler who then considers it
+a cyclic reference as the scripting engine refers back to the Card class.
+
+### per\_engine
+
+```gdscript
+var per_engine
+```
+
+We cannot preload the scripting engine as a const for the same reason
+We cannot refer to it via class name.
+
+If we do, it is parsed by the compiler who then considers it
+a cyclic reference as the scripting engine refers back to the Card class.
+
 ## Method Descriptions
 
 ### map\_node

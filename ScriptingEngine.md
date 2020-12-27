@@ -237,12 +237,6 @@ Requires the following keys:
 * [KEY_BOARD_POSITION](SP#KEY_BOARD_POSITION): Vector2.
 * (Optional) [KEY_OBJECT_COUNT](SP#KEY_OBJECT_COUNT): int
 
-### perEngine
-
-```gdscript
-func perEngine(per_seek: String, script: ScriptTask) -> Array
-```
-
 ## Signals
 
 - signal tasks_completed(): Emitted when all tasks have been run succesfully

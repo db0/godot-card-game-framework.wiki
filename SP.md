@@ -206,7 +206,7 @@ Here's a particularly complex script example that can be achieved:
 ```
 This example would roughly translate to the following ability:
 *"Rotate to 90 degrees all barbarians with more than 1 void tokens and
-at least 1 blood token as well as all soldiers."*
+at least 1 blood token, as well as all soldiers."*
 
 ### FILTER\_TOKENS
 
@@ -512,11 +512,75 @@ Used in conjunction with the following tasks
 
 specified how many of the "thing" done by the task, to perform.
 
-### KEY\_PER
+### KEY\_PER\_BOARDSEEK
 
 ```gdscript
-const KEY_PER: String = "per"
+const KEY_PER_BOARDSEEK: String = "per_boardseek"
 ```
+
+Value Type: Dictionary
+
+A [VALUE_PER](#VALUE_PER) key for perfoming an effect equal the number of
+cards on the board matching a filter.
+
+Typically the [KEY_SUBJECT_COUNT](#KEY_SUBJECT_COUNT)
+inside this dictionary would be set to
+[KEY_SUBJECT_COUNT_V_ALL](#KEY_SUBJECT_COUNT_V_ALL),
+but a [FILTER_STATE](#FILTER_STATE) should also be typically specified
+
+### KEY\_PER\_PROPERTY
+
+```gdscript
+const KEY_PER_PROPERTY: String = "per_property"
+```
+
+Value Type: Dictionary
+
+A [VALUE_PER](#VALUE_PER) key for perfoming an effect equal to a accumulated property on the subject(s)
+
+Other than the subject defintions the [KEY_PROPERTY_NAME](#KEY_PROPERTY_NAME)
+has to also be provided. Obviously, the property specified has to be a number.
+
+### KEY\_PER\_TOKEN
+
+```gdscript
+const KEY_PER_TOKEN: String = "per_token"
+```
+
+Value Type: Dictionary
+
+A [VALUE_PER](#VALUE_PER) key for perfoming an effect equal to a number of tokens on the subject(s)
+
+Other than the subject defintions the [KEY_TOKEN_NAME](#KEY_TOKEN_NAME)
+has to also be provided
+
+### KEY\_PER\_TUTOR
+
+```gdscript
+const KEY_PER_TUTOR: String = "per_tutor"
+```
+
+Value Type: Dictionary
+
+A [VALUE_PER](#VALUE_PER) key for perfoming an effect equal to a number
+of cards in pile matching a filter.
+
+Typically the [KEY_SUBJECT_COUNT](#KEY_SUBJECT_COUNT)
+inside this dictionary would be set to
+[KEY_SUBJECT_COUNT_V_ALL](#KEY_SUBJECT_COUNT_V_ALL),
+but a [FILTER_STATE](#FILTER_STATE) should also be typically specified
+
+### KEY\_PROPERTY\_NAME
+
+```gdscript
+const KEY_PROPERTY_NAME: String = "property_name"
+```
+
+Value Type: String
+
+This key is typically needed in combination with [KEY_PER_PROPERTY](#KEY_PER_PROPERTY)
+to specify which property to base the per upon. The property **has** to be
+a number.
 
 ### KEY\_SCENE\_PATH
 
@@ -908,6 +972,56 @@ const TRIGGER_V_TOKENS_INCREASED: String = "increased"
 Value is sent by trigger when new token count is higher than old token count.
 Compared against [FILTER_TOKEN_DIFFERENCE](#FILTER_TOKEN_DIFFERENCE)
 
+### VALUE\_PER
+
+```gdscript
+const VALUE_PER: String = "per_"
+```
+
+This is a versatile value that can be inserted into any various keys
+when a task needs to calculate the amount of subjects to look for
+or the number of things to do, based on the state of the board at that point
+in time.
+The value has to be appended with the type of seek to do to determine
+the amount. The full value has to match one of the following keys:
+* [KEY_PER_TOKEN](#KEY_PER_TOKEN)
+* [KEY_PER_PROPERTY](#KEY_PER_PROPERTY)
+* [KEY_PER_TUTOR](#KEY_PER_TUTOR)
+* [KEY_PER_BOARDSEEK](#KEY_PER_BOARDSEEK)
+
+When this value is set, the relevant key **must** also exist in the
+Script definition. They key shall contain a dictionary which will
+Specify the subjects as well as the things to count.
+
+Inside the per_ key, you again have to specify [KEY_SUBJECT](#KEY_SUBJECT)
+lookup which is relevant for the per search.
+
+This allows us to calculate the effects of card scripts during runtime.
+For a comples example:
+```
+{"manual":
+	{"hand": [
+		{"name": "move_card_to_container",
+		"subject": "index",
+		"subject_count": "per_boardseek",
+		"src_container": deck,
+		"dest_container": hand,
+		"subject_index": "top",
+		"per_boardseek": {
+			"subject": "boardseek",
+			"subject_count": "all",
+			"filter_state_seek": [
+				{"filter_properties": {
+					"Power": 0}
+				}
+			]
+		}}
+	]}
+}
+```
+The above example can be tranlated to:
+"Draw 1 card for each card with 0 power on the board"
+
 ### VALUE\_RETRIEVE\_INTEGER
 
 ```gdscript
@@ -943,7 +1057,7 @@ func filter_trigger(card_scripts, trigger_card, owner_card, signal_details) -> b
 ### check\_properties <small>(static)</small>
 
 ```gdscript
-func check_properties(card, property_filters) -> bool
+func check_properties(card, property_filters: Dictionary) -> bool
 ```
 
 Returns true  if the card properties match against filters specified in
@@ -953,7 +1067,7 @@ Otherwise returns false.
 ### check\_token\_filter <small>(static)</small>
 
 ```gdscript
-func check_token_filter(card, token_states) -> bool
+func check_token_filter(card, token_states: Array) -> bool
 ```
 
 Returns true if the card tokens match against filters specified in
@@ -963,7 +1077,7 @@ Otherwise returns false.
 ### check\_rotation\_filter <small>(static)</small>
 
 ```gdscript
-func check_rotation_filter(card, rotation_state) -> bool
+func check_rotation_filter(card, rotation_state: int) -> bool
 ```
 
 Returns true if the rotation of the card matches the specified filter
@@ -972,7 +1086,7 @@ or the filter key was not defined. Otherwise returns false.
 ### check\_faceup\_filter <small>(static)</small>
 
 ```gdscript
-func check_faceup_filter(card, flip_state) -> bool
+func check_faceup_filter(card, flip_state: bool) -> bool
 ```
 
 Returns true if the faceup state of the card matches the specified filter
