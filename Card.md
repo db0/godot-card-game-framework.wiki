@@ -16,6 +16,12 @@ If your card node type is not Area2D, make sure you change the extends type.
 
 ## Enumerations
 
+### AttachmentOffset
+
+```gdscript
+const AttachmentOffset: Dictionary = {"BOTTOM":6,"BOTTOM_LEFT":5,"BOTTOM_RIGHT":7,"LEFT":4,"RIGHT":3,"TOP":1,"TOP_LEFT":0,"TOP_RIGHT":2}
+```
+
 ### BoardPlacement
 
 ```gdscript
@@ -41,12 +47,6 @@ All the Card's Finite State Machine states
 This simply is a way to refer to the values with a human-readable name.
 
 See _process_card_state()
-
-### AttachmentOffset
-
-```gdscript
-const AttachmentOffset: Dictionary = {"BOTTOM":6,"BOTTOM_LEFT":5,"BOTTOM_RIGHT":7,"LEFT":4,"RIGHT":3,"TOP":1,"TOP_LEFT":0,"TOP_RIGHT":2}
-```
 
 ## Property Descriptions
 

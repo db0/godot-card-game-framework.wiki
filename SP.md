@@ -170,7 +170,7 @@ One of the following strings HAS to be appended at the end:
 * "seek": Will only filter cards that are automatically sought on the board.
 * "tutor": Will only filter cards that are automaticaly sought in a pile.
 
-see _check_validity()
+see [check_validity()](#check_validity)
 
 The content of this value has to be an array of dictionaries
 The different elements in the array act as an "OR" check. If **any** of the
