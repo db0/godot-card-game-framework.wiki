@@ -997,7 +997,7 @@ Inside the per_ key, you again have to specify [KEY_SUBJECT](#KEY_SUBJECT)
 lookup which is relevant for the per search.
 
 This allows us to calculate the effects of card scripts during runtime.
-For a comples example:
+For a complex example:
 ```
 {"manual":
 	{"hand": [

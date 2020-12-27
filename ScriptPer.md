@@ -7,7 +7,7 @@
 ## Description
 
 This class is responsible for looking up the amount of per count
-that has been requested in a [ScripTask]
+that has been requested in a [ScripTask](#ScriptTask)
 
 ## Method Descriptions
 
