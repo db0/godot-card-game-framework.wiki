@@ -170,7 +170,7 @@ One of the following strings HAS to be appended at the end:
 * "seek": Will only filter cards that are automatically sought on the board.
 * "tutor": Will only filter cards that are automaticaly sought in a pile.
 
-see [check_validity()](#check_validity)
+see [check_validity()](#check_validity-static)
 
 The content of this value has to be an array of dictionaries
 The different elements in the array act as an "OR" check. If **any** of the
@@ -181,9 +181,9 @@ All the FILTER_ keys act as an "AND" check. The Dictionary filter will only
 match, if **all** the filters requested match the card's state.
 
 This allows a very high level of flexibility in filtering exactly the cards
-Required.
+required.
 
-Here's a particularly complex script example that can be achieved.
+Here's a particularly complex script example that can be achieved:
 ```
 "manual": {
 	"hand": [
