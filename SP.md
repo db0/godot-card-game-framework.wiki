@@ -129,8 +129,15 @@ Filter used for checking against [TRIGGER_PREV_PROPERTY_VALUE](#TRIGGER_PREV_PRO
 ### FILTER\_PROPERTIES
 
 ```gdscript
-const FILTER_PROPERTIES: String = "filter_properties_"
+const FILTER_PROPERTIES: String = "filter_properties"
 ```
+
+Value Type: Dictionary
+
+Filter used for checking against the Card properties
+
+Each value is a dictionary where the  key is a card property, and the value
+is the desired property value to match on the filtered card.
 
 ### FILTER\_SOURCE
 
@@ -144,6 +151,99 @@ Value Type: Dynamic.
 
 Filter for checking against [TRIGGER_SOURCE](#TRIGGER_SOURCE)
 
+### FILTER\_STATE
+
+```gdscript
+const FILTER_STATE: String = "filter_state_"
+```
+
+Value Type: Array
+
+Filter used for checking against the Card state
+
+This is open ended to be appended, as the check can be run either
+against the trigger card, or the subjects card.
+
+One of the following strings HAS to be appended at the end:
+* "trigger": Will only filter cards triggering this effect via signals.
+* "subject": Will only filter cards that are looked up as targets for the effect.
+* "seek": Will only filter cards that are automatically sought on the board.
+* "tutor": Will only filter cards that are automaticaly sought in a pile.
+
+see _check_validity()
+
+The content of this value has to be an array of dictionaries
+The different elements in the array act as an "OR" check. If **any** of the
+dictionary filters matches, then the card will be considered a valid target.
+
+Each filter  dictionary has to contain at least one of the various FILTER_ Keys
+All the FILTER_ keys act as an "AND" check. The Dictionary filter will only
+match, if **all** the filters requested match the card's state.
+
+This allows a very high level of flexibility in filtering exactly the cards
+Required.
+
+Here's a particularly complex script example that can be achieved.
+```
+"manual": {
+	"hand": [
+		{"name": "rotate_card",
+		"subject": "boardseek",
+		"subject_count": "all",
+		"filter_state_seek": [
+			{"filter_tokens": [
+				{"filter_token_name": "void",
+				"filter_token_count": 1,
+				"comparison": "gt"},
+				{"filter_token_name": "blood"}
+			],
+			"filter_properties": {"Type": "Barbarian"}},
+			{"filter_properties": {"Type": "Soldier"}}
+		],
+		"degrees": 90}
+	]
+}
+```
+This example would roughly translate to the following ability:
+*"Rotate to 90 degrees all barbarians with more than 1 void tokens and
+at least 1 blood token as well as all soldiers."*
+
+### FILTER\_TOKENS
+
+```gdscript
+const FILTER_TOKENS: String = "filter_tokens"
+```
+
+Value Type: Dictionary
+
+Filter used for checking in [check_state](#check_state)
+It contains a list of dictionaries, each detailing a token state that
+is wished on this subject. If any of them fails to match, then the whole
+filter fails to match.
+
+This allows us to check for multiple tokens at once. For example:
+"If target has a blood and a void token..."
+
+The below sample script, will rotate all cards which have
+any number of void tokens and exactly 1 bio token, 90 degrees
+```
+"manual": {
+	"hand": [
+		{"name": "rotate_card",
+		"subject": "boardseek",
+		"subject_count": "all",
+		"filter_state_seek": {
+			"filter_tokens": [
+				{"filter_token_name": "void"},
+				{"filter_token_name": "bio",
+				"filter_token_count": 1},
+			]
+		},
+		"degrees": 90}
+	]
+}
+```
+
 ### FILTER\_TOKEN\_COUNT
 
 ```gdscript
@@ -153,6 +253,7 @@ const FILTER_TOKEN_COUNT: String = "filter_token_count"
 Value Type: int.
 
 Filter used for checking against [TRIGGER_NEW_TOKEN_VALUE](#TRIGGER_NEW_TOKEN_VALUE)
+and in [check_state](#check_state)
 
 ### FILTER\_TOKEN\_DIFFERENCE
 
@@ -173,6 +274,7 @@ const FILTER_TOKEN_NAME: String = "filter_token_name"
 Value Type: String.
 
 Filter used for checking against [TRIGGER_TOKEN_NAME](#TRIGGER_TOKEN_NAME)
+and in [check_state](#check_state)
 
 ### KEY\_ASK\_INTEGER\_MAX
 
@@ -213,6 +315,26 @@ It specfies the position of the board to place the subject or object of the task
 If used in combination with [KEY_SUBJECT_COUNT](#KEY_SUBJECT_COUNT)
 the task will attempt to place all subjects/objects in a way that they
 do not overlap.
+
+### KEY\_COMPARISON
+
+```gdscript
+const KEY_COMPARISON: String = "comparison"
+```
+
+Value Type: String
+* "eq" (Defaut): Equal
+* "ne": Not equal (This can be used to againsr strings as well)
+* "gt": Greater than
+* "lt": Less than
+* "le": Less than or Equal
+* "ge": Geater than or equal
+
+Key is used typically to do numerical comparisons during filters involving
+numerical numbers.
+
+I.e. it allows to write the script for something like:
+"Destroy all Monsters with cost equal or higher than 3"
 
 ### KEY\_DEGREES
 
@@ -389,6 +511,12 @@ Used in conjunction with the following tasks
 * [add_grid](ScriptingEngine#add_grid)
 
 specified how many of the "thing" done by the task, to perform.
+
+### KEY\_PER
+
+```gdscript
+const KEY_PER: String = "per"
+```
 
 ### KEY\_SCENE\_PATH
 
@@ -815,11 +943,45 @@ func filter_trigger(card_scripts, trigger_card, owner_card, signal_details) -> b
 ### check\_properties <small>(static)</small>
 
 ```gdscript
-func check_properties(card, card_scripts, type: String = "trigger") -> bool
+func check_properties(card, property_filters) -> bool
 ```
 
-Checks the provided card properties against filters specified in
-the provided card_scripts.
-
-Returns true if all the filters match the card properties.
+Returns true  if the card properties match against filters specified in
+the provided card_scripts or if no card property filters were defined.
 Otherwise returns false.
+
+### check\_token\_filter <small>(static)</small>
+
+```gdscript
+func check_token_filter(card, token_states) -> bool
+```
+
+Returns true if the card tokens match against filters specified in
+the provided card_scripts, of if no token filters were requested.
+Otherwise returns false.
+
+### check\_rotation\_filter <small>(static)</small>
+
+```gdscript
+func check_rotation_filter(card, rotation_state) -> bool
+```
+
+Returns true if the rotation of the card matches the specified filter
+or the filter key was not defined. Otherwise returns false.
+
+### check\_faceup\_filter <small>(static)</small>
+
+```gdscript
+func check_faceup_filter(card, flip_state) -> bool
+```
+
+Returns true if the faceup state of the card matches the specified filter
+or the filter key was not defined. Otherwise returns false.
+
+### check\_validity <small>(static)</small>
+
+```gdscript
+func check_validity(card, card_scripts, type: String = "trigger") -> bool
+```
+
+Check if the card is a valid subject or trigger, according to its state.

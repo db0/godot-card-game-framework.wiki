@@ -16,12 +16,6 @@ If your card node type is not Area2D, make sure you change the extends type.
 
 ## Enumerations
 
-### AttachmentOffset
-
-```gdscript
-const AttachmentOffset: Dictionary = {"BOTTOM":6,"BOTTOM_LEFT":5,"BOTTOM_RIGHT":7,"LEFT":4,"RIGHT":3,"TOP":1,"TOP_LEFT":0,"TOP_RIGHT":2}
-```
-
 ### BoardPlacement
 
 ```gdscript
@@ -47,6 +41,12 @@ All the Card's Finite State Machine states
 This simply is a way to refer to the values with a human-readable name.
 
 See _process_card_state()
+
+### AttachmentOffset
+
+```gdscript
+const AttachmentOffset: Dictionary = {"BOTTOM":6,"BOTTOM_LEFT":5,"BOTTOM_RIGHT":7,"LEFT":4,"RIGHT":3,"TOP":1,"TOP_LEFT":0,"TOP_RIGHT":2}
+```
 
 ## Property Descriptions
 
@@ -438,7 +438,7 @@ Discovers if a grid placement slot is currently highlighted to be used
 ### move\_to
 
 ```gdscript
-func move_to(targetHost, index: int = -1, board_position = null) -> var
+func move_to(targetHost: Node, index: int = -1, board_position = null) -> var
 ```
 
 Arranges so that the card enters the chosen container.
@@ -566,6 +566,22 @@ will be able to drag it out of the hand
 
 If it returns false, the card will be highlighted with a red tint, and the
 player will not be able to drag it out of the hand.
+
+### common\_move\_scripts
+
+```gdscript
+func common_move_scripts(new_host: Node, old_host: Node)
+```
+
+This function can be overriden by any class extending Card, in order to provide
+a way of running scripts for a whole class of cards, based on where the card moves.
+
+This method will be called after the card moves anywhere, to a different
+container, or the same. new_host is where it moved to, and old_host
+is where it moved from. They can be the same, such as when a card changes
+places on the table.
+warning-ignore:unused_argument
+warning-ignore:unused_argument
 
 ## Signals
 

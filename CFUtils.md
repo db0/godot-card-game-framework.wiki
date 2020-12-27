@@ -101,3 +101,41 @@ func sort_by_shift_priority(c1, c2) -> bool
 
 Returns an array of CardContainers sorted reverse order of whichever
 has to be shifted first to resolve duplicate anchor placement
+
+### generate\_random\_seed <small>(static)</small>
+
+```gdscript
+func generate_random_seed() -> String
+```
+
+Generates a random 10-char string to serve as a seed for a game.
+This allows the seed to be viewed and shared for the same game to be replayed.
+
+### compare\_numbers <small>(static)</small>
+
+```gdscript
+func compare_numbers(n1: int, n2: int, comparison_type: String) -> bool
+```
+
+Compares two numbers based on a comparison type
+The comparison type is one of the following
+* "eq": Equal
+* "ne": Not Equal
+* "gt": Greater than
+* "lt": Less than
+* "le": Less than or Equal
+* "ge": Geater than or equal
+
+The perspective is always from the perspetive of n1
+I.e. n1 = 1, n2 = 2 and comparison_type = "gt" is equal to: 1 > 2
+
+### compare\_strings <small>(static)</small>
+
+```gdscript
+func compare_strings(s1: String, s2: String, comparison_type: String) -> bool
+```
+
+Compares two strings based on a comparison type
+The comparison type is one of the following
+* "eq": Equal
+* "ne": Not Equal

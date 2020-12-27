@@ -61,7 +61,7 @@ until all other CardContainers have been mapped.
 ### game\_rng\_seed
 
 ```gdscript
-var game_rng_seed: String
+var game_rng_seed
 ```
 
 - **Setter**: `set_seed`
@@ -135,7 +135,7 @@ for NMAP to be completed.
 ### set\_seed
 
 ```gdscript
-func set_seed(_seed: String) -> void
+func set_seed(_seed) -> void
 ```
 
 Setter for the ranom seed.
