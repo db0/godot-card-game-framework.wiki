@@ -6,11 +6,8 @@
 
 ## Description
 
-This contains information about one specific task requested by the card
-automation
-
-It also contains methods to return properties of the task and to find
-the required objects in the game
+This class is responsible for looking up the amount of per count
+that has been requested in a [ScripTask]
 
 ## Method Descriptions
 
@@ -28,3 +25,5 @@ prepares the properties needed by the task to function.
 func return_per_count() -> int
 ```
 
+Goes through the subjects specied for this per calculation
+and counts the number of "things" requested

@@ -6,11 +6,9 @@
 
 ## Description
 
-This contains information about one specific task requested by the card
-automation
+This is a parent class containing the methods for lookup of subjects.
 
-It also contains methods to return properties of the task and to find
-the required objects in the game
+It is typically never instanced directly.
 
 ## Property Descriptions
 
