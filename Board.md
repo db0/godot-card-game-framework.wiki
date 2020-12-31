@@ -12,6 +12,16 @@ It functions almost like a [CardContainer](CardContainer).
 
 ## Property Descriptions
 
+### counters
+
+```gdscript
+var counters: Counters
+```
+
+Used for finding the counters node and modifying them
+This variable has to exist if the [mod_counters](ScriptingEngine#mod_counters)
+task is to be used.
+
 ### mouse\_pointer
 
 ```gdscript
@@ -59,3 +69,10 @@ func get_grid(grid_name: String) -> BoardPlacementGrid
 ```
 
 Returns the BoardPlacementGrid object with the specified name
+
+### get\_final\_placement\_node
+
+```gdscript
+func get_final_placement_node(card: Card) -> Node
+```
+

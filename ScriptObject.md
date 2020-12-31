@@ -109,3 +109,4 @@ func count_per(per_seek: String, script_owner: Card, per_definitions: Dictionary
 ## Signals
 
 - signal completed_init(): Sent when the _init() method has completed
+warning-ignore:unused_signal

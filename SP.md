@@ -336,6 +336,17 @@ numerical numbers.
 I.e. it allows to write the script for something like:
 "Destroy all Monsters with cost equal or higher than 3"
 
+### KEY\_COUNTER
+
+```gdscript
+const KEY_COUNTER: String = "counter_name"
+```
+
+Value Type: String.
+
+Used with the [mod_counter](ScriptingEngine#mod_counter) task to specify
+Which counter to modify with this task
+
 ### KEY\_DEGREES
 
 ```gdscript
@@ -528,6 +539,17 @@ inside this dictionary would be set to
 [KEY_SUBJECT_COUNT_V_ALL](#KEY_SUBJECT_COUNT_V_ALL),
 but a [FILTER_STATE](#FILTER_STATE) should also be typically specified
 
+### KEY\_PER\_COUNTER
+
+```gdscript
+const KEY_PER_COUNTER: String = "per_counter"
+```
+
+Value Type: Dictionary
+
+A [VALUE_PER](#VALUE_PER) key for perfoming an effect
+equal to the value of a counter.
+
 ### KEY\_PER\_PROPERTY
 
 ```gdscript
@@ -717,6 +739,17 @@ Special entry to be used with [KEY_SUBJECT_INDEX](#KEY_SUBJECT_INDEX)
 instead of an integer.
 
 If specified, explicitly looks for the "bottom" card of a pile
+
+### KEY\_SUBJECT\_INDEX\_V\_RANDOM
+
+```gdscript
+const KEY_SUBJECT_INDEX_V_RANDOM: String = "random"
+```
+
+Special entry to be used with [KEY_SUBJECT_INDEX](#KEY_SUBJECT_INDEX)
+instead of an integer.
+
+If specified, picks a random index in the container
 
 ### KEY\_SUBJECT\_INDEX\_V\_TOP
 

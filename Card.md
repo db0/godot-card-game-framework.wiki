@@ -16,12 +16,6 @@ If your card node type is not Area2D, make sure you change the extends type.
 
 ## Enumerations
 
-### AttachmentOffset
-
-```gdscript
-const AttachmentOffset: Dictionary = {"BOTTOM":6,"BOTTOM_LEFT":5,"BOTTOM_RIGHT":7,"LEFT":4,"RIGHT":3,"TOP":1,"TOP_LEFT":0,"TOP_RIGHT":2}
-```
-
 ### CardState
 
 ```gdscript
@@ -33,6 +27,12 @@ All the Card's Finite State Machine states
 This simply is a way to refer to the values with a human-readable name.
 
 See _process_card_state()
+
+### AttachmentOffset
+
+```gdscript
+const AttachmentOffset: Dictionary = {"BOTTOM":6,"BOTTOM_LEFT":5,"BOTTOM_RIGHT":7,"LEFT":4,"RIGHT":3,"TOP":1,"TOP_LEFT":0,"TOP_RIGHT":2}
+```
 
 ### BoardPlacement
 
@@ -486,7 +486,7 @@ properly cleaned-up to allow future animations to play.
 ### set\_focus
 
 ```gdscript
-func set_focus(requestedFocus: bool) -> void
+func set_focus(requestedFocus: bool, colour: Color) -> void
 ```
 
 Changes card focus (highlighted and put on the focus viewport)
@@ -542,7 +542,7 @@ Then it returns it to its original location
 ### check\_play\_costs
 
 ```gdscript
-func check_play_costs() -> bool
+func check_play_costs() -> Color
 ```
 
 This function can be overriden by any class extending Card, in order to provide
@@ -558,7 +558,7 @@ player will not be able to drag it out of the hand.
 ### common\_move\_scripts
 
 ```gdscript
-func common_move_scripts(new_host: Node, old_host: Node)
+func common_move_scripts(new_host: Node, old_host: Node) -> void
 ```
 
 This function can be overriden by any class extending Card, in order to provide
@@ -569,6 +569,32 @@ container, or the same. new_host is where it moved to, and old_host
 is where it moved from. They can be the same, such as when a card changes
 places on the table.
 warning-ignore:unused_argument
+warning-ignore:unused_argument
+
+### common\_pre\_execution\_scripts
+
+```gdscript
+func common_pre_execution_scripts(trigger: String) -> void
+```
+
+This function can be overriden by any class extending Card, in order to provide
+a way of running scripts for a whole class of cards, based on what the trigger was
+before all normal scripts have been executed
+
+This is useful for example, for paying the costs of one-use cards before executing them
+warning-ignore:unused_argument
+
+### common\_post\_execution\_scripts
+
+```gdscript
+func common_post_execution_scripts(trigger: String) -> void
+```
+
+This function can be overriden by any class extending Card, in order to provide
+a way of running scripts for a whole class of cards, based on what the trigger was
+after all normal scripts have been executed
+
+This is useful for example, for discarding one-use cards after playing them
 warning-ignore:unused_argument
 
 ## Signals

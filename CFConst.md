@@ -25,18 +25,6 @@ The focus style used by the engine
 * VIEWPORT means that a larger version of the card appears when mousing over it
 * BOTH means SCALED + VIEWPORT
 
-### ReturnCode
-
-```gdscript
-const ReturnCode: Dictionary = {"CHANGED":1,"FAILED":2,"OK":0}
-```
-
-The possible return codes a function can return
-
-* OK is returned when the function did not end up doing any changes
-* CHANGE is returned when the function modified the card properties in some way
-* FAILED is returned when the function failed to modify the card for some reason
-
 ### IndexShiftPriority
 
 ```gdscript
@@ -49,22 +37,6 @@ sharing the same anchor to displace more.
 * HIGHER: The CardContainer with the highest index will be displaced more
 Do not mix containers using both of these settings, unless the conflicting
 container's OverlapShiftDirection is set to "NONE"
-
-### ShuffleStyle
-
-```gdscript
-const ShuffleStyle: Dictionary = {"AUTO":0,"CORGI":3,"NONE":1,"OVERHAND":6,"RANDOM":2,"SNAP":5,"SPLASH":4}
-```
-
-Options for pile shuffle styles.
-* auto: Will choose a shuffle animation depending on the amount of
-	cards in the pile.
-* none: No shuffle animation for this pile.
-* random: Will choose a random shuffle style each time a shuffle is requested.
-* corgi: Looks better on a small amount of cards (0 to 30)
-* splash: Looks better on a moderate amount of cards (30+)
-* snap: For serious people with no time to waste.
-* overhand: Shuffles deck in 3 vertical raises. Best fit for massive amounts (60+)
 
 ### OverlapShiftDirection
 
@@ -83,6 +55,34 @@ Options for displacing [CardContainer](CardContainer)s sharing the same anchor
 * RIGHT: This CardContainer will be displaced rightwards.Typically used when
 	this container is using one of the left anchors.
 
+### ReturnCode
+
+```gdscript
+const ReturnCode: Dictionary = {"CHANGED":1,"FAILED":2,"OK":0}
+```
+
+The possible return codes a function can return
+
+* OK is returned when the function did not end up doing any changes
+* CHANGE is returned when the function modified the card properties in some way
+* FAILED is returned when the function failed to modify the card for some reason
+
+### ShuffleStyle
+
+```gdscript
+const ShuffleStyle: Dictionary = {"AUTO":0,"CORGI":3,"NONE":1,"OVERHAND":6,"RANDOM":2,"SNAP":5,"SPLASH":4}
+```
+
+Options for pile shuffle styles.
+* auto: Will choose a shuffle animation depending on the amount of
+	cards in the pile.
+* none: No shuffle animation for this pile.
+* random: Will choose a random shuffle style each time a shuffle is requested.
+* corgi: Looks better on a small amount of cards (0 to 30)
+* splash: Looks better on a moderate amount of cards (30+)
+* snap: For serious people with no time to waste.
+* overhand: Shuffles deck in 3 vertical raises. Best fit for massive amounts (60+)
+
 ## Constants Descriptions
 
 ### ARRAY\_PROPERTY\_JOIN
@@ -90,12 +90,6 @@ Options for displacing [CardContainer](CardContainer)s sharing the same anchor
 ```gdscript
 const ARRAY_PROPERTY_JOIN: String = " - "
 ```
-
-This is used when filling in card property labels in [Card](Card).setup()
-when the property is an array, the label will still display it as a string
-but will have to join its elements somehow.
-
-The below const defines what string to put between these elements.
 
 ### ATTACHMENT\_OFFSET
 
@@ -122,18 +116,6 @@ The margin towards the bottom of the viewport on which to draw the cards.
 More than 0 and the card will appear hidden under the display area.
 
 Less than 0 and it will float higher than the bottom of the viewport
-
-### CANNOT\_PAY\_COST\_COLOUR
-
-```gdscript
-const CANNOT_PAY_COST_COLOUR: Color = "1.3,0,0,1.3"
-```
-
-The colour to use when hovering over a card in hand and the
-`_check_play_costs()` function returns false, signifying the card
-should be be draggable out of the hand
-
-Reduce the multiplier to reduce glow effect or stop it altogether
 
 ### CARD\_SCALE\_WHILE\_DRAGGING
 
@@ -164,6 +146,23 @@ The card size you want your  cards to have.
 This will also adjust all CardContainers to match
 If you modify this property, you **must** adjust
 the min_rect of the various control nodes inside the card front and back scenes.
+
+### CostsState
+
+```gdscript
+const CostsState: Dictionary = {"DECREASED":"0.65,1.3,0,1.3","IMPOSSIBLE":"1.3,0,0,1.3","INCREASED":"1.3,0.65,0,1.3","OK":"1,1,1,1"}
+```
+
+This is used when filling in card property labels in [Card](Card).setup()
+when the property is an array, the label will still display it as a string
+but will have to join its elements somehow.
+
+The below const defines what string to put between these elements.
+Returns a color code to be used to mark the state of cost to pay for a card
+* IMPOSSIBLE: The cost of the card cannot be paid.
+* INCREASED: The cost of the card can be paid but is increased for some reason.
+* DECREASED: The cost of the card can be paid and is decreased for some reason.
+* OK: The cost of the card can be paid exactly.
 
 ### DISABLE\_DRAGGING\_FROM\_BOARD
 
@@ -397,6 +396,7 @@ const TOKENS_MAP: Dictionary = {"bio":"green.svg","blood":"red.svg","gold coin":
 This dictionary contains your defined tokens for cards
 
 The key is the name of the token as it will appear in your scene and labels
+**Please use lowercase only for the key**
 
 The value is the filename which contains your token image. The full path will
 be constructed using the PATH_TOKENS variable

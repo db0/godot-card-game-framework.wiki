@@ -237,6 +237,16 @@ Requires the following keys:
 * [KEY_BOARD_POSITION](SP#KEY_BOARD_POSITION): Vector2.
 * (Optional) [KEY_OBJECT_COUNT](SP#KEY_OBJECT_COUNT): int
 
+### mod\_counter
+
+```gdscript
+func mod_counter(script: ScriptTask) -> int
+```
+
+Task for modifying a a counter.
+If this task is specified, the variable counters **has** to be set
+inside the board script
+
 ## Signals
 
 - signal tasks_completed(): Emitted when all tasks have been run succesfully

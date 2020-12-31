@@ -207,6 +207,18 @@ func shuffle_cards() -> void
 
 Randomly rearranges the order of the Card nodes.
 
+### get\_final\_placement\_node
+
+```gdscript
+func get_final_placement_node(card: Card) -> Node
+```
+
+Overridable function to allow the container to specify different
+effects to happen when a card is attempted to be added
+It should always return a valid node to put the card in
+
+For example, this can be used by a [Hand](Hand) to discard excess cards
+
 ### translate\_card\_index\_to\_node\_index
 
 ```gdscript

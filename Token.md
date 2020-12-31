@@ -79,4 +79,4 @@ Used when the token drawer is withdrawn
 func get_token_name() -> String
 ```
 
-Returns the human-readable name of the token
+Returns the lowercase name of the token
