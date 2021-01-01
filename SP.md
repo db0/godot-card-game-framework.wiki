@@ -372,6 +372,9 @@ Value Type: int
 Used by the [AlterantEngine](AlterantEngine) to determine by how much it should modify
 the currently performed task.
 
+It can accept a [VALUE_PER](#VALUE_PER) value which allows one to script an
+effect like "Increase the cost by the number of Soldiers on the table"
+
 ### KEY\_ASK\_INTEGER\_MAX
 
 ```gdscript
@@ -418,7 +421,7 @@ do not overlap.
 const KEY_COMPARISON: String = "comparison"
 ```
 
-Value Type: String
+Value Type: String. One of the below:
 * "eq" (Defaut): Equal
 * "ne": Not equal (This can be used to againsr strings as well)
 * "gt": Greater than
@@ -1117,8 +1120,9 @@ The value will be the node name the Card left
 const TRIGGER_TASK_NAME: String = "task_name"
 ```
 
-Sent to the [AlterantEngine](AlterantEngine) which allows an alterant card
-to know whether to modify this value. See [FILTER_TASK](#FILTER_TASK)
+Sent to the [AlterantEngine](AlterantEngine) by a task which allows alterations,
+which allows a alterant cards to filter on whether to modify this value.
+See [FILTER_TASK](#FILTER_TASK).
 
 ### TRIGGER\_TOKEN\_NAME
 

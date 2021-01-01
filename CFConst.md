@@ -25,6 +25,18 @@ The focus style used by the engine
 * VIEWPORT means that a larger version of the card appears when mousing over it
 * BOTH means SCALED + VIEWPORT
 
+### ReturnCode
+
+```gdscript
+const ReturnCode: Dictionary = {"CHANGED":1,"FAILED":2,"OK":0}
+```
+
+The possible return codes a function can return
+
+* OK is returned when the function did not end up doing any changes
+* CHANGE is returned when the function modified the card properties in some way
+* FAILED is returned when the function failed to modify the card for some reason
+
 ### OverlapShiftDirection
 
 ```gdscript
@@ -42,17 +54,18 @@ Options for displacing [CardContainer](CardContainer)s sharing the same anchor
 * RIGHT: This CardContainer will be displaced rightwards.Typically used when
 	this container is using one of the left anchors.
 
-### ReturnCode
+### IndexShiftPriority
 
 ```gdscript
-const ReturnCode: Dictionary = {"CHANGED":1,"FAILED":2,"OK":0}
+const IndexShiftPriority: Dictionary = {"HIGHER":1,"LOWER":0}
 ```
 
-The possible return codes a function can return
-
-* OK is returned when the function did not end up doing any changes
-* CHANGE is returned when the function modified the card properties in some way
-* FAILED is returned when the function failed to modify the card for some reason
+Options for displacing choosing which of the [CardContainer](CardContainer)s
+sharing the same anchor to displace more.
+* LOWER: The CardContainer with the lowest index will be displaced more
+* HIGHER: The CardContainer with the highest index will be displaced more
+Do not mix containers using both of these settings, unless the conflicting
+container's OverlapShiftDirection is set to "NONE"
 
 ### ShuffleStyle
 
@@ -69,19 +82,6 @@ Options for pile shuffle styles.
 * splash: Looks better on a moderate amount of cards (30+)
 * snap: For serious people with no time to waste.
 * overhand: Shuffles deck in 3 vertical raises. Best fit for massive amounts (60+)
-
-### IndexShiftPriority
-
-```gdscript
-const IndexShiftPriority: Dictionary = {"HIGHER":1,"LOWER":0}
-```
-
-Options for displacing choosing which of the [CardContainer](CardContainer)s
-sharing the same anchor to displace more.
-* LOWER: The CardContainer with the lowest index will be displaced more
-* HIGHER: The CardContainer with the highest index will be displaced more
-Do not mix containers using both of these settings, unless the conflicting
-container's OverlapShiftDirection is set to "NONE"
 
 ## Constants Descriptions
 
