@@ -149,6 +149,12 @@ Filter used for checking against the Card properties
 Each value is a dictionary where the  key is a card property, and the value
 is the desired property value to match on the filtered card.
 
+### FILTER\_SCENE\_PATH
+
+```gdscript
+const FILTER_SCENE_PATH: String = "filter_scene_path"
+```
+
 ### FILTER\_SOURCE
 
 ```gdscript
@@ -175,7 +181,8 @@ This is open ended to be appended, as the check can be run either
 against the trigger card, or the subjects card.
 
 One of the following strings HAS to be appended at the end:
-* "trigger": Will only filter cards triggering this effect via signals.
+* "trigger": Will only filter cards triggering this effect via signals
+	or cards triggering an alterant effect.
 * "subject": Will only filter cards that are looked up as targets for the effect.
 * "seek": Will only filter cards that are automatically sought on the board.
 * "tutor": Will only filter cards that are automaticaly sought in a pile.
@@ -232,7 +239,7 @@ passed by the script definition.
 ### FILTER\_TASK
 
 ```gdscript
-const FILTER_TASK: String = "task_name"
+const FILTER_TASK: String = "filter_task"
 ```
 
 Value Type: String
@@ -327,9 +334,32 @@ with the position of the card being the next key, specifying when the
 alterant is active, and inside that, an array of mulitple alterants to check
 against.
 
+A sample alterant definition might look like this
+```
+{"alterants": {
+	"board": [
+		{"filter_task": "mod_counter",
+		"trigger": "another",
+		"filter_tags": ["PlayCost"],
+		"filter_counter_name": "research",
+		"filter_state_trigger": [{
+			"filter_properties": {"Type": "Science"}
+		}],
+		"alteration": -1}
+	]
+}}
+```
+The above would roughly translate to "Whenever you are playing a Science card
+reduce it's research cost by 1"
+
 The main Difference being that triggers are checked inside each individual
 alterant task, rather than on the whole script. This allows the same card
 to modify different sort of cards and triggers, in different ways.
+
+Currently the following tasks support being altered during runtime via alterants
+* [mod_tokens](ScriptingEngine#mod_tokens)
+* [mod_counter](ScriptingEngine#mod_counter)
+* [spawn_card](ScriptingEngine#spawn_card)
 
 ### KEY\_ALTERATION
 
@@ -912,6 +942,9 @@ A number of keywords you can assign to your script, which details
 what function it is serving.
 These can be hooked one by the [AlterantEngine](AlterantEngine)
 to figure out if this script effects should be altered.
+
+A script has to have all the tags an alterant is looking for before it
+will be considered to be altered.
 
 ### KEY\_TOKEN\_NAME
 
