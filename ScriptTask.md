@@ -14,17 +14,6 @@ the required objects in the game
 
 ## Property Descriptions
 
-### trigger
-
-```gdscript
-var trigger: Card
-```
-
-The card which triggered this Task.
-
-It is typically `"self"` during manual execution,
-but is `"another"` card during signal-based execution
-
 ### signal\_details
 
 ```gdscript
@@ -47,7 +36,7 @@ Only relevant for optional tasks (see [SP](SP).KEY_IS_OPTIONAL)
 ### \_init
 
 ```gdscript
-func _init(card: Card, script: Dictionary, prev_subjects: Array, cost_dry_run: bool, sceng_stored_int) -> var
+func _init(owner_card: Card, script: Dictionary, prev_subjects: Array, cost_dry_run: bool, sceng_stored_int) -> var
 ```
 
 prepares the script_definition needed by the task to function.

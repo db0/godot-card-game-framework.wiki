@@ -141,6 +141,12 @@ We cannot refer to it via class name.
 If we do, it is parsed by the compiler who then considers it
 a cyclic reference as the scripting engine refers back to the Card class.
 
+### alterant\_engine
+
+```gdscript
+var alterant_engine
+```
+
 ## Method Descriptions
 
 ### map\_node

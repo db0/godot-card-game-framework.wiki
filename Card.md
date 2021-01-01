@@ -16,6 +16,12 @@ If your card node type is not Area2D, make sure you change the extends type.
 
 ## Enumerations
 
+### AttachmentOffset
+
+```gdscript
+const AttachmentOffset: Dictionary = {"BOTTOM":6,"BOTTOM_LEFT":5,"BOTTOM_RIGHT":7,"LEFT":4,"RIGHT":3,"TOP":1,"TOP_LEFT":0,"TOP_RIGHT":2}
+```
+
 ### CardState
 
 ```gdscript
@@ -27,12 +33,6 @@ All the Card's Finite State Machine states
 This simply is a way to refer to the values with a human-readable name.
 
 See _process_card_state()
-
-### AttachmentOffset
-
-```gdscript
-const AttachmentOffset: Dictionary = {"BOTTOM":6,"BOTTOM_LEFT":5,"BOTTOM_RIGHT":7,"LEFT":4,"RIGHT":3,"TOP":1,"TOP_LEFT":0,"TOP_RIGHT":2}
-```
 
 ### BoardPlacement
 
@@ -442,7 +442,19 @@ among other card. If it's -1, card will be placed on the bottom of the pile
 ### execute\_scripts
 
 ```gdscript
-func execute_scripts(trigger_card: Card, trigger: String = "manual", signal_details: Dictionary)
+func execute_scripts(trigger_card: Card, trigger: String = "manual", trigger_details: Dictionary)
+```
+
+### retrieve\_card\_scripts
+
+```gdscript
+func retrieve_card_scripts(trigger: String) -> Dictionary
+```
+
+### get\_state\_exec
+
+```gdscript
+func get_state_exec() -> String
 ```
 
 ### attach\_to\_host

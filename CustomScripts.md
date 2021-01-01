@@ -29,7 +29,7 @@ func _init(dry_run_req) -> void
 ### custom\_script
 
 ```gdscript
-func custom_script(script: ScriptTask) -> void
+func custom_script(script: ScriptObject) -> void
 ```
 
 This fuction executes custom scripts
@@ -39,3 +39,10 @@ Therefore the only thing we need, is the object itself to grab its name
 And to have a self-reference in case it affects itself
 
 You can pass a predefined subject, but it's optional.
+
+### custom\_alterants
+
+```gdscript
+func custom_alterants(script: ScriptObject) -> int
+```
+

@@ -73,6 +73,16 @@ var requested_subjects: int
 The amount of subjects card the script requested to modify
 We use this to compare against costs during dry_runs
 
+This is typically set during the _find_subjects() call
+
+### trigger\_card
+
+```gdscript
+var trigger_card: Card
+```
+
+The card which triggered this script.
+
 ### per\_engine
 
 ```gdscript
@@ -84,7 +94,7 @@ var per_engine
 ### \_init
 
 ```gdscript
-func _init(card: Card, script: Dictionary) -> void
+func _init(card: Card, script: Dictionary, _trigger_card = null) -> void
 ```
 
 prepares the properties needed by the script to function.
@@ -103,8 +113,23 @@ ScriptingEngine has been extended by custom tasks.
 ### count\_per <small>(static)</small>
 
 ```gdscript
-func count_per(per_seek: String, script_owner: Card, per_definitions: Dictionary) -> int
+func count_per(per_seek: String, script_owner: Card, per_definitions: Dictionary, _trigger_card = null) -> int
 ```
+
+### get\_altered\_value <small>(static)</small>
+
+```gdscript
+func get_altered_value(_owner_card: Card, task_name: String, task_properties: Dictionary, value: int) -> var
+```
+
+### generate\_trigger\_details <small>(static)</small>
+
+```gdscript
+func generate_trigger_details(task_name, task_properties) -> Dictionary
+```
+
+Parses a [ScriptTask](ScriptTask)
+needs to check if its allowed to modify that task.
 
 ## Signals
 

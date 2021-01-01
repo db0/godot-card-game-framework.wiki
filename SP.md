@@ -15,6 +15,16 @@ It also provides a few static functions for comparing filters
 
 ## Constants Descriptions
 
+### FILTER\_COUNTER\_NAME
+
+```gdscript
+const FILTER_COUNTER_NAME: String = "filter_counter_name"
+```
+
+Value Type: String.
+
+Filter used for checking against [TRIGGER_COUNTER_NAME](#TRIGGER_COUNTER_NAME)
+
 ### FILTER\_DEGREES
 
 ```gdscript
@@ -208,6 +218,27 @@ This example would roughly translate to the following ability:
 *"Rotate to 90 degrees all barbarians with more than 1 void tokens and
 at least 1 blood token, as well as all soldiers."*
 
+### FILTER\_TAGS
+
+```gdscript
+const FILTER_TAGS: String = "filter_tags"
+```
+
+Value Type: String or Array of Strings
+
+A number of keywords to try and match against [KEY_TAGS](#KEY_TAGS)
+passed by the script definition.
+
+### FILTER\_TASK
+
+```gdscript
+const FILTER_TASK: String = "task_name"
+```
+
+Value Type: String
+
+Filter used for checking against [TRIGGER_TASK_NAME](#TRIGGER_TASK_NAME)
+
 ### FILTER\_TOKENS
 
 ```gdscript
@@ -276,6 +307,41 @@ Value Type: String.
 Filter used for checking against [TRIGGER_TOKEN_NAME](#TRIGGER_TOKEN_NAME)
 and in [check_state](#check_state)
 
+### KEY\_ALTERANTS
+
+```gdscript
+const KEY_ALTERANTS: String = "alterants"
+```
+
+Value Type: Dictionary
+
+Used in place of a task name. This key allows the card to be marked as
+an alterant. I.e. a card which will modify the values of other scripts or
+effects.
+
+For example cards which reduce or increase costs,
+or cards which intensify the effect of other cards would be alterants.
+
+The dictionary inside follows a similar format to the normal script,
+with the position of the card being the next key, specifying when the
+alterant is active, and inside that, an array of mulitple alterants to check
+against.
+
+The main Difference being that triggers are checked inside each individual
+alterant task, rather than on the whole script. This allows the same card
+to modify different sort of cards and triggers, in different ways.
+
+### KEY\_ALTERATION
+
+```gdscript
+const KEY_ALTERATION: String = "alteration"
+```
+
+Value Type: int
+
+Used by the [AlterantEngine](AlterantEngine) to determine by how much it should modify
+the currently performed task.
+
 ### KEY\_ASK\_INTEGER\_MAX
 
 ```gdscript
@@ -336,10 +402,10 @@ numerical numbers.
 I.e. it allows to write the script for something like:
 "Destroy all Monsters with cost equal or higher than 3"
 
-### KEY\_COUNTER
+### KEY\_COUNTER\_NAME
 
 ```gdscript
-const KEY_COUNTER: String = "counter_name"
+const KEY_COUNTER_NAME: String = "counter_name"
 ```
 
 Value Type: String.
@@ -768,7 +834,7 @@ If specified, explicitly looks for the top "card" of a pile
 const KEY_SUBJECT_V_BOARDSEEK: String = "boardseek"
 ```
 
-* If this is the value of the [KEY_SUBJECT](#KEY_SUBJECT) key,
+If this is the value of the [KEY_SUBJECT](#KEY_SUBJECT) key,
 then we search all cards on the table
 by node order, and return candidates equal to
 [KEY_SUBJECT_COUNT](#KEY_SUBJECT_COUNT) that match the filters.
@@ -782,7 +848,7 @@ the same time (e.g. "All Soldiers")
 const KEY_SUBJECT_V_INDEX: String = "index"
 ```
 
-* If this is the value of the [KEY_SUBJECT](#KEY_SUBJECT) key,
+If this is the value of the [KEY_SUBJECT](#KEY_SUBJECT) key,
 then we pick the card on the specified
 source pile by its index among other cards.
 
@@ -792,7 +858,7 @@ source pile by its index among other cards.
 const KEY_SUBJECT_V_PREVIOUS: String = "previous"
 ```
 
-* If this is the value of the [KEY_SUBJECT](#KEY_SUBJECT) key,
+If this is the value of the [KEY_SUBJECT](#KEY_SUBJECT) key,
 then we use the subject specified in the previous task
 
 ### KEY\_SUBJECT\_V\_SELF
@@ -801,7 +867,7 @@ then we use the subject specified in the previous task
 const KEY_SUBJECT_V_SELF: String = "self"
 ```
 
-* If this is the value of the [KEY_SUBJECT](#KEY_SUBJECT) key,
+If this is the value of the [KEY_SUBJECT](#KEY_SUBJECT) key,
 then the task affects the owner card only.
 
 ### KEY\_SUBJECT\_V\_TARGET
@@ -810,8 +876,19 @@ then the task affects the owner card only.
 const KEY_SUBJECT_V_TARGET: String = "target"
 ```
 
-* If this is the value of the [KEY_SUBJECT](#KEY_SUBJECT) key,
+If this is the value of the [KEY_SUBJECT](#KEY_SUBJECT) key,
 we initiate targetting from the owner card
+
+### KEY\_SUBJECT\_V\_TRIGGER
+
+```gdscript
+const KEY_SUBJECT_V_TRIGGER: String = "trigger"
+```
+
+This is only used during alterant scripts using the [KEY_PER](#KEY_PER)
+
+If this is the value of the [KEY_SUBJECT](#KEY_SUBJECT) key,
+Then the script will count the properties of the trigger card only.
 
 ### KEY\_SUBJECT\_V\_TUTOR
 
@@ -819,9 +896,22 @@ we initiate targetting from the owner card
 const KEY_SUBJECT_V_TUTOR: String = "tutor"
 ```
 
-* If this is the value of the [KEY_SUBJECT](#KEY_SUBJECT) key,
+If this is the value of the [KEY_SUBJECT](#KEY_SUBJECT) key,
 then we search all cards on the specified
 pile by node order, and pick the first candidate that matches the filter
+
+### KEY\_TAGS
+
+```gdscript
+const KEY_TAGS: String = "tags"
+```
+
+Value Type: Array of Strings
+
+A number of keywords you can assign to your script, which details
+what function it is serving.
+These can be hooked one by the [AlterantEngine](AlterantEngine)
+to figure out if this script effects should be altered.
 
 ### KEY\_TOKEN\_NAME
 
@@ -841,6 +931,19 @@ It specifies the name of the token we're modifying
 const KEY_TRIGGER: String = "trigger"
 ```
 
+### TRIGGER\_COUNTER\_NAME
+
+```gdscript
+const TRIGGER_COUNTER_NAME: String = "counter_name"
+```
+
+Value Type: String.
+
+Filter value sent by the Counters trigger `counter_modified` [signal](Counters#signals).
+as well as via the mod_counters alterant script
+
+This is the value of the token name modified
+
 ### TRIGGER\_DEGREES
 
 ```gdscript
@@ -849,7 +952,7 @@ const TRIGGER_DEGREES: String = "degrees"
 
 Value Type: int.
 
-Filter value sent by the trigger Card `card_rotated` [signal](Card#signals).
+Filter value sent by the Card trigger `card_rotated` [signal](Card#signals).
 
 These are the degress in multiples of 90, that the subjects was rotated.
 
@@ -877,7 +980,7 @@ const TRIGGER_FACEUP: String = "is_faceup"
 
 Value Type: bool.
 
-Filter value sent by the trigger Card `card_flipped` [signal](Card#signals).
+Filter value sent by the Card trigger `card_flipped` [signal](Card#signals).
 
 This is the facing of trigger.
 * true: Trigger turned face-up
@@ -905,7 +1008,7 @@ const TRIGGER_MODIFIED_PROPERTY_NAME: String = "property_name"
 
 Value Type: String.
 
-Filter value sent by the trigger `card_properties_modified` [signal](Card#signals).
+Filter value sent by the Card trigger `card_properties_modified` [signal](Card#signals).
 
 This is the property name
 
@@ -917,7 +1020,7 @@ const TRIGGER_NEW_PROPERTY_VALUE: String = "new_property_value"
 
 Value Type: String.
 
-Filter value sent by the trigger `card_properties_modified` [signal](Card#signals).
+Filter value sent by the Card trigger `card_properties_modified` [signal](Card#signals).
 
 This is the current value of the property.
 
@@ -929,7 +1032,7 @@ const TRIGGER_NEW_TOKEN_VALUE: String = "new_token_value"
 
 Value Type: int.
 
-Filter value sent by the trigger Card `card_token_modified` [signal](Card#signals).
+Filter value sent by the Card trigger `card_token_modified` [signal](Card#signals).
 
 This is the current value of the token.
 If token was removed value will be 0
@@ -942,7 +1045,7 @@ const TRIGGER_PREV_PROPERTY_VALUE: String = "previous_property_value"
 
 Value Type: String.
 
-Filter value sent by the trigger `card_properties_modified` [signal](Card#signals).
+Filter value sent by the Card trigger `card_properties_modified` [signal](Card#signals).
 
 This is the value the property had before it was modified
 
@@ -954,7 +1057,7 @@ const TRIGGER_PREV_TOKEN_VALUE: String = "previous_token_value"
 
 Value Type: int.
 
-Filter value sent by the trigger Card `card_token_modified` [signal](Card#signals).
+Filter value sent by the Card trigger `card_token_modified` [signal](Card#signals).
 
 This is the value the token had before it was modified
 If token was removed value will be 0
@@ -975,6 +1078,15 @@ Filter value sent by one of the trigger Card's following [signals](Card#signals)
 * card_moved_to_hand
 The value will be the node name the Card left
 
+### TRIGGER\_TASK\_NAME
+
+```gdscript
+const TRIGGER_TASK_NAME: String = "task_name"
+```
+
+Sent to the [AlterantEngine](AlterantEngine) which allows an alterant card
+to know whether to modify this value. See [FILTER_TASK](#FILTER_TASK)
+
 ### TRIGGER\_TOKEN\_NAME
 
 ```gdscript
@@ -983,7 +1095,8 @@ const TRIGGER_TOKEN_NAME: String = "token_name"
 
 Value Type: String.
 
-Filter value sent by the trigger Card `card_token_modified` [signal](Card#signals).
+Filter value sent by the Card trigger `card_token_modified` [signal](Card#signals).
+as well as via the mod_tokens alterant script
 
 This is the value of the token name modified
 
@@ -1084,7 +1197,7 @@ Returns the default value any script definition key should have
 ### filter\_trigger <small>(static)</small>
 
 ```gdscript
-func filter_trigger(card_scripts, trigger_card, owner_card, signal_details) -> bool
+func filter_trigger(card_scripts, trigger_card, owner_card, trigger_details) -> bool
 ```
 
 ### check\_properties <small>(static)</small>

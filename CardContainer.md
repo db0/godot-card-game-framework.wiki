@@ -218,6 +218,7 @@ effects to happen when a card is attempted to be added
 It should always return a valid node to put the card in
 
 For example, this can be used by a [Hand](Hand) to discard excess cards
+warning-ignore:unused_argument
 
 ### translate\_card\_index\_to\_node\_index
 
