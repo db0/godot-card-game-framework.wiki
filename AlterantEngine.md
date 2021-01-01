@@ -6,16 +6,14 @@
 
 ## Description
 
-This class contains all the functionality required to perform
-full rules enforcement on any card.
+This class contains all the functionality required to modify a
+running task during runtime
 
-The automation is based on [ScriptTask](ScriptTask)s. Each such "task" performs a very specific
-manipulation of the board state, based on using existing functions
-in the object manipulated.
-Therefore each task function provides effectively a text-based API
+The automation is based on [ScriptAlter](ScriptAlter) definitions.
 
-This class is loaded by each card invidually, and contains a link
-back to the card object itself
+This class is on request when one of a number of specific tasks
+which allow it, are going through all the cards, looking for valid Alterants
+definitions.
 
 ## Property Descriptions
 
@@ -25,26 +23,16 @@ back to the card object itself
 var all_alterations_completed: bool
 ```
 
-This is checked by the yield in [Card](Card) execute_scripts()
-to know when the cost dry-run has completed, so that it can
-check the state of `can_all_costs_be_paid`.
-
-### wait\_for\_tasks
-
-```gdscript
-var wait_for_tasks
-```
-
-These task will require input from the player, so the subsequent task execution
-needs to wait for their completion
-
-This variable can be extended when this class is extended with new tasks
+This is checked by the yield in [ScriptObject](ScriptObject) get_altered_value()
+to know execution has completed.
 
 ### alteration
 
 ```gdscript
 var alteration: int
 ```
+
+The total amount of alterations that this card's script will perform.
 
 ## Method Descriptions
 
@@ -66,6 +54,9 @@ func calculate_next_alteration(trigger_card: Card, alterant_card: Card, scripts_
 func calculate_alteration(script: ScriptAlter) -> void
 ```
 
+This is called if the alterants passes all validity checks
+it calculates how much to alter, based on the script definition.
+
 ## Signals
 
-- signal alterationss_completed(): Emitted when all tasks have been run succesfully
+- signal alterationss_completed(): Emitted when all alterations have been run succesfully

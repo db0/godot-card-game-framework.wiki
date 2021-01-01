@@ -11,11 +11,9 @@ full rules enforcement on any card.
 
 The automation is based on [ScriptTask](ScriptTask)s. Each such "task" performs a very specific
 manipulation of the board state, based on using existing functions
-in the object manipulated.
-Therefore each task function provides effectively a text-based API
+in the object manipulated. Therefore each task function effectively provides a text-based API.
 
-This class is loaded by each card invidually, and contains a link
-back to the card object itself
+This class is loaded by each card invidually during execution.
 
 ## Property Descriptions
 

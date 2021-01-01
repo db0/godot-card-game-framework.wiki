@@ -155,6 +155,10 @@ is the desired property value to match on the filtered card.
 const FILTER_SCENE_PATH: String = "filter_scene_path"
 ```
 
+Value Type: String
+
+Filter used for checking against [KEY_SCENE_PATH](#KEY_SCENE_PATH)
+
 ### FILTER\_SOURCE
 
 ```gdscript
