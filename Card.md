@@ -16,19 +16,11 @@ If your card node type is not Area2D, make sure you change the extends type.
 
 ## Enumerations
 
-### BoardPlacement
+### AttachmentOffset
 
 ```gdscript
-const BoardPlacement: Dictionary = {"ANYWHERE":4,"ANY_GRID":3,"GRID_AUTOPLACEMENT":2,"NONE":0,"SPECIFIC_GRID":1}
+const AttachmentOffset: Dictionary = {"BOTTOM":6,"BOTTOM_LEFT":5,"BOTTOM_RIGHT":7,"LEFT":4,"RIGHT":3,"TOP":1,"TOP_LEFT":0,"TOP_RIGHT":2}
 ```
-
-Specifies where a card is allowed to drop on the board
-
-* NONE:  Cards cannot be manually dropped on the board
-* SPECIFIC_GRID: Cards can only be manually dropped in Grids of a specific
-name on the board. They will use mandatory_grid_name to specify which grid.
-* ANY_GRID: Cards can only be manually dropped in BoardPlacementGrids
-* ANYWHERE: Cards can only be manually dropped anywhere on the board
 
 ### CardState
 
@@ -42,11 +34,19 @@ This simply is a way to refer to the values with a human-readable name.
 
 See _process_card_state()
 
-### AttachmentOffset
+### BoardPlacement
 
 ```gdscript
-const AttachmentOffset: Dictionary = {"BOTTOM":6,"BOTTOM_LEFT":5,"BOTTOM_RIGHT":7,"LEFT":4,"RIGHT":3,"TOP":1,"TOP_LEFT":0,"TOP_RIGHT":2}
+const BoardPlacement: Dictionary = {"ANYWHERE":4,"ANY_GRID":3,"GRID_AUTOPLACEMENT":2,"NONE":0,"SPECIFIC_GRID":1}
 ```
+
+Specifies where a card is allowed to drop on the board
+
+* NONE:  Cards cannot be manually dropped on the board
+* SPECIFIC_GRID: Cards can only be manually dropped in Grids of a specific
+name on the board. They will use mandatory_grid_name to specify which grid.
+* ANY_GRID: Cards can only be manually dropped in BoardPlacementGrids
+* ANYWHERE: Cards can only be manually dropped anywhere on the board
 
 ## Property Descriptions
 
@@ -226,6 +226,18 @@ var potential_container
 We use this to track multiple [CardContainer](CardContainer)s
 when our card is about to drop onto them
 
+### temp\_properties\_modifiers
+
+```gdscript
+var temp_properties_modifiers: Dictionary
+```
+
+This hold modifiers to card properties that will be active temporarily.
+This avoids triggering the card_properties_modified signal.
+
+Typically used during
+an [execute_scripts()](ScriptingEngine#execute_scripts] task.
+
 ### card\_back
 
 ```gdscript
@@ -296,6 +308,15 @@ func modify_property(property: String, value, is_init = false, check: bool = fal
 Changes the property stored in the properties dictionary of this card
 and modified the card front labels so that they display the correct
 text
+
+### get\_property
+
+```gdscript
+func get_property(property: String)
+```
+
+Retrieves the value of a property. This should always be used instead of
+properties.get() as it takes into account the temp_properties_modifiers var
 
 ### set\_card\_size
 

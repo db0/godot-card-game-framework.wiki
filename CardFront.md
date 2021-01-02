@@ -6,6 +6,12 @@
 
 ## Description
 
+This class contains details about layout of the card front and the various
+labels which compose it.
+
+It also contains methods to adjust the text of the various labels,
+while keeping it inside its rect area.
+
 ## Property Descriptions
 
 ### card\_labels

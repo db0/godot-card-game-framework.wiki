@@ -84,12 +84,6 @@ var trigger_card: Card
 
 The card which triggered this script.
 
-### per\_engine
-
-```gdscript
-var per_engine
-```
-
 ## Method Descriptions
 
 ### \_init

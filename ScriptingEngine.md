@@ -245,6 +245,14 @@ Task for modifying a a counter.
 If this task is specified, the variable counters **has** to be set
 inside the board script
 
+### execute\_scripts
+
+```gdscript
+func execute_scripts(script: ScriptTask) -> void
+```
+
+Task for executing scripts on subject cards
+
 ## Signals
 
 - signal tasks_completed(): Emitted when all tasks have been run succesfully

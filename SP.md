@@ -491,6 +491,47 @@ Used when placing a card inside a [CardContainer](CardContainer)
 using the [move_card_to_container](ScriptingEngine#move_card_to_container) task
 to specify which index inside the CardContainer to place the card
 
+### KEY\_EXEC\_TEMP\_MOD\_COUNTERS
+
+```gdscript
+const KEY_EXEC_TEMP_MOD_COUNTERS: String = "exec_temp_mod_counters"
+```
+
+Value Type: Dictionary
+
+This key is used in [execute_scripts](ScriptingEngine#execute_scripts)
+to temporary alter the value of a counter by a specified amount.
+
+The value has to be a Dictionary where each key is an counter's name
+and the value is the modification to use on that counter.
+
+### KEY\_EXEC\_TEMP\_MOD\_PROPERTIES
+
+```gdscript
+const KEY_EXEC_TEMP_MOD_PROPERTIES: String = "exec_temp_mod_properties"
+```
+
+Value Type: Dictionary
+
+This key is used in [execute_scripts](ScriptingEngine#execute_scripts)
+to temporary alter the numerical properties the target card think is has,
+by a specified amount.
+
+The value has to be a Dictionary where each key is an number property's name
+As defined in [PROPERTIES_NUMBERS](CardConfig#PROPERTIES_NUMBERS)
+and the value is the modification to use on that number
+
+### KEY\_EXEC\_TRIGGER
+
+```gdscript
+const KEY_EXEC_TRIGGER: String = "exec_trigger"
+```
+
+Value Type: String (Default = "manual").
+
+This is used with the [execute_scripts](ScriptingEngine#execute_scripts)
+task to determine which execution trigger to run.
+
 ### KEY\_GRID\_NAME
 
 ```gdscript
@@ -706,6 +747,20 @@ Value Type: String
 This key is typically needed in combination with [KEY_PER_PROPERTY](#KEY_PER_PROPERTY)
 to specify which property to base the per upon. The property **has** to be
 a number.
+
+### KEY\_REQUIRE\_EXEC\_STATE
+
+```gdscript
+const KEY_REQUIRE_EXEC_STATE: String = "require_exec_state"
+```
+
+Value Type: String
+
+This is used with the [execute_scripts](ScriptingEngine#execute_scripts)
+task to limit execution, only to cards in the right state ("board","hand" or "pile)
+
+If this is not defined, it will execute the specified exec_trigger of the
+state the card is currently in, if any exists for it.
 
 ### KEY\_SCENE\_PATH
 

@@ -35,6 +35,17 @@ The value is a dictionary where each key is a label node path relative
 to the counter_scene
 and each value, is the text value for the label
 
+### temp\_count\_modifiers
+
+```gdscript
+var temp_count_modifiers: Dictionary
+```
+
+This hold modifiers to counters that will be only active temporarily.
+
+Typically only used during
+an [execute_scripts()](ScriptingEngine#execute_scripts] task.
+
 ### counter\_scene
 
 ```gdscript
@@ -104,3 +115,4 @@ func get_counter(counter_name: String) -> int
 ```
 
 Returns the value of the specified counter.
+Takes into account temp_count_modifiers

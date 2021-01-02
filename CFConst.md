@@ -25,17 +25,22 @@ The focus style used by the engine
 * VIEWPORT means that a larger version of the card appears when mousing over it
 * BOTH means SCALED + VIEWPORT
 
-### ReturnCode
+### OverlapShiftDirection
 
 ```gdscript
-const ReturnCode: Dictionary = {"CHANGED":1,"FAILED":2,"OK":0}
+const OverlapShiftDirection: Dictionary = {"DOWN":2,"LEFT":3,"NONE":0,"RIGHT":4,"UP":1}
 ```
 
-The possible return codes a function can return
-
-* OK is returned when the function did not end up doing any changes
-* CHANGE is returned when the function modified the card properties in some way
-* FAILED is returned when the function failed to modify the card for some reason
+Options for displacing [CardContainer](CardContainer)s sharing the same anchor
+* NONE: This CardContainer will never be displaced from its position
+* UP: This CardContainer will be displaced upwards. Typically used when
+	this container is using one of the bottom anchors.
+* DOWN: This CardContainer will be displaced downwards.Typically used when
+	this container is using one of the top anchors.
+* LEFT: This CardContainer will be displaced leftwards. Typically used when
+	this container is using one of the right anchors.
+* RIGHT: This CardContainer will be displaced rightwards.Typically used when
+	this container is using one of the left anchors.
 
 ### ShuffleStyle
 
@@ -66,22 +71,17 @@ sharing the same anchor to displace more.
 Do not mix containers using both of these settings, unless the conflicting
 container's OverlapShiftDirection is set to "NONE"
 
-### OverlapShiftDirection
+### ReturnCode
 
 ```gdscript
-const OverlapShiftDirection: Dictionary = {"DOWN":2,"LEFT":3,"NONE":0,"RIGHT":4,"UP":1}
+const ReturnCode: Dictionary = {"CHANGED":1,"FAILED":2,"OK":0}
 ```
 
-Options for displacing [CardContainer](CardContainer)s sharing the same anchor
-* NONE: This CardContainer will never be displaced from its position
-* UP: This CardContainer will be displaced upwards. Typically used when
-	this container is using one of the bottom anchors.
-* DOWN: This CardContainer will be displaced downwards.Typically used when
-	this container is using one of the top anchors.
-* LEFT: This CardContainer will be displaced leftwards. Typically used when
-	this container is using one of the right anchors.
-* RIGHT: This CardContainer will be displaced rightwards.Typically used when
-	this container is using one of the left anchors.
+The possible return codes a function can return
+
+* OK is returned when the function did not end up doing any changes
+* CHANGE is returned when the function modified the card properties in some way
+* FAILED is returned when the function failed to modify the card for some reason
 
 ## Constants Descriptions
 
@@ -269,6 +269,10 @@ It's based on the card width. Bigger percentage means larger push.
 const PATH_ALTERANT_ENGINE: String = "res://src/core/AlterantEngine.gd"
 ```
 
+This specifies the path to the Alterant Engine. If you wish to extend
+The alterant engine functionality with your own tasks,
+Point this to your own script file.
+
 ### PATH\_ASSETS
 
 ```gdscript
@@ -305,21 +309,25 @@ const PATH_CUSTOM: String = "res://src/custom/"
 The path where scenes and scripts customized for this specific game exist
 (e.g. board, card back etc)
 
-### PATH\_PER\_ENGINE
-
-```gdscript
-const PATH_PER_ENGINE: String = "res://src/core/ScriptPer.gd"
-```
-
 ### PATH\_SCRIPTING\_ENGINE
 
 ```gdscript
 const PATH_SCRIPTING_ENGINE: String = "res://src/core/ScriptingEngine.gd"
 ```
 
-This specifie the path the the Scripting Engine. If you wish to extend
+This specifies the path to the Scripting Engine. If you wish to extend
 The scripting engine functionality with your own tasks,
 Point this to your own script file.
+
+### PATH\_SCRIPT\_PER
+
+```gdscript
+const PATH_SCRIPT_PER: String = "res://src/core/ScriptPer.gd"
+```
+
+This specifies the path to the [ScriptPer](ScriptPer) class file.
+We don't reference is by class name to avoid cyclic dependencies
+And this also allows other developers to extend its functionality
 
 ### PATH\_SETS
 
@@ -347,10 +355,10 @@ const PLAY_AREA_SCALE: Vector2 = "(0.8, 0.8)"
 
 The scale of a card while on the play area
 
-### SCRRIPT\_SET\_NAME\_PREPEND
+### SCRIPT\_SET\_NAME\_PREPEND
 
 ```gdscript
-const SCRRIPT_SET_NAME_PREPEND: String = "SetScripts_"
+const SCRIPT_SET_NAME_PREPEND: String = "SetScripts_"
 ```
 
 The text which is prepended to files to signify the contain

@@ -129,10 +129,10 @@ We cannot refer to it via class name.
 If we do, it is parsed by the compiler who then considers it
 a cyclic reference as the scripting engine refers back to the Card class.
 
-### per\_engine
+### script\_per
 
 ```gdscript
-var per_engine
+var script_per
 ```
 
 We cannot preload the scripting engine as a const for the same reason
@@ -145,6 +145,12 @@ a cyclic reference as the scripting engine refers back to the Card class.
 
 ```gdscript
 var alterant_engine
+```
+
+### temp\_counter\_modifiers
+
+```gdscript
+var temp_counter_modifiers: Dictionary
 ```
 
 ## Method Descriptions
