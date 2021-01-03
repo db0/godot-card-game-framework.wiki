@@ -623,7 +623,8 @@ When set to true, a confirmation window will appear to the player
 when this script/task is about to execute.
 
 At the task level, it will ask the player before activating that task only
-If that task is a cost, it will also prevent subsequent tasks from firing
+If that task [is a cost](#KEY_IS_COST), it will also prevent subsequent tasks
+from firing
 
 At the script level, the whole script if cancelled.
 
@@ -854,7 +855,8 @@ Value Type: Dynamic (Default = 1)
 * [VALUE_RETRIEVE_INTEGER](#VALUE_RETRIEVE_INTEGER)
 
 Used when we're seeking a card
-to limit the amount to retrieve to this amount
+to limit the amount to retrieve to this amount.
+
 Works with the following tasks and [KEY_SUBJECT](#KEY_SUBJECT) values:
 * [KEY_SUBJECT_V_BOARDSEEK](#KEY_SUBJECT_V_BOARDSEEK)
 * [KEY_SUBJECT_V_TUTOR](#KEY_SUBJECT_V_TUTOR)
@@ -1242,6 +1244,7 @@ the amount. The full value has to match one of the following keys:
 * [KEY_PER_PROPERTY](#KEY_PER_PROPERTY)
 * [KEY_PER_TUTOR](#KEY_PER_TUTOR)
 * [KEY_PER_BOARDSEEK](#KEY_PER_BOARDSEEK)
+* [KEY_PER_COUNTER](#KEY_PER_COUNTER)
 
 When this value is set, the relevant key **must** also exist in the
 Script definition. They key shall contain a dictionary which will
