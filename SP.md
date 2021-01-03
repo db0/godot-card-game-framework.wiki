@@ -575,6 +575,7 @@ Currently the following tasks support being set as costs:
 * [rotate_card](ScriptingEngine#rotate_card)
 * [flip_card](ScriptingEngine#flip_card)
 * [mod_tokens](ScriptingEngine#mod_tokens)
+* [mod_counter](ScriptingEngine#mod_tokens)
 * [move_card_to_container](ScriptingEngine#move_card_to_container)
 * [move_card_to_board](ScriptingEngine#move_card_to_board)
 

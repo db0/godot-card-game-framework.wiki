@@ -266,7 +266,7 @@ func mod_counter(script: ScriptTask) -> int
 ```
 
 Task for modifying a a counter.
-If this task is specified, the variable counters **has** to be set
+If this task is specified, the variable [counters](Board#counters) **has** to be set
 inside the board script
 
 Supports [KEY_IS_COST](SP#KEY_IS_COST).
