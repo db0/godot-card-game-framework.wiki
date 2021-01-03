@@ -164,7 +164,7 @@ func spawn_card(script: ScriptTask) -> var
 Task from creating a new card instance on the board
 * Can be affected by [Alterants](SP#KEY_ALTERANTS)
 * Requires the following keys:
-	* [KEY_SCENE_PATH](SP#KEY_SCENE_PATH): path to a [CardTemplate] .tscn file
+	* [KEY_SCENE_PATH](SP#KEY_SCENE_PATH): path to a CardTemplate .tscn file
 	* One of the following:
 		* [KEY_GRID_NAME](SP#KEY_GRID_NAME)
 		* [KEY_BOARD_POSITION](SP#KEY_BOARD_POSITION)
@@ -232,7 +232,7 @@ func add_grid(script: ScriptTask) -> var
 
 Adds a specified BoardPlacementGrid scene to the board at the specified position
 * Requires the following keys:
-	* [KEY_SCENE_PATH](SP#KEY_SCENE_PATH): path to [BoardPlacementGrid] .tscn file
+	* [KEY_SCENE_PATH](SP#KEY_SCENE_PATH): path to BoardPlacementGrid .tscn file
 	* One of the following:
 		* [KEY_BOARD_POSITION](SP#KEY_BOARD_POSITION)
 		* [KEY_GRID_NAME](SP#KEY_GRID_NAME)
