@@ -181,10 +181,10 @@ Value Type: Array
 
 Filter used for checking against the Card state
 
-This is open ended to be appended, as the check can be run either
+The name of this key is left open ended, as the check can be run either
 against the trigger card, or the subjects card.
 
-One of the following strings HAS to be appended at the end:
+One of the following strings **has** to be appended at the end of this string:
 * "trigger": Will only filter cards triggering this effect via signals
 	or cards triggering an alterant effect.
 * "subject": Will only filter cards that are looked up as targets for the effect.
@@ -327,16 +327,16 @@ const KEY_ALTERANTS: String = "alterants"
 Value Type: Dictionary
 
 Used in place of a trigger name (e.g. 'manual'). This key allows the card to be marked as
-an alterant. I.e. a card which will modify the values of other scripts or
+an "Alterant". I.e. a card which will modify the values of other scripts or
 effects.
 
 For example cards which reduce or increase costs,
 or cards which intensify the effect of other cards would be alterants.
 
-The dictionary inside follows a similar format to the normal script,
-with the position of the card being the next key, specifying when the
-alterant is active, and inside that, an array of mulitple alterants to check
-against.
+The dictionary inside follows a similar format to a typical script,
+with the [state_exec](Card#get_state_exec) of the card being the next key,
+specifying when the alterant is active, and inside that,
+an array of mulitple alterants to check against.
 
 A sample alterant definition might look like this
 ```
@@ -353,17 +353,20 @@ A sample alterant definition might look like this
 	]
 }}
 ```
-The above would roughly translate to "Whenever you are playing a Science card
-reduce it's research cost by 1"
+The above would roughly translate to *"Whenever you are playing a Science card
+reduce it's research cost by 1"*
 
-The main Difference being that triggers are checked inside each individual
-alterant task, rather than on the whole script. This allows the same card
+The main difference from other scripts being that
+triggers are checked inside each individual alterant task,
+rather than on the whole script. This allows the same card
 to modify different sort of cards and triggers, in different ways.
 
 Currently the following tasks support being altered during runtime via alterants
 * [mod_tokens](ScriptingEngine#mod_tokens)
 * [mod_counter](ScriptingEngine#mod_counter)
 * [spawn_card](ScriptingEngine#spawn_card)
+
+When this is used [KEY_ALTERATION](KEY_ALTERATION) also needs to be defined.
 
 ### KEY\_ALTERATION
 
@@ -427,17 +430,18 @@ const KEY_COMPARISON: String = "comparison"
 
 Value Type: String. One of the below:
 * "eq" (Defaut): Equal
-* "ne": Not equal (This can be used to againsr strings as well)
+* "ne": Not equal
 * "gt": Greater than
 * "lt": Less than
 * "le": Less than or Equal
 * "ge": Geater than or equal
 
-Key is used typically to do numerical comparisons during filters involving
-numerical numbers.
+Key is used typically to do comparisons during filters involving
+numerical numbers. However the "eq" and "ne" can be used to compare strings
+as well.
 
 I.e. it allows to write the script for something like:
-"Destroy all Monsters with cost equal or higher than 3"
+*"Destroy all Monsters with cost equal or higher than 3"*
 
 ### KEY\_COUNTER\_NAME
 
@@ -563,7 +567,7 @@ to not cause this situation.
 const KEY_IS_COST: String = "is_cost"
 ```
 
-Value Type: bool.
+Value Type: bool (Default = false).
 
 This key is used to mark a task as being a cost requirement before the
 rest of the defined tasks can execute.
@@ -589,11 +593,11 @@ Value Type: bool (Default = false)
 
 Specifies whether this script or task can be skipped by the owner.
 
-This value needs to be prepended and placed
-depending on what it is making optional
+The [exec_state](Card#get_state_exec) to be made optional,
+needs to be appended to this string to make the whole exec_state optional
 
 If it is making a sigle task optional, you need to add "task" at the end
-and place it inside a task definition
+and place it inside a single task definition
 Example:
 ```
 "manual": {
@@ -604,8 +608,9 @@ Example:
 		"degrees": 90},
 	]}
 ```
-If you want to make a whole script optional, then you need to place it on
-the same level as the state and append the state name
+If you need to make a whole [state_exec](Card#get_state_exec) optional,
+then you need to place it on the same level as the state_exec
+and append the state_exec name
 Example:
 ```
 "card_flipped": {
