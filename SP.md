@@ -1277,7 +1277,7 @@ For a complex example:
 }
 ```
 The above example can be tranlated to:
-"Draw 1 card for each card with 0 power on the board"
+*"Draw 1 card for each card with 0 power on the board"*
 
 ### VALUE\_RETRIEVE\_INTEGER
 

@@ -74,7 +74,7 @@ This variable can be extended when this class is extended with new tasks
 func _init(card_owner: Card, scripts_queue: Array, check_costs: bool = false) -> void
 ```
 
-Sets the owner of this Scripting Engine
+Simply initiates the [run_next_script()](#run_next_script) loop
 
 ### run\_next\_script
 
@@ -83,8 +83,8 @@ func run_next_script(card_owner: Card, scripts_queue: Array, prev_subjects: Arra
 ```
 
 The main engine starts here.
-It receives array with all the scripts to execute,
-then turns each array element into a ScriptTask object and
+It receives array with all the tasks to execute,
+then turns each array element into a [ScriptTask](ScriptTask) object and
 send it to the appropriate tasks.
 
 ### rotate\_card
