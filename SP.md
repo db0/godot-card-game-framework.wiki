@@ -637,6 +637,7 @@ Value Type: Dynamic
 
 Used when a script is using one of the following tasks:
 * [mod_tokens](ScriptingEngine#mod_tokens)
+* [mod_counter](ScriptingEngine#mod_counter)
 
 It specifies the amount we're setting/modifying
 or setting it to the exact one
