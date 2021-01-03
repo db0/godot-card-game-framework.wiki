@@ -881,6 +881,7 @@ Value Options (Default = 0):
 * int
 * [KEY_SUBJECT_INDEX_V_TOP](#KEY_SUBJECT_INDEX_V_TOP)
 * [KEY_SUBJECT_INDEX_V_BOTTOM](#KEY_SUBJECT_INDEX_V_BOTTOM)
+* [KEY_SUBJECT_INDEX_V_RANDOM](#KEY_SUBJECT_INDEX_V_RANDOM)
 
 Used when we're seeking a card inside a [CardContainer](CardContainer)
 in one of the following tasks
@@ -982,7 +983,8 @@ we initiate targetting from the owner card
 const KEY_SUBJECT_V_TRIGGER: String = "trigger"
 ```
 
-This is only used during alterant scripts using the [KEY_PER](#KEY_PER)
+This is only used during [KEY_ALTERANTS](#KEY_ALTERANTS) scripts
+using [KEY_PER](#KEY_PER)
 
 If this is the value of the [KEY_SUBJECT](#KEY_SUBJECT) key,
 Then the script will count the properties of the trigger card only.
@@ -1013,8 +1015,8 @@ what function it is serving.
 These can be hooked one by the [AlterantEngine](AlterantEngine)
 to figure out if this script effects should be altered.
 
-A script has to have all the tags an alterant is looking for before it
-will be considered to be altered.
+A script has to have all the tags a [KEY_ALTERANTS](#KEY_ALTERANTS) task
+is looking for, before it will be considered to be altered.
 
 ### KEY\_TOKEN\_NAME
 
@@ -1022,7 +1024,7 @@ will be considered to be altered.
 const KEY_TOKEN_NAME: String = "token_name"
 ```
 
-Value Type: String (Default = 1).
+Value Type: String
 
 Used when a script is using the [mod_tokens](ScriptingEngine#mod_tokens) task.
 
