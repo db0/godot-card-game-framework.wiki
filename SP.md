@@ -593,9 +593,6 @@ Value Type: bool (Default = false)
 
 Specifies whether this script or task can be skipped by the owner.
 
-The [exec_state](Card#get_state_exec) to be made optional,
-needs to be appended to this string to make the whole exec_state optional
-
 If it is making a sigle task optional, you need to add "task" at the end
 and place it inside a single task definition
 Example:
