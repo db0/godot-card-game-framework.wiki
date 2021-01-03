@@ -98,6 +98,7 @@ Task for rotating cards
 Supports [KEY_IS_COST](SP#KEY_IS_COST).
 
 Requires the following keys:
+* [KEY_SUBJECT](SP#KEY_SUBJECT)
 * [KEY_DEGREES](SP#KEY_DEGREES)
 
 ### flip\_card
@@ -111,6 +112,7 @@ Task for flipping cards
 Supports [KEY_IS_COST](SP#KEY_IS_COST).
 
 Requires the following keys:
+* [KEY_SUBJECT](SP#KEY_SUBJECT)
 * [KEY_SET_FACEUP](SP#KEY_SET_FACEUP)
 
 ### move\_card\_to\_container
@@ -123,8 +125,12 @@ Task for moving card to a [CardContainer](CardContainer)
 
 Supports [KEY_IS_COST](SP#KEY_IS_COST).
 
-* [KEY_DEST_CONTAINER](SP#KEY_DEST_CONTAINER): [CardContainer]
-* (Optional) [KEY_DEST_INDEX](SP#KEY_DEST_INDEX): int
+Requires the following keys:
+* [KEY_SUBJECT](SP#KEY_SUBJECT)
+* [KEY_DEST_CONTAINER](SP#KEY_DEST_CONTAINER)
+
+Optionally uses the following keys:
+* [KEY_DEST_INDEX](SP#KEY_DEST_INDEX)
 
 ### move\_card\_to\_board
 
@@ -136,11 +142,11 @@ Task for playing a card to the board directly.
 
 Supports [KEY_IS_COST](SP#KEY_IS_COST).
 
-Requires one of the following keys
-* [KEY_GRID_NAME](SP#KEY_GRID_NAME): String.
-	The board grid name to place the card.
-* [KEY_BOARD_POSITION](SP#KEY_BOARD_POSITION): Vector2.
-	The exact position to place the card.
+Requires the following keys
+* [KEY_SUBJECT](SP#KEY_SUBJECT)
+* One of the following:
+	* [KEY_GRID_NAME](SP#KEY_GRID_NAME)
+	* [KEY_BOARD_POSITION](SP#KEY_BOARD_POSITION)
 
 ### mod\_tokens
 
@@ -152,10 +158,15 @@ Task from modifying tokens on a card
 
 Supports [KEY_IS_COST](SP#KEY_IS_COST).
 
+Can be affected by [Alterants](SP#KEY_ALTERANTS).
+
 Requires the following keys:
-* [KEY_TOKEN_NAME](SP#KEY_TOKEN_NAME): String
-* [KEY_MODIFICATION](SP#KEY_MODIFICATION): int
-* (Optional) [KEY_SET_TO_MOD](SP#KEY_SET_TO_MOD): bool
+* [KEY_SUBJECT](SP#KEY_SUBJECT)
+* [KEY_TOKEN_NAME](SP#KEY_TOKEN_NAME)
+* [KEY_MODIFICATION](SP#KEY_MODIFICATION)
+
+Optionally uses the following keys:
+* [KEY_SET_TO_MOD](SP#KEY_SET_TO_MOD)
 
 ### spawn\_card
 
@@ -165,14 +176,16 @@ func spawn_card(script: ScriptTask) -> var
 
 Task from creating a new card instance on the board
 
+Can be affected by [Alterants](SP#KEY_ALTERANTS)
+
 Requires the following keys:
-* [KEY_SCENE_PATH](SP#KEY_SCENE_PATH): path to CardTemplate .tscn file
+* [KEY_SCENE_PATH](SP#KEY_SCENE_PATH): path to a [CardTemplate] .tscn file
 * One of the following:
-	* [KEY_GRID_NAME](SP#KEY_GRID_NAME): String.
-	The board grid name to place the card.
-	* [KEY_BOARD_POSITION](SP#KEY_BOARD_POSITION): Vector2.
-	The exact position to place the card.
-* (Optional) [KEY_OBJECT_COUNT](SP#KEY_OBJECT_COUNT): int
+	* [KEY_GRID_NAME](SP#KEY_GRID_NAME)
+	* [KEY_BOARD_POSITION](SP#KEY_BOARD_POSITION)
+
+Optionally uses the following keys:
+* [KEY_OBJECT_COUNT](SP#KEY_OBJECT_COUNT): int
 
 ### shuffle\_container
 
@@ -183,7 +196,7 @@ func shuffle_container(script: ScriptTask) -> void
 Task from shuffling a CardContainer
 
 Requires the following keys:
-* [KEY_DEST_CONTAINER](SP#KEY_DEST_CONTAINER): CardContainer
+* [KEY_DEST_CONTAINER](SP#KEY_DEST_CONTAINER)
 
 ### attach\_to\_card
 
@@ -191,7 +204,10 @@ Requires the following keys:
 func attach_to_card(script: ScriptTask) -> void
 ```
 
-Task from making the owner card an attachment to another card
+Task from making the owner card an attachment to the subject card.
+
+Requires the following keys:
+* [KEY_SUBJECT](SP#KEY_SUBJECT)
 
 ### host\_card
 
@@ -199,7 +215,10 @@ Task from making the owner card an attachment to another card
 func host_card(script: ScriptTask) -> void
 ```
 
-Task for attaching another card to the owner
+Task from making the subject card an attachment to the owner card.
+
+Requires the following keys:
+* [KEY_SUBJECT](SP#KEY_SUBJECT)
 
 ### modify\_properties
 
@@ -209,7 +228,8 @@ func modify_properties(script: ScriptTask) -> int
 
 Task for modifying a card's properties
 
-Requires the following values:
+Requires the following keys:
+* [KEY_SUBJECT](SP#KEY_SUBJECT)
 * [KEY_MODIFY_PROPERTIES](SP#KEY_MODIFY_PROPERTIES)
 
 ### ask\_integer
@@ -230,10 +250,14 @@ func add_grid(script: ScriptTask) -> var
 Adds a specified BoardPlacementGrid scene to the board at the specified position
 
 Requires the following keys:
-* [KEY_SCENE_PATH](SP#KEY_SCENE_PATH): path to BoardPlacementGrid .tscn file
-* (Optional) [KEY_GRID_NAME](SP#KEY_GRID_NAME): String.
-* [KEY_BOARD_POSITION](SP#KEY_BOARD_POSITION): Vector2.
-* (Optional) [KEY_OBJECT_COUNT](SP#KEY_OBJECT_COUNT): int
+* [KEY_SCENE_PATH](SP#KEY_SCENE_PATH): path to [BoardPlacementGrid] .tscn file
+* One of the following:
+	* [KEY_BOARD_POSITION](SP#KEY_BOARD_POSITION)
+	* [KEY_GRID_NAME](SP#KEY_GRID_NAME)
+
+Optionally uses the following keys:
+* [KEY_OBJECT_COUNT](SP#KEY_OBJECT_COUNT)
+* [KEY_GRID_NAME](SP#KEY_GRID_NAME)
 
 ### mod\_counter
 
@@ -245,6 +269,18 @@ Task for modifying a a counter.
 If this task is specified, the variable counters **has** to be set
 inside the board script
 
+Supports [KEY_IS_COST](SP#KEY_IS_COST).
+
+Can be affected by [Alterants](SP#KEY_ALTERANTS)
+
+Requires the following keys:
+* [KEY_COUNTER_NAME](SP#KEY_COUNTER_NAME)
+* [KEY_MODIFICATION](SP#KEY_MODIFICATION)
+
+Optionally uses the following keys:
+
+* [KEY_SET_TO_MOD](SP#KEY_SET_TO_MOD)
+
 ### execute\_scripts
 
 ```gdscript
@@ -252,6 +288,15 @@ func execute_scripts(script: ScriptTask) -> void
 ```
 
 Task for executing scripts on subject cards
+
+Requires the following keys:
+* [KEY_SUBJECT](SP#KEY_SUBJECT)
+
+Optionally uses the following keys:
+* [KEY_REQUIRE_EXEC_STATE](SP#KEY_REQUIRE_EXEC_STATE)
+* [KEY_EXEC_TEMP_MOD_PROPERTIES](SP#KEY_EXEC_TEMP_MOD_PROPERTIES)
+* [KEY_EXEC_TEMP_MOD_COUNTERS](SP#KEY_EXEC_TEMP_MOD_COUNTERS)
+* [KEY_EXEC_TRIGGER](SP#KEY_EXEC_TRIGGER)
 
 ## Signals
 

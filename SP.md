@@ -326,7 +326,7 @@ const KEY_ALTERANTS: String = "alterants"
 
 Value Type: Dictionary
 
-Used in place of a task name. This key allows the card to be marked as
+Used in place of a trigger name (e.g. 'manual'). This key allows the card to be marked as
 an alterant. I.e. a card which will modify the values of other scripts or
 effects.
 
@@ -631,8 +631,9 @@ const KEY_MODIFICATION: String = "modification"
 ```
 
 Value Type: Dynamic
-* int.
+* int
 * [VALUE_RETRIEVE_INTEGER](#VALUE_RETRIEVE_INTEGER)
+* [VALUE_PER](#VALUE_PER)
 
 Used when a script is using one of the following tasks:
 * [mod_tokens](ScriptingEngine#mod_tokens)
@@ -656,10 +657,6 @@ The value is supposed to be a dictionary of `"property name": value` entries
 ```gdscript
 const KEY_OBJECT_COUNT: String = "object_count"
 ```
-
-Value Type: Dynamic (Default = 1).
-* int.
-* [VALUE_RETRIEVE_INTEGER](#VALUE_RETRIEVE_INTEGER)
 
 Used in conjunction with the following tasks
 * [spawn_card](ScriptingEngine#spawn_card)
