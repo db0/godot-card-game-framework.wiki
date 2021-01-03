@@ -834,8 +834,11 @@ Value Type: String
 
 Determines which card, if any, this script will try to affect.
 
-If key does not exist, we set value to [], assuming there's no subjects
-in the task.
+If key does not exist, we set value to [],  thereogr assuming
+there's no card subjects needed for the task.
+
+If you need to adjust the amount of cards modified by the script
+also use [KEY_SUBJECT_COUNT](#KEY_SUBJECT_COUNT)
 
 ### KEY\_SUBJECT\_COUNT
 
@@ -864,7 +867,7 @@ const KEY_SUBJECT_COUNT_V_ALL: String = "all"
 When specified as the value of [KEY_SUBJECT_COUNT](#KEY_SUBJECT_COUNT),
 will retrieve as many cards as match the criteria.
 
-Useful with the following VALUES:
+Useful with the following values:
 * [KEY_SUBJECT_V_BOARDSEEK](#KEY_SUBJECT_V_BOARDSEEK)
 * [KEY_SUBJECT_V_TUTOR](#KEY_SUBJECT_V_TUTOR)
 
@@ -943,6 +946,9 @@ If this is the value of the [KEY_SUBJECT](#KEY_SUBJECT) key,
 then we pick the card on the specified
 source pile by its index among other cards.
 
+When this value is used [KEY_SRC_CONTAINER](KEY_SRC_CONTAINER)
+has to also be used.
+
 ### KEY\_SUBJECT\_V\_PREVIOUS
 
 ```gdscript
@@ -990,6 +996,9 @@ const KEY_SUBJECT_V_TUTOR: String = "tutor"
 If this is the value of the [KEY_SUBJECT](#KEY_SUBJECT) key,
 then we search all cards on the specified
 pile by node order, and pick the first candidate that matches the filter
+
+When this value is used [KEY_SRC_CONTAINER](KEY_SRC_CONTAINER)
+has to also be used.
 
 ### KEY\_TAGS
 

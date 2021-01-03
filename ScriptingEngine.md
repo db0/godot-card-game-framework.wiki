@@ -124,6 +124,8 @@ Task for moving card to a [CardContainer](CardContainer)
 	* [KEY_DEST_CONTAINER](SP#KEY_DEST_CONTAINER)
 * Optionally uses the following keys:
 	* [KEY_DEST_INDEX](SP#KEY_DEST_INDEX)
+	* [KEY_SUBJECT_INDEX](SP#KEY_SUBJECT_INDEX)
+	* [KEY_SRC_CONTAINER](SP#KEY_SRC_CONTAINER)
 
 ### move\_card\_to\_board
 
@@ -138,6 +140,9 @@ Task for playing a card to the board directly.
 	* One of the following:
 		* [KEY_GRID_NAME](SP#KEY_GRID_NAME)
 		* [KEY_BOARD_POSITION](SP#KEY_BOARD_POSITION)
+* Optionally uses the following keys:
+	* [KEY_SUBJECT_INDEX](SP#KEY_SUBJECT_INDEX)
+	* [KEY_SRC_CONTAINER](SP#KEY_SRC_CONTAINER)
 
 ### mod\_tokens
 
@@ -150,8 +155,8 @@ Task from modifying tokens on a card
 * Can be affected by [Alterants](SP#KEY_ALTERANTS).
 * Requires the following keys:
 	* [KEY_SUBJECT](SP#KEY_SUBJECT)
-	 * [KEY_TOKEN_NAME](SP#KEY_TOKEN_NAME)
-	 * [KEY_MODIFICATION](SP#KEY_MODIFICATION)
+	* [KEY_TOKEN_NAME](SP#KEY_TOKEN_NAME)
+	* [KEY_MODIFICATION](SP#KEY_MODIFICATION)
 * Optionally uses the following keys:
 	* [KEY_SET_TO_MOD](SP#KEY_SET_TO_MOD)
 
@@ -164,12 +169,12 @@ func spawn_card(script: ScriptTask) -> var
 Task from creating a new card instance on the board
 * Can be affected by [Alterants](SP#KEY_ALTERANTS)
 * Requires the following keys:
-	* [KEY_SCENE_PATH](SP#KEY_SCENE_PATH): path to a CardTemplate .tscn file
+	* [KEY_SCENE_PATH](SP#KEY_SCENE_PATH): path to a Card .tscn file
 	* One of the following:
 		* [KEY_GRID_NAME](SP#KEY_GRID_NAME)
 		* [KEY_BOARD_POSITION](SP#KEY_BOARD_POSITION)
 * Optionally uses the following keys:
-	* [KEY_OBJECT_COUNT](SP#KEY_OBJECT_COUNT): int
+	* [KEY_OBJECT_COUNT](SP#KEY_OBJECT_COUNT)
 
 ### shuffle\_container
 
