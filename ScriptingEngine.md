@@ -269,17 +269,13 @@ Task for modifying a a counter.
 If this task is specified, the variable [counters](Board#counters) **has** to be set
 inside the board script
 
-Supports [KEY_IS_COST](SP#KEY_IS_COST).
-
-Can be affected by [Alterants](SP#KEY_ALTERANTS)
-
-Requires the following keys:
-* [KEY_COUNTER_NAME](SP#KEY_COUNTER_NAME)
-* [KEY_MODIFICATION](SP#KEY_MODIFICATION)
-
-Optionally uses the following keys:
-
-* [KEY_SET_TO_MOD](SP#KEY_SET_TO_MOD)
+* Supports [KEY_IS_COST](SP#KEY_IS_COST).
+* Can be affected by [Alterants](SP#KEY_ALTERANTS)
+* Requires the following keys:
+	* [KEY_COUNTER_NAME](SP#KEY_COUNTER_NAME)
+	* [KEY_MODIFICATION](SP#KEY_MODIFICATION)
+* Optionally uses the following keys:
+	* [KEY_SET_TO_MOD](SP#KEY_SET_TO_MOD)
 
 ### execute\_scripts
 
