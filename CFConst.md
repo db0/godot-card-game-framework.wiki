@@ -25,6 +25,23 @@ The focus style used by the engine
 * VIEWPORT means that a larger version of the card appears when mousing over it
 * BOTH means SCALED + VIEWPORT
 
+### OverlapShiftDirection
+
+```gdscript
+const OverlapShiftDirection: Dictionary = {"DOWN":2,"LEFT":3,"NONE":0,"RIGHT":4,"UP":1}
+```
+
+Options for displacing [CardContainer](CardContainer)s sharing the same anchor
+* NONE: This CardContainer will never be displaced from its position
+* UP: This CardContainer will be displaced upwards. Typically used when
+	this container is using one of the bottom anchors.
+* DOWN: This CardContainer will be displaced downwards.Typically used when
+	this container is using one of the top anchors.
+* LEFT: This CardContainer will be displaced leftwards. Typically used when
+	this container is using one of the right anchors.
+* RIGHT: This CardContainer will be displaced rightwards.Typically used when
+	this container is using one of the left anchors.
+
 ### ReturnCode
 
 ```gdscript
@@ -65,23 +82,6 @@ sharing the same anchor to displace more.
 * HIGHER: The CardContainer with the highest index will be displaced more
 Do not mix containers using both of these settings, unless the conflicting
 container's OverlapShiftDirection is set to "NONE"
-
-### OverlapShiftDirection
-
-```gdscript
-const OverlapShiftDirection: Dictionary = {"DOWN":2,"LEFT":3,"NONE":0,"RIGHT":4,"UP":1}
-```
-
-Options for displacing [CardContainer](CardContainer)s sharing the same anchor
-* NONE: This CardContainer will never be displaced from its position
-* UP: This CardContainer will be displaced upwards. Typically used when
-	this container is using one of the bottom anchors.
-* DOWN: This CardContainer will be displaced downwards.Typically used when
-	this container is using one of the top anchors.
-* LEFT: This CardContainer will be displaced leftwards. Typically used when
-	this container is using one of the right anchors.
-* RIGHT: This CardContainer will be displaced rightwards.Typically used when
-	this container is using one of the left anchors.
 
 ## Constants Descriptions
 
@@ -163,45 +163,6 @@ Returns a color code to be used to mark the state of cost to pay for a card
 * INCREASED: The cost of the card can be paid but is increased for some reason.
 * DECREASED: The cost of the card can be paid and is decreased for some reason.
 * OK: The cost of the card can be paid exactly.
-
-### DISABLE\_DRAGGING\_FROM\_BOARD
-
-```gdscript
-const DISABLE_DRAGGING_FROM_BOARD: bool = false
-```
-
-If true, the player will not be able to drag cards around the board manually
-
-### DISABLE\_DRAGGING\_FROM\_HAND
-
-```gdscript
-const DISABLE_DRAGGING_FROM_HAND: bool = false
-```
-
-If true, the player will not be able to drag cards out of the hand manually
-
-### DISABLE\_DRAGGING\_FROM\_PILE
-
-```gdscript
-const DISABLE_DRAGGING_FROM_PILE: bool = false
-```
-
-If true, the player will not be able to drag cards out of piles
-(Either directly from top, or from popup windows)
-
-### DISABLE\_DROPPING\_TO\_CARDCONTAINERS
-
-```gdscript
-const DISABLE_DROPPING_TO_CARDCONTAINERS: bool = false
-```
-
-If true, the player will not be able to drop dragged cards back into
-CardContainers. The player will only be allowed to drop cards to the board
-or back into the container they picked them front
-The game logic will have to provide another way to send cards to the various
-piles
-Be careful with this setting, as it will allow the player to drop cards
-on top of the hand or pile areas.
 
 ### FANCY\_MOVEMENT
 

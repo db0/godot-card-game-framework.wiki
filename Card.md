@@ -16,18 +16,6 @@ If your card node type is not Area2D, make sure you change the extends type.
 
 ## Enumerations
 
-### CardState
-
-```gdscript
-const CardState: Dictionary = {"DRAGGED":5,"DROPPING_TO_BOARD":6,"FOCUSED_IN_HAND":1,"FOCUSED_IN_POPUP":11,"FOCUSED_ON_BOARD":8,"IN_HAND":0,"IN_PILE":9,"IN_POPUP":10,"MOVING_TO_CONTAINER":2,"ON_PLAY_BOARD":7,"PUSHED_ASIDE":4,"REORGANIZING":3,"VIEWPORT_FOCUS":12}
-```
-
-All the Card's Finite State Machine states
-
-This simply is a way to refer to the values with a human-readable name.
-
-See _process_card_state()
-
 ### BoardPlacement
 
 ```gdscript
@@ -41,6 +29,18 @@ Specifies where a card is allowed to drop on the board
 name on the board. They will use mandatory_grid_name to specify which grid.
 * ANY_GRID: Cards can only be manually dropped in BoardPlacementGrids
 * ANYWHERE: Cards can only be manually dropped anywhere on the board
+
+### CardState
+
+```gdscript
+const CardState: Dictionary = {"DRAGGED":5,"DROPPING_TO_BOARD":6,"FOCUSED_IN_HAND":1,"FOCUSED_IN_POPUP":11,"FOCUSED_ON_BOARD":8,"IN_HAND":0,"IN_PILE":9,"IN_POPUP":10,"MOVING_TO_CONTAINER":2,"ON_PLAY_BOARD":7,"PUSHED_ASIDE":4,"REORGANIZING":3,"VIEWPORT_FOCUS":12}
+```
+
+All the Card's Finite State Machine states
+
+This simply is a way to refer to the values with a human-readable name.
+
+See _process_card_state()
 
 ### AttachmentOffset
 
@@ -160,6 +160,63 @@ It needs to be scene which uses a CardBack class script.
 ```gdscript
 export var card_front_design: PackedScene = "[Object:null]"
 ```
+
+### disable\_dropping\_to\_cardcontainers
+
+```gdscript
+export var disable_dropping_to_cardcontainers: bool = false
+```
+
+If true, the player will not be able to drop dragged cards back into
+CardContainers. The player will only be allowed to drop cards to the board
+or back into the container they picked them front
+The game logic will have to provide another way to send cards to the various
+piles
+Be careful with this setting, as it will allow the player to drop cards
+on top of the hand or pile areas.
+
+### disable\_dragging\_from\_hand
+
+```gdscript
+export var disable_dragging_from_hand: bool = false
+```
+
+If true, the player will not be able to drag cards out of the hand manually
+
+### disable\_dragging\_from\_board
+
+```gdscript
+export var disable_dragging_from_board: bool = false
+```
+
+If true, the player will not be able to drag cards around the board manually
+
+### disable\_dragging\_from\_pile
+
+```gdscript
+export var disable_dragging_from_pile: bool = false
+```
+
+If true, the player will not be able to drag cards out of piles
+(Either directly from top, or from popup window
+
+### hand\_drag\_starts\_targeting
+
+```gdscript
+export var hand_drag_starts_targeting: bool = false
+```
+
+If true, and the player attempt to drag the card out of hand
+	then the card will be check on whether it has scripts
+	which are [targeting other cards](SP#KEY_SUBJECT_V_TARGET) and if so
+	will initiate them.
+
+Be aware that if the targeting task is not [is_cost](SP#KEY_IS_COST), then
+other costs and effects of the card will trigger, even if player
+decided not to, or couldn't, target anything.
+
+If not, it will act according to
+[disable_dragging_from_hand](../#disable-dragging-from-hand)(#disable_dragging_from_hand)
 
 ### card\_size
 
@@ -600,10 +657,27 @@ will be able to drag it out of the hand
 If it returns false, the card will be highlighted with a red tint, and the
 player will not be able to drag it out of the hand.
 
-### common\_move\_scripts
+### common\_pre\_move\_scripts
 
 ```gdscript
-func common_move_scripts(new_host: Node, old_host: Node) -> void
+func common_pre_move_scripts(new_host: Node, old_host: Node) -> Node
+```
+
+This function can be overriden by any class extending Card, in order to provide
+a way of running scripts which might change where a card moves
+
+This method will be called before the card moves anywhere,
+but before board_placement is evaluted. This allows a card which has been
+setup to not allow moves to the board,
+(which would normally send it back to its origin container)
+to instead be redirected to a pile.
+warning-ignore:unused_argument
+warning-ignore:unused_argument
+
+### common\_post\_move\_scripts
+
+```gdscript
+func common_post_move_scripts(new_host: Node, old_host: Node) -> void
 ```
 
 This function can be overriden by any class extending Card, in order to provide
