@@ -15,6 +15,17 @@ It also provides a few static functions for comparing filters
 
 ## Constants Descriptions
 
+### FILTER\_COUNT
+
+```gdscript
+const FILTER_COUNT: String = "filter_count"
+```
+
+Value Type: int.
+
+Filter used for checking against [TRIGGER_NEW_COUNT](#TRIGGER_NEW_COUNT)
+and in [check_state](#check_state)
+
 ### FILTER\_COUNTER\_NAME
 
 ```gdscript
@@ -24,6 +35,16 @@ const FILTER_COUNTER_NAME: String = "filter_counter_name"
 Value Type: String.
 
 Filter used for checking against [TRIGGER_COUNTER_NAME](#TRIGGER_COUNTER_NAME)
+
+### FILTER\_COUNT\_DIFFERENCE
+
+```gdscript
+const FILTER_COUNT_DIFFERENCE: String = "filter_count_difference"
+```
+
+Value Type: String
+* [TRIGGER_V_COUNT_INCREASED](#TRIGGER_V_COUNT_INCREASED)
+* [TRIGGER_V_COUNT_DECREASED](#TRIGGER_V_COUNT_DECREASED)
 
 ### FILTER\_DEGREES
 
@@ -285,27 +306,6 @@ any number of void tokens and exactly 1 bio token, 90 degrees
 	]
 }
 ```
-
-### FILTER\_TOKEN\_COUNT
-
-```gdscript
-const FILTER_TOKEN_COUNT: String = "filter_token_count"
-```
-
-Value Type: int.
-
-Filter used for checking against [TRIGGER_NEW_TOKEN_VALUE](#TRIGGER_NEW_TOKEN_VALUE)
-and in [check_state](#check_state)
-
-### FILTER\_TOKEN\_DIFFERENCE
-
-```gdscript
-const FILTER_TOKEN_DIFFERENCE: String = "filter_token_difference"
-```
-
-Value Type: String
-* [TRIGGER_V_TOKENS_INCREASED](#TRIGGER_V_TOKENS_INCREASED)
-* [TRIGGER_V_TOKENS_DECREASED](#TRIGGER_V_TOKENS_DECREASED)
 
 ### FILTER\_TOKEN\_NAME
 
@@ -1127,6 +1127,21 @@ Filter value sent by the Card trigger `card_properties_modified` [signal](Card#s
 
 This is the property name
 
+### TRIGGER\_NEW\_COUNT
+
+```gdscript
+const TRIGGER_NEW_COUNT: String = "new_count"
+```
+
+Value Type: int.
+
+Filter value sent by the Card trigger `card_token_modified` [signal](Card#signals).
+and by the Counter trigger `counter_modified` [signal](Counters#signals)
+
+This is the current value of the token or counter.
+
+If token was removed value will be 0
+
 ### TRIGGER\_NEW\_PROPERTY\_VALUE
 
 ```gdscript
@@ -1139,18 +1154,20 @@ Filter value sent by the Card trigger `card_properties_modified` [signal](Card#s
 
 This is the current value of the property.
 
-### TRIGGER\_NEW\_TOKEN\_VALUE
+### TRIGGER\_PREV\_COUNT
 
 ```gdscript
-const TRIGGER_NEW_TOKEN_VALUE: String = "new_token_value"
+const TRIGGER_PREV_COUNT: String = "previous_count"
 ```
 
 Value Type: int.
 
 Filter value sent by the Card trigger `card_token_modified` [signal](Card#signals).
+and by the Counter trigger `counter_modified` [signal](Counters#signals)
 
-This is the current value of the token.
-If token was removed value will be 0
+This is the value the token/counter had before it was modified.
+
+If token didn't exist, value will be 0
 
 ### TRIGGER\_PREV\_PROPERTY\_VALUE
 
@@ -1163,19 +1180,6 @@ Value Type: String.
 Filter value sent by the Card trigger `card_properties_modified` [signal](Card#signals).
 
 This is the value the property had before it was modified
-
-### TRIGGER\_PREV\_TOKEN\_VALUE
-
-```gdscript
-const TRIGGER_PREV_TOKEN_VALUE: String = "previous_token_value"
-```
-
-Value Type: int.
-
-Filter value sent by the Card trigger `card_token_modified` [signal](Card#signals).
-
-This is the value the token had before it was modified
-If token was removed value will be 0
 
 ### TRIGGER\_SOURCE
 
@@ -1216,19 +1220,19 @@ as well as via the mod_tokens alterant script
 
 This is the value of the token name modified
 
-### TRIGGER\_V\_TOKENS\_DECREASED
+### TRIGGER\_V\_COUNT\_DECREASED
 
 ```gdscript
-const TRIGGER_V_TOKENS_DECREASED: String = "decreased"
+const TRIGGER_V_COUNT_DECREASED: String = "decreased"
 ```
 
 Value is sent by trigger when new token count is lower than old token count.
 Compared against [FILTER_TOKEN_DIFFERENCE](#FILTER_TOKEN_DIFFERENCE)
 
-### TRIGGER\_V\_TOKENS\_INCREASED
+### TRIGGER\_V\_COUNT\_INCREASED
 
 ```gdscript
-const TRIGGER_V_TOKENS_INCREASED: String = "increased"
+const TRIGGER_V_COUNT_INCREASED: String = "increased"
 ```
 
 Value is sent by trigger when new token count is higher than old token count.
