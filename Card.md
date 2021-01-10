@@ -28,12 +28,6 @@ This simply is a way to refer to the values with a human-readable name.
 
 See _process_card_state()
 
-### AttachmentOffset
-
-```gdscript
-const AttachmentOffset: Dictionary = {"BOTTOM":6,"BOTTOM_LEFT":5,"BOTTOM_RIGHT":7,"LEFT":4,"RIGHT":3,"TOP":1,"TOP_LEFT":0,"TOP_RIGHT":2}
-```
-
 ### BoardPlacement
 
 ```gdscript
@@ -47,6 +41,12 @@ Specifies where a card is allowed to drop on the board
 name on the board. They will use mandatory_grid_name to specify which grid.
 * ANY_GRID: Cards can only be manually dropped in BoardPlacementGrids
 * ANYWHERE: Cards can only be manually dropped anywhere on the board
+
+### AttachmentOffset
+
+```gdscript
+const AttachmentOffset: Dictionary = {"BOTTOM":6,"BOTTOM_LEFT":5,"BOTTOM_RIGHT":7,"LEFT":4,"RIGHT":3,"TOP":1,"TOP_LEFT":0,"TOP_RIGHT":2}
+```
 
 ## Property Descriptions
 
