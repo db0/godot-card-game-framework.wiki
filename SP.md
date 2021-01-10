@@ -495,36 +495,6 @@ Used when placing a card inside a [CardContainer](CardContainer)
 using the [move_card_to_container](ScriptingEngine#move_card_to_container) task
 to specify which index inside the CardContainer to place the card
 
-### KEY\_EXEC\_TEMP\_MOD\_COUNTERS
-
-```gdscript
-const KEY_EXEC_TEMP_MOD_COUNTERS: String = "exec_temp_mod_counters"
-```
-
-Value Type: Dictionary
-
-This key is used in [execute_scripts](ScriptingEngine#execute_scripts)
-to temporary alter the value of a counter by a specified amount.
-
-The value has to be a Dictionary where each key is an counter's name
-and the value is the modification to use on that counter.
-
-### KEY\_EXEC\_TEMP\_MOD\_PROPERTIES
-
-```gdscript
-const KEY_EXEC_TEMP_MOD_PROPERTIES: String = "exec_temp_mod_properties"
-```
-
-Value Type: Dictionary
-
-This key is used in [execute_scripts](ScriptingEngine#execute_scripts)
-to temporary alter the numerical properties the target card think is has,
-by a specified amount.
-
-The value has to be a Dictionary where each key is an number property's name
-As defined in [PROPERTIES_NUMBERS](CardConfig#PROPERTIES_NUMBERS)
-and the value is the modification to use on that number
-
 ### KEY\_EXEC\_TRIGGER
 
 ```gdscript
@@ -645,6 +615,12 @@ Used when a script is using one of the following tasks:
 
 It specifies the amount we're setting/modifying
 or setting it to the exact one
+
+### KEY\_MODIFIERS
+
+```gdscript
+const KEY_MODIFIERS: String = "modifiers"
+```
 
 ### KEY\_MODIFY\_PROPERTIES
 
@@ -1021,6 +997,36 @@ to figure out if this script effects should be altered.
 
 A script has to have all the tags a [KEY_ALTERANTS](#KEY_ALTERANTS) task
 is looking for, before it will be considered to be altered.
+
+### KEY\_TEMP\_MOD\_COUNTERS
+
+```gdscript
+const KEY_TEMP_MOD_COUNTERS: String = "temp_mod_counters"
+```
+
+Value Type: Dictionary
+
+This key is used in [execute_scripts](ScriptingEngine#execute_scripts)
+to temporary alter the value of a counter by a specified amount.
+
+The value has to be a Dictionary where each key is an counter's name
+and the value is the modification to use on that counter.
+
+### KEY\_TEMP\_MOD\_PROPERTIES
+
+```gdscript
+const KEY_TEMP_MOD_PROPERTIES: String = "temp_mod_properties"
+```
+
+Value Type: Dictionary
+
+This key is used in [execute_scripts](ScriptingEngine#execute_scripts)
+to temporary alter the numerical properties the target card think is has,
+by a specified amount.
+
+The value has to be a Dictionary where each key is an number property's name
+As defined in [PROPERTIES_NUMBERS](CardConfig#PROPERTIES_NUMBERS)
+and the value is the modification to use on that number
 
 ### KEY\_TOKEN\_NAME
 

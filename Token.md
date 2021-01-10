@@ -20,6 +20,12 @@ export var count: int = 0
 - **Setter**: `set_count`
 - **Getter**: `get_count`
 
+### token\_drawer
+
+```gdscript
+var token_drawer
+```
+
 ### count\_label
 
 ```gdscript
@@ -31,7 +37,7 @@ var count_label
 ### setup
 
 ```gdscript
-func setup(token_name: String) -> void
+func setup(token_name: String, _token_drawer = null) -> void
 ```
 
 Initializes the token with the right texture and name
@@ -52,6 +58,20 @@ func get_count() -> int
 ```
 
 Returns the amount of tokens of this type
+
+### get\_count\_and\_alterants
+
+```gdscript
+func get_count_and_alterants() -> var
+```
+
+Discovers the modified value of this token
+from alterants
+
+Returns a dictionary with the following keys:
+* count: The final value of this token after all modifications
+* alteration: The full dictionary returned by
+	CFScriptUtils.get_altered_value()
 
 ### expand
 

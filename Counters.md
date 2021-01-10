@@ -46,6 +46,16 @@ This hold modifiers to counters that will be only active temporarily.
 Typically only used during
 an [execute_scripts()](ScriptingEngine#execute_scripts] task.
 
+Each key is a ScriptingEngine reference, and each value is a dictionary
+With the following keys:
+* requesting_card: The card object which has requested this temp modifier
+* modifer: A dictionary with all the modifications requested by this card
+	Each key is a counter name, and value is the temp modifier requested
+	for this counter
+
+This allows multiple modifiers may be active at the same time, even from
+nested tasks on the same card during an execute_scripts task.
+
 ### counter\_scene
 
 ```gdscript
@@ -111,8 +121,15 @@ requested. otherwise the value will be modified from the current value
 ### get\_counter
 
 ```gdscript
-func get_counter(counter_name: String) -> int
+func get_counter(counter_name: String, requesting_card: Card = null) -> int
 ```
 
 Returns the value of the specified counter.
-Takes into account temp_count_modifiers
+Takes into account temp_count_modifiers and alterants
+
+### get\_counter\_and\_alterants
+
+```gdscript
+func get_counter_and_alterants(counter_name: String, requesting_card: Card = null) -> var
+```
+

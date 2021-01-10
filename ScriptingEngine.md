@@ -147,7 +147,7 @@ Task for playing a card to the board directly.
 ### mod\_tokens
 
 ```gdscript
-func mod_tokens(script: ScriptTask) -> int
+func mod_tokens(script: ScriptTask) -> var
 ```
 
 Task from modifying tokens on a card
@@ -248,7 +248,7 @@ Adds a specified BoardPlacementGrid scene to the board at the specified position
 ### mod\_counter
 
 ```gdscript
-func mod_counter(script: ScriptTask) -> int
+func mod_counter(script: ScriptTask) -> var
 ```
 
 Task for modifying a a counter.

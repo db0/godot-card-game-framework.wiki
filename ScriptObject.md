@@ -111,21 +111,6 @@ ScriptingEngine has been extended by custom tasks.
 func count_per(per_seek: String, script_owner: Card, per_definitions: Dictionary, _trigger_card = null) -> int
 ```
 
-### get\_altered\_value <small>(static)</small>
-
-```gdscript
-func get_altered_value(_owner_card: Card, task_name: String, task_properties: Dictionary, value: int) -> var
-```
-
-### generate\_trigger\_details <small>(static)</small>
-
-```gdscript
-func generate_trigger_details(task_name, task_properties) -> Dictionary
-```
-
-Parses a [ScriptTask](ScriptTask)
-needs to check if its allowed to modify that task.
-
 ## Signals
 
 - signal completed_init(): Sent when the _init() method has completed

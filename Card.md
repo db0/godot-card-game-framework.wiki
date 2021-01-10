@@ -292,6 +292,16 @@ var temp_properties_modifiers: Dictionary
 This hold modifiers to card properties that will be active temporarily.
 This avoids triggering the card_properties_modified signal.
 
+Each key is a ScriptingEngine reference, and each value is a dictionary
+With the following keys:
+* requesting_card: The card object which has requested this temp modifier
+* modifer: A dictionary with all the modifications requested by this card
+	Each key is a (numerical) property name,
+	and value is the temp modifier requested for this property.
+
+This allows multiple modifiers may be active at the same time, even from
+nested tasks on the same card during an execute_scripts task.
+
 Typically used during
 an [execute_scripts()](ScriptingEngine#execute_scripts] task.
 
@@ -374,12 +384,30 @@ func get_property(property: String)
 
 Retrieves the value of a property. This should always be used instead of
 properties.get() as it takes into account the temp_properties_modifiers var
+and also checks for alterant scripts
+
+### get\_property\_and\_alterants
+
+```gdscript
+func get_property_and_alterants(property: String) -> var
+```
+
+Discovers the modified value of the specified property based
+on temp_properties_modifiers and alterants (if it's a number).
+
+Returns a dictionary with the following keys:
+* value: The final value of this property after all modifications
+* alteration: The  full dictionary returned by
+	CFScriptUtils.get_altered_value() but including details about
+	temp_properties_modifiers
 
 ### set\_card\_size
 
 ```gdscript
 func set_card_size(value: Vector2) -> void
 ```
+
+Sets the card size and adjusts all nodes depending on it.
 
 ### set\_is\_attachment
 
@@ -504,7 +532,7 @@ Discovers if a grid placement slot is currently highlighted to be used
 ### move\_to
 
 ```gdscript
-func move_to(targetHost: Node, index: int = -1, board_position = null) -> var
+func move_to(targetHost: Node, index: int = -1, board_position = null, scripted_move = false) -> var
 ```
 
 Arranges so that the card enters the chosen container.
@@ -660,7 +688,7 @@ player will not be able to drag it out of the hand.
 ### common\_pre\_move\_scripts
 
 ```gdscript
-func common_pre_move_scripts(new_host: Node, old_host: Node) -> Node
+func common_pre_move_scripts(new_host: Node, old_host: Node, scripted_move: bool) -> Node
 ```
 
 This function can be overriden by any class extending Card, in order to provide
@@ -677,7 +705,7 @@ warning-ignore:unused_argument
 ### common\_post\_move\_scripts
 
 ```gdscript
-func common_post_move_scripts(new_host: Node, old_host: Node) -> void
+func common_post_move_scripts(new_host: Node, old_host: Node, scripted_move: bool) -> void
 ```
 
 This function can be overriden by any class extending Card, in order to provide

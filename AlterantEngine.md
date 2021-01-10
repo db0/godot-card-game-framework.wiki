@@ -23,7 +23,7 @@ definitions.
 var all_alterations_completed: bool
 ```
 
-This is checked by the yield in [ScriptObject](ScriptObject) get_altered_value()
+This is checked by the yield in [get_altered_value](CFScriptUtils#get_altered_value)
 to know execution has completed.
 
 ### alteration
@@ -59,4 +59,4 @@ it calculates how much to alter, based on the script definition.
 
 ## Signals
 
-- signal alterationss_completed(): Emitted when all alterations have been run succesfully
+- signal alterations_completed(): Emitted when all alterations have been run succesfully
