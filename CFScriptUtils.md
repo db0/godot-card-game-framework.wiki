@@ -11,6 +11,8 @@ Card Gaming Framework ScriptingEngine Utilities
 This is a library of static functions we had to separate to avoid
 cyclic dependencies
 
+This class needs to have no references to [ScriptingObject]
+
 ## Method Descriptions
 
 ### get\_altered\_value <small>(static)</small>

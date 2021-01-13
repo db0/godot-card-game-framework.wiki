@@ -50,22 +50,6 @@ sharing the same anchor to displace more.
 Do not mix containers using both of these settings, unless the conflicting
 container's OverlapShiftDirection is set to "NONE"
 
-### ShuffleStyle
-
-```gdscript
-const ShuffleStyle: Dictionary = {"AUTO":0,"CORGI":3,"NONE":1,"OVERHAND":6,"RANDOM":2,"SNAP":5,"SPLASH":4}
-```
-
-Options for pile shuffle styles.
-* auto: Will choose a shuffle animation depending on the amount of
-	cards in the pile.
-* none: No shuffle animation for this pile.
-* random: Will choose a random shuffle style each time a shuffle is requested.
-* corgi: Looks better on a small amount of cards (0 to 30)
-* splash: Looks better on a moderate amount of cards (30+)
-* snap: For serious people with no time to waste.
-* overhand: Shuffles deck in 3 vertical raises. Best fit for massive amounts (60+)
-
 ### OverlapShiftDirection
 
 ```gdscript
@@ -82,6 +66,22 @@ Options for displacing [CardContainer](CardContainer)s sharing the same anchor
 	this container is using one of the right anchors.
 * RIGHT: This CardContainer will be displaced rightwards.Typically used when
 	this container is using one of the left anchors.
+
+### ShuffleStyle
+
+```gdscript
+const ShuffleStyle: Dictionary = {"AUTO":0,"CORGI":3,"NONE":1,"OVERHAND":6,"RANDOM":2,"SNAP":5,"SPLASH":4}
+```
+
+Options for pile shuffle styles.
+* auto: Will choose a shuffle animation depending on the amount of
+	cards in the pile.
+* none: No shuffle animation for this pile.
+* random: Will choose a random shuffle style each time a shuffle is requested.
+* corgi: Looks better on a small amount of cards (0 to 30)
+* splash: Looks better on a moderate amount of cards (30+)
+* snap: For serious people with no time to waste.
+* overhand: Shuffles deck in 3 vertical raises. Best fit for massive amounts (60+)
 
 ## Constants Descriptions
 
@@ -337,7 +337,7 @@ to allow the player to add a remove more of the same
 ### TARGETTING\_ARROW\_COLOUR
 
 ```gdscript
-const TARGETTING_ARROW_COLOUR: Color = "0,0.52,1.3,1.3"
+const TARGET_HOVER_COLOUR: Color = "0,0.52,1.3,1.3"
 ```
 
 The colour to use when hovering over a card with an targetting arrow
@@ -351,7 +351,7 @@ You can change the colour to something else if  you want however
 ### TARGET\_HOVER\_COLOUR
 
 ```gdscript
-const TARGETTING_ARROW_COLOUR: Color = "0,0.52,1.3,1.3"
+const TARGET_HOVER_COLOUR: Color = "0,0.52,1.3,1.3"
 ```
 
 The colour to use when hovering over a card with an targetting arrow

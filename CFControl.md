@@ -135,7 +135,7 @@ a cyclic reference as the scripting engine refers back to the Card class.
 var script_per
 ```
 
-We cannot preload the scripting engine as a const for the same reason
+We cannot preload the per script as a const for the same reason
 We cannot refer to it via class name.
 
 If we do, it is parsed by the compiler who then considers it
@@ -147,11 +147,27 @@ a cyclic reference as the scripting engine refers back to the Card class.
 var alterant_engine
 ```
 
-### temp\_counter\_modifiers
+We cannot preload the alterant engine as a const for the same reason
+We cannot refer to it via class name.
+
+If we do, it is parsed by the compiler who then considers it
+a cyclic reference as the scripting engine refers back to the Card class.
+
+### alterant\_cache
 
 ```gdscript
-var temp_counter_modifiers: Dictionary
+var alterant_cache: Dictionary
 ```
+
+Stores the alterations returned for a specific card-script-value combination.
+
+As the Alterant Engine is scanning all cards in game for alterant scripts
+then those scripts can further scan cards in play and trigger other alterants
+this can be a quite heavy operations, when there's a few alterants in play.
+
+To avoid this, after each alterant operation, we store the results in this
+dictionary, and use them for the next time. This scripts which read properties
+or counters to be placed even in _process() while there's alterants in play.
 
 ## Method Descriptions
 
@@ -199,6 +215,29 @@ func load_script_definitions() -> Dictionary
 ```
 
 Returns a Dictionary with the combined Script definitions of all set files
+
+### reset\_game
+
+```gdscript
+func reset_game() -> var
+```
+
+This function resets the game to the same state as when
+the board loads for the first time. Only works when you're running
+off of the Main scene.
+
+### flush\_cache
+
+```gdscript
+func flush_cache() -> void
+```
+
+Empties the alterants cache (only thing cached for now) which will cause
+all the alterants engine fire anew for all requests.
+
+This is called after most game-state changes, but there's one notable exception:
+if you add an alterant to a card's `scripts` variable manually, then you need
+to flush the cache afterwards using this function.
 
 ## Signals
 

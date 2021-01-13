@@ -15,6 +15,19 @@ It also provides a few static functions for comparing filters
 
 ## Constants Descriptions
 
+### FILTER\_CARD\_COUNT
+
+```gdscript
+const FILTER_CARD_COUNT: String = "filter_card_count"
+```
+
+Value Type: int.
+
+Filter used for checking against the amount of cards found with
+[FILTER_PER_TUTOR](#FILTER_PER_TUTOR) and
+[FILTER_PER_BOARDSEEK](#FILTER_PER_BOARDSEEK) and needs to be placed within
+those dictionaries
+
 ### FILTER\_COUNT
 
 ```gdscript
@@ -156,6 +169,41 @@ const FILTER_MODIFIED_PROPERTY_PREV_VALUE: String = "previous_value"
 Value Type: String.
 
 Filter used for checking against [TRIGGER_PREV_PROPERTY_VALUE](#TRIGGER_PREV_PROPERTY_VALUE)
+
+### FILTER\_PARENT
+
+```gdscript
+const FILTER_PARENT: String = "filter_parent"
+```
+
+Value Type: Node.
+
+Filter used for checking against the parent node of a subject.
+Only used within the [FILTER_STATE](#FILTER_STATE) Dictionary
+
+The value should be either the board, or a CardContainer.
+
+### FILTER\_PER\_BOARDSEEK
+
+```gdscript
+const FILTER_PER_BOARDSEEK: String = "filter_per_boardseek_count"
+```
+
+Value Type: Dictionary
+
+Requires similar input as [KEY_PER_BOARDSEEK](#KEY_PER_BOARDSEEK)
+But also needs [FILTER_CARD_COUNT](#FILTER_CARD_COUNT) specified
+
+### FILTER\_PER\_TUTOR
+
+```gdscript
+const FILTER_PER_TUTOR: String = "filter_per_tutor_count"
+```
+
+Value Type: Dictionary
+
+Requires similar input as [KEY_PER_BOARDSEEK](#KEY_PER_BOARDSEEK)
+But also needs [FILTER_CARD_COUNT](#FILTER_CARD_COUNT) specified
 
 ### FILTER\_PROPERTIES
 
@@ -615,12 +663,6 @@ Used when a script is using one of the following tasks:
 
 It specifies the amount we're setting/modifying
 or setting it to the exact one
-
-### KEY\_MODIFIERS
-
-```gdscript
-const KEY_MODIFIERS: String = "modifiers"
-```
 
 ### KEY\_MODIFY\_PROPERTIES
 
@@ -1354,6 +1396,15 @@ or the filter key was not defined. Otherwise returns false.
 
 ```gdscript
 func check_faceup_filter(card, flip_state: bool) -> bool
+```
+
+Returns true if the faceup state of the card matches the specified filter
+or the filter key was not defined. Otherwise returns false.
+
+### check\_parent\_filter <small>(static)</small>
+
+```gdscript
+func check_parent_filter(card, parent: Node) -> bool
 ```
 
 Returns true if the faceup state of the card matches the specified filter

@@ -55,17 +55,6 @@ var stored_integer: int
 
 Stores the inputed integer from the ask_integer task
 
-### wait\_for\_tasks
-
-```gdscript
-var wait_for_tasks
-```
-
-These task will require input from the player, so the subsequent task execution
-needs to wait for their completion
-
-This variable can be extended when this class is extended with new tasks
-
 ## Method Descriptions
 
 ### \_init
