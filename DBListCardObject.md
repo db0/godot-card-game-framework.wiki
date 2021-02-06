@@ -96,7 +96,7 @@ This is used to prepare the values of this object
 ### setup\_max\_quantity
 
 ```gdscript
-func setup_max_quantity() -> void
+func setup_max_quantity(force: int = 0) -> void
 ```
 
 Sets the max amount of this card allowe in a deck

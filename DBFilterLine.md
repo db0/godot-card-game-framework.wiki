@@ -53,6 +53,8 @@ DBFilters.
 func get_active_filters() -> Array
 ```
 
+Regenerates and returns the current filters based on the existing text
+
 ## Signals
 
 - signal filters_changed(filters): Emited whenever the line text is changed. The deckbuilder grabs it and

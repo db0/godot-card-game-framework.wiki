@@ -36,8 +36,17 @@ export var random_append_miss: int = 2
 ```
 
 Controls how often an random append will
-not appear in front of the deck name. The higher the number, the less likely
-to get an append
+not appear in front of the deck name.
+The higher the number, the less likely to get an append
+
+### second\_noun\_miss
+
+```gdscript
+export var second_noun_miss: int = 3
+```
+
+Controls how often a second noun will appear in the name.
+The higher the number, the less likely a second nount to appear
 
 ### max\_quantity
 
