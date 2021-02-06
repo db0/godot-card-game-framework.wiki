@@ -100,6 +100,16 @@ Task for flipping cards
 	* [KEY_SUBJECT](SP#KEY_SUBJECT)
 	* [KEY_SET_FACEUP](SP#KEY_SET_FACEUP)
 
+### view\_card
+
+```gdscript
+func view_card(script: ScriptTask) -> int
+```
+
+Task for viewing face-down cards
+* Requires the following keys:
+	* [KEY_SUBJECT](SP#KEY_SUBJECT)
+
 ### move\_card\_to\_container
 
 ```gdscript

@@ -49,6 +49,14 @@ every tick, which causes glitches when the player moves the mouse too fast.
 
 Instead we populate according to signals,which are more immediate
 
+### is\_disabled
+
+```gdscript
+var is_disabled: bool
+```
+
+When set to false, prevents the player from disable interacting with the game.
+
 ## Method Descriptions
 
 ### determine\_global\_mouse\_pos
@@ -61,3 +69,19 @@ We're using this helper function, to allow our mouse-position relevant code
 to work during integration testing
 Returns either the adjusted global mouse position
 or a fake mouse position provided by integration testing
+
+### disable
+
+```gdscript
+func disable() -> void
+```
+
+Disables the mouse from interacting with the board
+
+### enable
+
+```gdscript
+func enable() -> void
+```
+
+Re-enables the mouse interacting with the board

@@ -61,6 +61,12 @@ label specified in this var, will be shrunk extra to compensate.
 This string is set inside the script extending this class
 according to the needs of their labels defined within.
 
+### original\_font\_sizes
+
+```gdscript
+var original_font_sizes: Dictionary
+```
+
 ### card\_owner
 
 ```gdscript

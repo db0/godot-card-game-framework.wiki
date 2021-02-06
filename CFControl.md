@@ -12,35 +12,6 @@ Add it to your autoloads with the name 'cfc'
 
 ## Property Descriptions
 
-### fancy\_movement
-
-```gdscript
-var fancy_movement: bool
-```
-
-Switch this off to disable fancy movement of cards during draw/discard
-
-### focus\_style
-
-```gdscript
-var focus_style: int
-```
-
-If true, then the game will use the card focusing method
-where it scales up the card itself.
-
-It will also mean you cannot focus on card on the table.
-
-### hand\_use\_oval\_shape
-
-```gdscript
-var hand_use_oval_shape: bool
-```
-
-If set to true, the hand will be presented in the form of an oval shape
-If set to false, the hand will be presented with all cards
-horizontally aligned
-
 ### ut
 
 ```gdscript
@@ -48,6 +19,26 @@ var ut: bool
 ```
 
 Unit Testing flag
+
+### game\_settings
+
+```gdscript
+var game_settings: Dictionary
+```
+
+This variable stores all custom settings for each game.
+It is initiated by looking for [CFConst#SETTINGS_FILENAME], but if it
+doesn't exist, defaults to the values specified in CFConst, if applicable.
+
+### game\_paused
+
+```gdscript
+var game_paused: bool
+```
+
+- **Setter**: `set_game_paused`
+
+If set to true, the player will be prevented from interacting with the game
 
 ### are\_all\_nodes\_mapped
 
@@ -215,6 +206,31 @@ func load_script_definitions() -> Dictionary
 ```
 
 Returns a Dictionary with the combined Script definitions of all set files
+
+### set\_game\_paused
+
+```gdscript
+func set_game_paused(value: bool) -> void
+```
+
+Setter for game_paused
+
+### set\_setting
+
+```gdscript
+func set_setting(setting_name: String, value) -> void
+```
+
+Whenever a setting is changed via this function, it also stores it
+permanently on-disk.
+
+### init\_settings\_from\_file
+
+```gdscript
+func init_settings_from_file() -> void
+```
+
+Initiates game_settings from the contents of CFConst.SETTINGS_FILENAME
 
 ### reset\_game
 

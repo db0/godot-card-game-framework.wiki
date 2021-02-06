@@ -139,3 +139,10 @@ Compares two strings based on a comparison type
 The comparison type is one of the following
 * "eq": Equal
 * "ne": Not Equal
+
+### get\_unique\_values <small>(static)</small>
+
+```gdscript
+func get_unique_values(property) -> Array
+```
+
