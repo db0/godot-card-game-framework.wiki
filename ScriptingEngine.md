@@ -55,12 +55,24 @@ var stored_integer: int
 
 Stores the inputed integer from the ask_integer task
 
+### trigger\_details
+
+```gdscript
+var trigger_details: Dictionary
+```
+
+### trigger\_card
+
+```gdscript
+var trigger_card: Card
+```
+
 ## Method Descriptions
 
 ### \_init
 
 ```gdscript
-func _init(card_owner: Card, scripts_queue: Array, check_costs: bool = false) -> void
+func _init(card_owner: Card, scripts_queue: Array, check_costs: bool = false, _trigger_card: Card = null, _trigger_details) -> void
 ```
 
 Simply initiates the [run_next_script()](#run_next_script) loop

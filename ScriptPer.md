@@ -14,7 +14,7 @@ that has been requested in a [ScripTask](#ScriptTask)
 ### \_init
 
 ```gdscript
-func _init(owner_card: Card, script: Dictionary, per_seek: String, trigger_card = null) -> var
+func _init(per_msg: perMessage) -> var
 ```
 
 prepares the properties needed by the task to function.
