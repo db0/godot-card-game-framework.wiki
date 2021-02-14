@@ -14,47 +14,6 @@ Tweak the values to match your game requirements.
 
 ## Enumerations
 
-### FocusStyle
-
-```gdscript
-const FocusStyle: Dictionary = {"BOTH":2,"SCALED":0,"VIEWPORT":1}
-```
-
-The focus style used by the engine
-* SCALED means that the cards simply scale up when moused over in the hand
-* VIEWPORT means that a larger version of the card appears when mousing over it
-* BOTH means SCALED + VIEWPORT
-
-### IndexShiftPriority
-
-```gdscript
-const IndexShiftPriority: Dictionary = {"HIGHER":1,"LOWER":0}
-```
-
-Options for displacing choosing which of the [CardContainer](CardContainer)s
-sharing the same anchor to displace more.
-* LOWER: The CardContainer with the lowest index will be displaced more
-* HIGHER: The CardContainer with the highest index will be displaced more
-Do not mix containers using both of these settings, unless the conflicting
-container's OverlapShiftDirection is set to "NONE"
-
-### OverlapShiftDirection
-
-```gdscript
-const OverlapShiftDirection: Dictionary = {"DOWN":2,"LEFT":3,"NONE":0,"RIGHT":4,"UP":1}
-```
-
-Options for displacing [CardContainer](CardContainer)s sharing the same anchor
-* NONE: This CardContainer will never be displaced from its position
-* UP: This CardContainer will be displaced upwards. Typically used when
-	this container is using one of the bottom anchors.
-* DOWN: This CardContainer will be displaced downwards.Typically used when
-	this container is using one of the top anchors.
-* LEFT: This CardContainer will be displaced leftwards. Typically used when
-	this container is using one of the right anchors.
-* RIGHT: This CardContainer will be displaced rightwards.Typically used when
-	this container is using one of the left anchors.
-
 ### ReturnCode
 
 ```gdscript
@@ -374,7 +333,7 @@ to allow the player to add a remove more of the same
 ### TARGETTING\_ARROW\_COLOUR
 
 ```gdscript
-const TARGETTING_ARROW_COLOUR: Color = "0,0.52,1.3,1.3"
+const TARGET_HOVER_COLOUR: Color = "0,0.52,1.3,1.3"
 ```
 
 The colour to use when hovering over a card with an targetting arrow
@@ -388,7 +347,7 @@ You can change the colour to something else if  you want however
 ### TARGET\_HOVER\_COLOUR
 
 ```gdscript
-const TARGETTING_ARROW_COLOUR: Color = "0,0.52,1.3,1.3"
+const TARGET_HOVER_COLOUR: Color = "0,0.52,1.3,1.3"
 ```
 
 The colour to use when hovering over a card with an targetting arrow

@@ -47,14 +47,14 @@ var script_definition: Dictionary
 
 Storage for all details of the task definition
 
-### has\_init\_completed
+### is\_primed
 
 ```gdscript
-var has_init_completed: bool
+var is_primed: bool
 ```
 
 Used by the ScriptingEngine to know if the task
-has finished processing targetting
+has finished processing targetting and optional confirmations
 
 ### is\_valid
 
@@ -113,5 +113,5 @@ func count_per(per_seek: String, script_owner: Card, per_definitions: Dictionary
 
 ## Signals
 
-- signal completed_init(): Sent when the _init() method has completed
+- signal primed(): Sent when the _init() method has completed
 warning-ignore:unused_signal

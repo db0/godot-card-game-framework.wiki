@@ -37,12 +37,40 @@ Only relevant for optional tasks (see [SP](SP).KEY_IS_OPTIONAL)
 var is_skipped: bool
 ```
 
+### is\_cost
+
+```gdscript
+var is_cost: bool
+```
+
+### is\_else
+
+```gdscript
+var is_else: bool
+```
+
 ## Method Descriptions
 
 ### \_init
 
 ```gdscript
-func _init(owner_card: Card, script: Dictionary, prev_subjects: Array, cost_dry_run: bool, sceng_stored_int, _trigger_card, trigger_details) -> var
+func _init(owner_card: Card, script: Dictionary, _trigger_card, trigger_details) -> void
 ```
 
 prepares the script_definition needed by the task to function.
+
+### prime
+
+```gdscript
+func prime(prev_subjects: Array, run_type: int, sceng_stored_int: int) -> var
+```
+
+### check\_confirm
+
+```gdscript
+func check_confirm() -> var
+```
+
+## Signals
+
+- signal confirm_completed(): 

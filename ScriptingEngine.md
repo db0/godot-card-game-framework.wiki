@@ -17,14 +17,11 @@ This class is loaded by each card invidually during execution.
 
 ## Property Descriptions
 
-### costs\_dry\_run
+### run\_type
 
 ```gdscript
-var costs_dry_run: bool
+var run_type: int
 ```
-
-This flag will be true if we're attempting to find if the card
-has costs that need to be paid, before the effects take place.
 
 ### can\_all\_costs\_be\_paid
 
@@ -55,16 +52,10 @@ var stored_integer: int
 
 Stores the inputed integer from the ask_integer task
 
-### trigger\_details
+### scripts\_queue
 
 ```gdscript
-var trigger_details: Dictionary
-```
-
-### trigger\_card
-
-```gdscript
-var trigger_card: Card
+var scripts_queue: Array
 ```
 
 ## Method Descriptions
@@ -72,15 +63,24 @@ var trigger_card: Card
 ### \_init
 
 ```gdscript
-func _init(card_owner: Card, scripts_queue: Array, check_costs: bool = false, _trigger_card: Card = null, _trigger_details) -> void
+func _init(state_scripts: Array, card_owner: Card, trigger_card: Card, trigger_details: Dictionary) -> void
 ```
 
 Simply initiates the [run_next_script()](#run_next_script) loop
 
-### run\_next\_script
+### costs\_dry\_run
 
 ```gdscript
-func run_next_script(card_owner: Card, scripts_queue: Array, prev_subjects: Array) -> var
+func costs_dry_run() -> bool
+```
+
+This flag will be true if we're attempting to find if the card
+has costs that need to be paid, before the effects take place.
+
+### execute
+
+```gdscript
+func execute(_run_type) -> var
 ```
 
 The main engine starts here.

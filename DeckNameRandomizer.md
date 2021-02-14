@@ -8,6 +8,12 @@
 
 ## Property Descriptions
 
+### adverbs
+
+```gdscript
+var adverbs
+```
+
 ### adjectives
 
 ```gdscript

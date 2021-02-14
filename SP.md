@@ -601,6 +601,18 @@ Currently the following tasks support being set as costs:
 * [move_card_to_container](ScriptingEngine#move_card_to_container)
 * [move_card_to_board](ScriptingEngine#move_card_to_board)
 
+### KEY\_IS\_ELSE
+
+```gdscript
+const KEY_IS_ELSE: String = "is_else"
+```
+
+Value Type: bool (Default = false).
+
+This key is used to mark a task to be executed only if the card costs
+cannot be paid. As such, they will never fire,unless the card also has
+an "is_cost" task.
+
 ### KEY\_IS\_OPTIONAL
 
 ```gdscript

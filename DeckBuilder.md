@@ -19,6 +19,17 @@ export var deck_name_randomizer = "[Object:null]"
 
 Contains a link to the random deck name generator reference
 
+### random\_adverb\_miss
+
+```gdscript
+export var random_adverb_miss: int = 10
+```
+
+Controls how often an random adverb will
+not appear in front of the adjective. The higher the number, the less likely
+to get an adverb
+Adverbs will not appear if adjectives did not.
+
 ### random\_adjective\_miss
 
 ```gdscript
@@ -26,7 +37,7 @@ export var random_adjective_miss: float = 1.1
 ```
 
 Controls how often an random adjective will
-not appear in front of the deck name. The higher the number, the less likely
+not appear in front of the noun. The higher the number, the less likely
 to get an adjective
 
 ### random\_append\_miss
