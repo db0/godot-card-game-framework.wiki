@@ -1378,7 +1378,8 @@ const VALUE_RETRIEVE_INTEGER: String = "retrieve_integer"
 
 This is a versatile value that can be inserted into any various keys
 when a task needs to use a previously inputed integer provided
-with a [ask_integer](ScriptingEngine#ask_integer) task.
+with a [ask_integer](ScriptingEngine#ask_integer) task
+or a [KEY_STORE_INTEGER](#KEY_STORE_INTEGER).
 When detected ,the task will retrieve the stored number and use it as specified
 
 The following keys support this value
