@@ -76,3 +76,4 @@ Returns the BoardPlacementGrid object with the specified name
 func get_final_placement_node(card: Card) -> Node
 ```
 
+warning-ignore:unused_argument

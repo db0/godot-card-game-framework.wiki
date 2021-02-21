@@ -46,3 +46,4 @@ You can pass a predefined subject, but it's optional.
 func custom_alterants(script: ScriptObject) -> int
 ```
 
+warning-ignore:unused_argument

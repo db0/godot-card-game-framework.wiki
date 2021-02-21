@@ -28,6 +28,12 @@ const NUMBERS_HIDDEN_ON_0: Array = []
 These are number carrying properties, which we want to hide their label
 when they're 0, to allow more space for other labels.
 
+### NUMBER\_WITH\_LABEL
+
+```gdscript
+const NUMBER_WITH_LABEL: Array = ["Cost","Power"]
+```
+
 ### PROPERTIES\_ARRAYS
 
 ```gdscript

@@ -30,4 +30,4 @@ func setup(_property: String, _value: String) -> void
 
 ## Signals
 
-- signal filter_toggled(): 
+- signal filter_toggled(): warning-ignore:unused_signal

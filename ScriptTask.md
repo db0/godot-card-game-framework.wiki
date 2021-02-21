@@ -71,6 +71,3 @@ func prime(prev_subjects: Array, run_type: int, sceng_stored_int: int) -> var
 func check_confirm() -> var
 ```
 
-## Signals
-
-- signal confirm_completed(): 
