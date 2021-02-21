@@ -856,9 +856,7 @@ Used when a script is using one of the following tasks:
 * [mod_tokens](ScriptingEngine#mod_tokens)
 * [mod_counters](ScriptingEngine#mod_tokens)
 
-and using a negative int for modification, or "remove_all".
-
-Stores the amount of things succesfully removed into an integer to
+Stores the modification difference into an integer to
 be used in later tasks.
 
 ### KEY\_SUBJECT
@@ -1380,6 +1378,7 @@ This is a versatile value that can be inserted into any various keys
 when a task needs to use a previously inputed integer provided
 with a [ask_integer](ScriptingEngine#ask_integer) task
 or a [KEY_STORE_INTEGER](#KEY_STORE_INTEGER).
+
 When detected ,the task will retrieve the stored number and use it as specified
 
 The following keys support this value
