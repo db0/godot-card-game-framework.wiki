@@ -206,6 +206,11 @@ Filter used for checking against the Card properties
 Each value is a dictionary where the  key is a card property, and the value
 is the desired property value to match on the filtered card.
 
+If the card property is numerical,
+then the value can be a string.
+In that case it is assumed that the string is a counter name
+against which to compare the property value
+
 ### FILTER\_SCENE\_PATH
 
 ```gdscript
@@ -295,7 +300,7 @@ const FILTER_TAGS: String = "filter_tags"
 Value Type: String or Array of Strings
 
 A number of keywords to try and match against [KEY_TAGS](#KEY_TAGS)
-passed by the script definition.
+passed by the script or signal definition.
 
 ### FILTER\_TASK
 
@@ -1055,14 +1060,26 @@ const KEY_TAGS: String = "tags"
 ```
 
 Value Type: Array of Strings
+All card manipulation Signals will send a list of tags
+marking the type of effect that triggered them.
 
-A number of keywords you can assign to your script, which details
-what function it is serving.
-These can be hooked one by the [AlterantEngine](AlterantEngine)
-to figure out if this script effects should be altered.
+By Default it's the tags sent is just ["Manual"]
+for manipulation via the core API methods.
+However when the manipulation is done via ScriptingEngine, the tags
+can be modified by the script defintion. The ScrptingEngine will always
+mark them as "Scripted" instead of "Manual" at the least.
 
-A script has to have all the tags a [KEY_ALTERANTS](#KEY_ALTERANTS) task
-is looking for, before it will be considered to be altered.
+With this key, you can specify a number of keywords
+you can assign to your script, which details what function it is serving.
+These can be hooked on by the [AlterantEngine](AlterantEngine)
+to figure out if this script effects should be altered or triggered.
+
+Tags specified with ScriptTasks will be injected along with list sent
+by the ScriptingEngine. So for example `"tags": ["PlayCost"]`
+will be sent as ["Scripted", "PlayCost"] by the ScriptingEngine.
+
+A signal or script has to have all the tags a
+[FILTER_TAGS](#FILTER_TAGS) task is looking for, in order to be considered.
 
 ### KEY\_TEMP\_MOD\_COUNTERS
 

@@ -16,24 +16,6 @@ If your card node type is not Area2D, make sure you change the extends type.
 
 ## Enumerations
 
-### CardState
-
-```gdscript
-const CardState: Dictionary = {"DRAGGED":5,"DROPPING_TO_BOARD":6,"FOCUSED_IN_HAND":1,"FOCUSED_IN_POPUP":12,"FOCUSED_ON_BOARD":8,"IN_HAND":0,"IN_PILE":9,"IN_POPUP":11,"MOVING_TO_CONTAINER":2,"ON_PLAY_BOARD":7,"PREVIEW":14,"PUSHED_ASIDE":4,"REORGANIZING":3,"VIEWED_IN_PILE":10,"VIEWPORT_FOCUS":13}
-```
-
-All the Card's Finite State Machine states
-
-This simply is a way to refer to the values with a human-readable name.
-
-See _process_card_state()
-
-### AttachmentOffset
-
-```gdscript
-const AttachmentOffset: Dictionary = {"BOTTOM":6,"BOTTOM_LEFT":5,"BOTTOM_RIGHT":7,"LEFT":4,"RIGHT":3,"TOP":1,"TOP_LEFT":0,"TOP_RIGHT":2}
-```
-
 ### BoardPlacement
 
 ```gdscript
@@ -47,6 +29,24 @@ Specifies where a card is allowed to drop on the board
 name on the board. They will use mandatory_grid_name to specify which grid.
 * ANY_GRID: Cards can only be manually dropped in BoardPlacementGrids
 * ANYWHERE: Cards can only be manually dropped anywhere on the board
+
+### AttachmentOffset
+
+```gdscript
+const AttachmentOffset: Dictionary = {"BOTTOM":6,"BOTTOM_LEFT":5,"BOTTOM_RIGHT":7,"LEFT":4,"RIGHT":3,"TOP":1,"TOP_LEFT":0,"TOP_RIGHT":2}
+```
+
+### CardState
+
+```gdscript
+const CardState: Dictionary = {"DRAGGED":5,"DROPPING_TO_BOARD":6,"FOCUSED_IN_HAND":1,"FOCUSED_IN_POPUP":12,"FOCUSED_ON_BOARD":8,"IN_HAND":0,"IN_PILE":9,"IN_POPUP":11,"MOVING_TO_CONTAINER":2,"ON_PLAY_BOARD":7,"PREVIEW":14,"PUSHED_ASIDE":4,"REORGANIZING":3,"VIEWED_IN_PILE":10,"VIEWPORT_FOCUS":13}
+```
+
+All the Card's Finite State Machine states
+
+This simply is a way to refer to the values with a human-readable name.
+
+See _process_card_state()
 
 ## Property Descriptions
 
@@ -369,16 +369,8 @@ card definition dictionary entry.
 ### modify\_property
 
 ```gdscript
-func modify_property(property: String, value, is_init = false, check: bool = false) -> int
+func modify_property(property: String, value, check: bool = false, tags: Array = "Manual") -> int
 ```
-
-Changes the property stored in the properties dictionary of this card
-and modified the card front labels so that they display the correct
-text
-
-If the property is a number, and the value is a string integer with the
-operator in front (e.g. "+4", "-1" etc), then instead of setting the property
-it will be instead modified by that amount.
 
 ### get\_property
 
@@ -393,7 +385,7 @@ and also checks for alterant scripts
 ### get\_property\_and\_alterants
 
 ```gdscript
-func get_property_and_alterants(property: String) -> var
+func get_property_and_alterants(property: String, use_global_temp_mods: bool = false) -> var
 ```
 
 Discovers the modified value of the specified property based
@@ -432,15 +424,8 @@ Getter for _is_attachment
 ### set\_is\_faceup
 
 ```gdscript
-func set_is_faceup(value: bool, instant: bool = false, check: bool = false) -> int
+func set_is_faceup(value: bool, instant: bool = false, check: bool = false, tags: Array = "Manual") -> int
 ```
-
-Setter for is_faceup
-
-Flips the card face-up/face-down
-
-* Returns CFConst.ReturnCode.CHANGED if the card actually changed rotation
-* Returns CFConst.ReturnCode.OK if the card was already in the correct rotation
 
 ### get\_is\_faceup
 
@@ -502,20 +487,8 @@ It's preferrable to set card_name instead.
 ### set\_card\_rotation
 
 ```gdscript
-func set_card_rotation(value: int, toggle: bool = false, start_tween: bool = true, check: bool = false) -> int
+func set_card_rotation(value: int, toggle: bool = false, start_tween: bool = true, check: bool = false, tags: Array = "Manual") -> int
 ```
-
-Setter for card_rotation.
-
-Rotates the card the specified number of degrees.
-
-If the caller specifies the degree the card already has,
-and they have enabled the toggle flag,
-then we just reset the card to 0 degrees.
-
-* Returns CFConst.ReturnCode.CHANGED if the card actually changed rotation.
-* Returns CFConst.ReturnCode.OK if the card was already in the correct rotation.
-* Returns CFConst.ReturnCode.FAILED if an invalid rotation was specified.
 
 ### get\_card\_rotation
 
@@ -536,7 +509,7 @@ Discovers if a grid placement slot is currently highlighted to be used
 ### move\_to
 
 ```gdscript
-func move_to(targetHost: Node, index: int = -1, board_position = null, scripted_move = false) -> var
+func move_to(targetHost: Node, index: int = -1, board_position = null, tags: Array = "Manual") -> var
 ```
 
 Arranges so that the card enters the chosen container.
@@ -582,10 +555,8 @@ Returns either "board", "hand", "pile" or "NONE".
 ### attach\_to\_host
 
 ```gdscript
-func attach_to_host(host: Card, is_following_previous_host = false) -> void
+func attach_to_host(host: Card, is_following_previous_host = false, tags: Array = "Manual") -> void
 ```
-
-Handles the card becoming an attachment for a specified host Card object
 
 ### get\_class
 
@@ -692,7 +663,7 @@ player will not be able to drag it out of the hand.
 ### common\_pre\_move\_scripts
 
 ```gdscript
-func common_pre_move_scripts(new_host: Node, old_host: Node, scripted_move: bool) -> Node
+func common_pre_move_scripts(new_host: Node, old_host: Node, move_tags: Array) -> Node
 ```
 
 This function can be overriden by any class extending Card, in order to provide
@@ -709,7 +680,7 @@ warning-ignore:unused_argument
 ### common\_post\_move\_scripts
 
 ```gdscript
-func common_post_move_scripts(new_host: Node, old_host: Node, scripted_move: bool) -> void
+func common_post_move_scripts(new_host: Node, old_host: Node, move_tags: Array) -> void
 ```
 
 This function can be overriden by any class extending Card, in order to provide

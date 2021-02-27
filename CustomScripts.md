@@ -23,7 +23,7 @@ var costs_dry_run: bool
 ### \_init
 
 ```gdscript
-func _init(dry_run_req) -> void
+func _init(_dry_run) -> void
 ```
 
 ### custom\_script

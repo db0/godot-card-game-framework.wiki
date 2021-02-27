@@ -14,6 +14,18 @@ Tweak the values to match your game requirements.
 
 ## Enumerations
 
+### ReturnCode
+
+```gdscript
+const ReturnCode: Dictionary = {"CHANGED":1,"FAILED":2,"OK":0}
+```
+
+The possible return codes a function can return
+
+* OK is returned when the function did not end up doing any changes
+* CHANGE is returned when the function modified the card properties in some way
+* FAILED is returned when the function failed to modify the card for some reason
+
 ### ShuffleStyle
 
 ```gdscript
@@ -29,18 +41,6 @@ Options for pile shuffle styles.
 * splash: Looks better on a moderate amount of cards (30+)
 * snap: For serious people with no time to waste.
 * overhand: Shuffles deck in 3 vertical raises. Best fit for massive amounts (60+)
-
-### ReturnCode
-
-```gdscript
-const ReturnCode: Dictionary = {"CHANGED":1,"FAILED":2,"OK":0}
-```
-
-The possible return codes a function can return
-
-* OK is returned when the function did not end up doing any changes
-* CHANGE is returned when the function modified the card properties in some way
-* FAILED is returned when the function failed to modify the card for some reason
 
 ## Constants Descriptions
 

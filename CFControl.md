@@ -160,6 +160,19 @@ To avoid this, after each alterant operation, we store the results in this
 dictionary, and use them for the next time. This scripts which read properties
 or counters to be placed even in _process() while there's alterants in play.
 
+### card\_temp\_property\_modifiers
+
+```gdscript
+var card_temp_property_modifiers
+```
+
+This is a copy of card.temp_property_modifiers
+We store it globally for games which want to have access to it,
+before subject cards are selected
+
+This dictionary is not used by default anywhere in the framework.
+A game need to explicitly make use of it.
+
 ## Method Descriptions
 
 ### map\_node

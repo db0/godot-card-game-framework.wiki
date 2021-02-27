@@ -102,7 +102,7 @@ It creates and initiates all the necessary counters required by this game.
 ### mod\_counter
 
 ```gdscript
-func mod_counter(counter_name: String, value: int, set_to_mod: bool = false, check: bool = false, requesting_card: Card = null) -> int
+func mod_counter(counter_name: String, value: int, set_to_mod: bool = false, check: bool = false, requesting_card: Card = null, tags: Array = "Manual") -> int
 ```
 
 Modifies the value of a counter. The counter has to have been specified
