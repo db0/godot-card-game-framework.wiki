@@ -52,6 +52,14 @@ func randf_range(from: float, to: float) -> float
 
 Mapping randf_range function
 
+### rand\_bool <small>(static)</small>
+
+```gdscript
+func rand_bool() -> bool
+```
+
+Returns a random boolean
+
 ### array\_join <small>(static)</small>
 
 ```gdscript
@@ -70,6 +78,21 @@ func list_files_in_directory(path: String, prepend_needed: String = "") -> Array
 Returns a an array of all files in a specific directory.
 If a prepend_needed String is passed, only returns files
 which start with that string.
+
+**NOTE:** This will not work for images when exported.
+use list_imported_in_directory() instead
+
+### list\_imported\_in\_directory <small>(static)</small>
+
+```gdscript
+func list_imported_in_directory(path: String) -> Array
+```
+
+Returns a an array of all images in a specific directory.
+
+Due to the way Godot exports work, we cannot look for image
+Files. Instead we have to explicitly look for their .import
+filenames, and grab the filename from there.
 
 ### confirm <small>(static)</small>
 

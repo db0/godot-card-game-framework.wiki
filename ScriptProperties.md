@@ -26,6 +26,16 @@ Filter used for checking against the amount of cards found with
 [FILTER_PER_BOARDSEEK](#FILTER_PER_BOARDSEEK) and needs to be placed within
 those dictionaries
 
+### FILTER\_CARD\_NAME
+
+```gdscript
+const FILTER_CARD_NAME: String = "filter_card_name"
+```
+
+Value Type: String
+
+Filter used for checking against [KEY_CARD_NAME](#KEY_CARD_NAME)
+
 ### FILTER\_COUNT
 
 ```gdscript
@@ -210,16 +220,6 @@ If the card property is numerical,
 then the value can be a string.
 In that case it is assumed that the string is a counter name
 against which to compare the property value
-
-### FILTER\_SCENE\_PATH
-
-```gdscript
-const FILTER_SCENE_PATH: String = "filter_scene_path"
-```
-
-Value Type: String
-
-Filter used for checking against [KEY_SCENE_PATH](#KEY_SCENE_PATH)
 
 ### FILTER\_SOURCE
 
@@ -451,6 +451,19 @@ It specfies the position of the board to place the subject or object of the task
 If used in combination with [KEY_SUBJECT_COUNT](#KEY_SUBJECT_COUNT)
 the task will attempt to place all subjects/objects in a way that they
 do not overlap.
+
+### KEY\_CARD\_NAME
+
+```gdscript
+const KEY_CARD_NAME: String = "card_name"
+```
+
+Value Type: String
+
+Used in conjunction with the following tasks
+* [spawn_card](ScriptingEngine#spawn_card)
+
+This is name of the card that will be added to the game.
 
 ### KEY\_COMPARISON
 
@@ -800,7 +813,6 @@ const KEY_SCENE_PATH: String = "scene_path"
 Value Type: String
 
 Used in conjunction with the following tasks
-* [spawn_card](ScriptingEngine#spawn_card)
 * [add_grid](ScriptingEngine#add_grid)
 
 This is the path to the scene we will add to the game.
