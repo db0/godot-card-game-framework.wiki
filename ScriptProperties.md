@@ -57,6 +57,8 @@ Value Type: String
 * [TRIGGER_V_COUNT_INCREASED](#TRIGGER_V_COUNT_INCREASED)
 * [TRIGGER_V_COUNT_DECREASED](#TRIGGER_V_COUNT_DECREASED)
 
+Filter used to check if the modification is positive or negative
+
 ### FILTER\_DEGREES
 
 ```gdscript
@@ -783,7 +785,8 @@ const KEY_PROPERTY_NAME: String = "property_name"
 
 Value Type: String
 
-This key is typically needed in combination with [KEY_PER_PROPERTY](#KEY_PER_PROPERTY)
+This key is typically needed in combination with
+[KEY_PER_PROPERTY](#KEY_PER_PROPERTY)
 to specify which property to base the per upon.
 When used this way, the property **has** to be a number.
 
@@ -1335,7 +1338,7 @@ const TRIGGER_V_COUNT_DECREASED: String = "decreased"
 ```
 
 Value is sent by trigger when new token count is lower than old token count.
-Compared against [FILTER_TOKEN_DIFFERENCE](#FILTER_TOKEN_DIFFERENCE)
+Compared against [FILTER_COUNT_DIFFERENCE](#FILTER_COUNT_DIFFERENCE)
 
 ### TRIGGER\_V\_COUNT\_INCREASED
 
@@ -1344,7 +1347,7 @@ const TRIGGER_V_COUNT_INCREASED: String = "increased"
 ```
 
 Value is sent by trigger when new token count is higher than old token count.
-Compared against [FILTER_TOKEN_DIFFERENCE](#FILTER_TOKEN_DIFFERENCE)
+Compared against [FILTER_COUNT_DIFFERENCE](#FILTER_COUNT_DIFFERENCE)
 
 ### VALUE\_PER
 

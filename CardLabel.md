@@ -20,6 +20,18 @@ var preview_card: Card
 var preview_popup: Node
 ```
 
+### focus\_panel
+
+```gdscript
+var focus_panel: Node
+```
+
+### illustration
+
+```gdscript
+var illustration: Node
+```
+
 ## Method Descriptions
 
 ### setup

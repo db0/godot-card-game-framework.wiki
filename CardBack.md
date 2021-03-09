@@ -73,3 +73,14 @@ with the one specific to its needs
 
 This is the generic function that will be called when the card back
 stops being visible to the player.
+
+### scale\_to
+
+```gdscript
+func scale_to(scale_multiplier: float) -> void
+```
+
+This is used to scale the card back when the card back is shown in the
+focus viewport.
+
+Override it according to the requirements of your card back

@@ -34,6 +34,8 @@ when they're 0, to allow more space for other labels.
 const NUMBER_WITH_LABEL: Array = ["Cost","Power"]
 ```
 
+The name of these properties will be prepended before their value to their label.
+
 ### PROPERTIES\_ARRAYS
 
 ```gdscript
@@ -67,3 +69,15 @@ const SCENE_PROPERTY: String = "Type"
 
 This property matches the name of the scene file (without the .tcsn file)
 which is used as a template For this card.
+
+### TYPES\_TO\_HIDE\_IN\_DECKBUILDER
+
+```gdscript
+const TYPES_TO_HIDE_IN_DECKBUILDER: Array = ["Token"]
+```
+
+The cards where their [SCENE_PROPERTY](#SCENE_PROPERTY) value is in this list
+will not be shown in the deckbuilder.
+
+This is useful to prevent a whole class of cards from being shown in the
+deckbuilder, without adding `_hide_in_deckbuilder` to each of them

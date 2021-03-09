@@ -220,7 +220,7 @@ Task from making the subject card an attachment to the owner card.
 ### modify\_properties
 
 ```gdscript
-func modify_properties(script: ScriptTask) -> int
+func modify_properties(script: ScriptTask) -> var
 ```
 
 Task for modifying a card's properties
