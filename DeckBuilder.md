@@ -114,7 +114,55 @@ game's design.
 Make sure that the values specified will never match normal values for that
 property.
 
+### info\_panel\_scene
+
+```gdscript
+export var info_panel_scene = "[Object:null]"
+```
+
+The custom scene which displays the card when its name is hovered.
+
+### deck\_card\_object\_scene
+
+```gdscript
+export var deck_card_object_scene = "[PackedScene:18294]"
+```
+
+We use this variable, so that the scene can be overriden with a custom one
+
+### list\_card\_object\_scene
+
+```gdscript
+export var list_card_object_scene = "[PackedScene:18288]"
+```
+
+We use this variable, so that the scene can be overriden with a custom one
+
+### deck\_summary\_scene
+
+```gdscript
+export var deck_summary_scene = "[PackedScene:18316]"
+```
+
+We use this variable, so that the scene can be overriden with a custom one
+
+### deck\_summaries
+
+```gdscript
+var deck_summaries
+```
+
+This var will hold a pointer to the deck summaries scene.
+
 ## Method Descriptions
+
+### prepate\_filter\_buttons
+
+```gdscript
+func prepate_filter_buttons() -> void
+```
+
+# Prepares the filter buttons based on the unique values in cards.
 
 ### populate\_available\_cards
 
@@ -138,6 +186,8 @@ Ensures that the card is put under its own category for readability
 ```gdscript
 func generate_random_deck_name() -> String
 ```
+
+Generates a random deck name using on the deck_name_randomizer
 
 ### generate\_value
 

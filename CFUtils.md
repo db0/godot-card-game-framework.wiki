@@ -166,6 +166,10 @@ The comparison type is one of the following
 ### get\_unique\_values <small>(static)</small>
 
 ```gdscript
-func get_unique_values(property) -> Array
+func get_unique_values(property: String) -> Array
 ```
 
+Calculates all unique values of one card property,
+among all card definitions
+
+Returns an array with all the unique values

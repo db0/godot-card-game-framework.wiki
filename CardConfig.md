@@ -19,6 +19,12 @@ front.
 
 ## Constants Descriptions
 
+### EXPLANATIONS
+
+```gdscript
+const EXPLANATIONS: Dictionary = {"Clarification A":"You can even provide longer clarification on card abilities","Keyword 1":"Keyword 1: You can specify explanations for keywords that might appear in the text","Tag 1":"Tag 1: You can add extra explanations for tags"}
+```
+
 ### NUMBERS\_HIDDEN\_ON\_0
 
 ```gdscript

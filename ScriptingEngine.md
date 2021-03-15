@@ -63,7 +63,7 @@ var scripts_queue: Array
 ### \_init
 
 ```gdscript
-func _init(state_scripts: Array, card_owner: Card, trigger_card: Card, trigger_details: Dictionary) -> void
+func _init(state_scripts: Array, owner, trigger_card: Card, trigger_details: Dictionary) -> void
 ```
 
 Simply initiates the [run_next_script()](#run_next_script) loop

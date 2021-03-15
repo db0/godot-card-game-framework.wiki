@@ -39,13 +39,13 @@ The total amount of alterations that this card's script will perform.
 ### \_init
 
 ```gdscript
-func _init(trigger_card: Card, alterant_card: Card, scripts_queue: Array, task_details: Dictionary) -> void
+func _init(trigger_card: Card, alterant_object, scripts_queue: Array, task_details: Dictionary) -> void
 ```
 
 ### calculate\_next\_alteration
 
 ```gdscript
-func calculate_next_alteration(trigger_card: Card, alterant_card: Card, scripts_queue: Array, task_details: Dictionary) -> var
+func calculate_next_alteration(trigger_card: Card, alterant_object, scripts_queue: Array, task_details: Dictionary) -> var
 ```
 
 ### calculate\_alteration

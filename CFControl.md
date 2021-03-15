@@ -173,6 +173,12 @@ before subject cards are selected
 This dictionary is not used by default anywhere in the framework.
 A game need to explicitly make use of it.
 
+### ov\_utils
+
+```gdscript
+var ov_utils
+```
+
 ## Method Descriptions
 
 ### map\_node

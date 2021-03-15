@@ -16,6 +16,18 @@ If your card node type is not Area2D, make sure you change the extends type.
 
 ## Enumerations
 
+### CardState
+
+```gdscript
+const CardState: Dictionary = {"DRAGGED":5,"DROPPING_TO_BOARD":6,"FOCUSED_IN_HAND":1,"FOCUSED_IN_POPUP":12,"FOCUSED_ON_BOARD":8,"IN_HAND":0,"IN_PILE":9,"IN_POPUP":11,"MOVING_TO_CONTAINER":2,"ON_PLAY_BOARD":7,"PREVIEW":14,"PUSHED_ASIDE":4,"REORGANIZING":3,"VIEWED_IN_PILE":10,"VIEWPORT_FOCUS":13}
+```
+
+All the Card's Finite State Machine states
+
+This simply is a way to refer to the values with a human-readable name.
+
+See _process_card_state()
+
 ### BoardPlacement
 
 ```gdscript
@@ -29,18 +41,6 @@ Specifies where a card is allowed to drop on the board
 name on the board. They will use mandatory_grid_name to specify which grid.
 * ANY_GRID: Cards can only be manually dropped in BoardPlacementGrids
 * ANYWHERE: Cards can only be manually dropped anywhere on the board
-
-### CardState
-
-```gdscript
-const CardState: Dictionary = {"DRAGGED":5,"DROPPING_TO_BOARD":6,"FOCUSED_IN_HAND":1,"FOCUSED_IN_POPUP":12,"FOCUSED_ON_BOARD":8,"IN_HAND":0,"IN_PILE":9,"IN_POPUP":11,"MOVING_TO_CONTAINER":2,"ON_PLAY_BOARD":7,"PREVIEW":14,"PUSHED_ASIDE":4,"REORGANIZING":3,"VIEWED_IN_PILE":10,"VIEWPORT_FOCUS":13}
-```
-
-All the Card's Finite State Machine states
-
-This simply is a way to refer to the values with a human-readable name.
-
-See _process_card_state()
 
 ### AttachmentOffset
 
@@ -131,10 +131,10 @@ Specifies where on the board the card may be placed
 export var mandatory_grid_name: String = ""
 ```
 
-### card\_name
+### canonical\_name
 
 ```gdscript
-export var card_name: String = ""
+var canonical_name: String
 ```
 
 - **Setter**: `set_card_name`
@@ -294,7 +294,7 @@ This avoids triggering the card_properties_modified signal.
 
 Each key is a ScriptingEngine reference, and each value is a dictionary
 With the following keys:
-* requesting_card: The card object which has requested this temp modifier
+* requesting_object: The object which has requested this temp modifier
 * modifer: A dictionary with all the modifications requested by this card
 	Each key is a (numerical) property name,
 	and value is the temp modifier requested for this property.
@@ -400,7 +400,7 @@ Returns a dictionary with the following keys:
 ### set\_card\_size
 
 ```gdscript
-func set_card_size(value: Vector2) -> void
+func set_card_size(value: Vector2, ignore_area = false) -> void
 ```
 
 Sets the card size and adjusts all nodes depending on it.
@@ -463,7 +463,7 @@ Getter for is_faceup
 func set_card_name(value: String) -> void
 ```
 
-Setter for card_name
+Setter for canonical_name
 Also changes the card label and the node name
 
 ### get\_card\_name
@@ -472,7 +472,7 @@ Also changes the card label and the node name
 func get_card_name() -> String
 ```
 
-Getter for card_name
+Getter for canonical_name
 
 ### set\_name
 
@@ -480,9 +480,9 @@ Getter for card_name
 func set_name(value: String) -> void
 ```
 
-Overwrites the built-in set name, so that it also sets card_name
+Overwrites the built-in set name, so that it also sets canonical_name
 
-It's preferrable to set card_name instead.
+It's preferrable to set canonical_name instead.
 
 ### set\_card\_rotation
 
@@ -528,10 +528,10 @@ among other card. If it's -1, card will be placed on the bottom of the pile
 func execute_scripts(trigger_card: Card, trigger: String = "manual", trigger_details: Dictionary, only_cost_check: bool = false)
 ```
 
-### retrieve\_card\_scripts
+### retrieve\_scripts
 
 ```gdscript
-func retrieve_card_scripts(trigger: String) -> Dictionary
+func retrieve_scripts(trigger: String) -> Dictionary
 ```
 
 Retrieves the card scripts either from those defined on the card

@@ -102,7 +102,7 @@ It creates and initiates all the necessary counters required by this game.
 ### mod\_counter
 
 ```gdscript
-func mod_counter(counter_name: String, value: int, set_to_mod: bool = false, check: bool = false, requesting_card: Card = null, tags: Array = "Manual") -> int
+func mod_counter(counter_name: String, value: int, set_to_mod: bool = false, check: bool = false, requesting_object = null, tags: Array = "Manual") -> int
 ```
 
 Modifies the value of a counter. The counter has to have been specified
@@ -121,7 +121,7 @@ requested. otherwise the value will be modified from the current value
 ### get\_counter
 
 ```gdscript
-func get_counter(counter_name: String, requesting_card: Card = null) -> int
+func get_counter(counter_name: String, requesting_object = null) -> int
 ```
 
 Returns the value of the specified counter.
@@ -130,7 +130,7 @@ Takes into account temp_count_modifiers and alterants
 ### get\_counter\_and\_alterants
 
 ```gdscript
-func get_counter_and_alterants(counter_name: String, requesting_card: Card = null) -> var
+func get_counter_and_alterants(counter_name: String, requesting_object = null) -> var
 ```
 
 ## Signals

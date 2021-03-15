@@ -18,6 +18,6 @@ This class needs to have no references to [ScriptingObject]
 ### get\_altered\_value <small>(static)</small>
 
 ```gdscript
-func get_altered_value(_owner_card, task_name: String, task_properties: Dictionary, value: int) -> var
+func get_altered_value(_owner, task_name: String, task_properties: Dictionary, value: int) -> var
 ```
 

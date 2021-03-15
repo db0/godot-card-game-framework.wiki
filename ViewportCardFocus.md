@@ -18,6 +18,12 @@ For displaying card information
 export var board_scene: PackedScene = "[Object:null]"
 ```
 
+### info\_panel\_scene
+
+```gdscript
+export var info_panel_scene: PackedScene = "[Object:null]"
+```
+
 ### card\_focus
 
 ```gdscript
@@ -28,12 +34,6 @@ var card_focus: Node
 
 ```gdscript
 var focus_info: Node
-```
-
-### illustration
-
-```gdscript
-var illustration: Node
 ```
 
 ## Method Descriptions

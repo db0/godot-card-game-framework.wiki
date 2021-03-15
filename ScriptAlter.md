@@ -33,6 +33,6 @@ Only relevant for optional tasks (see [SP](SP).KEY_IS_OPTIONAL)
 ### \_init
 
 ```gdscript
-func _init(alteration_script: Dictionary, trigger_card: Card, alterant_card: Card, task_details: Dictionary) -> var
+func _init(alteration_script: Dictionary, trigger_card: Card, alterant_object, task_details: Dictionary) -> var
 ```
 

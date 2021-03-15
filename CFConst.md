@@ -14,6 +14,18 @@ Tweak the values to match your game requirements.
 
 ## Enumerations
 
+### ReturnCode
+
+```gdscript
+const ReturnCode: Dictionary = {"CHANGED":1,"FAILED":2,"OK":0}
+```
+
+The possible return codes a function can return
+
+* OK is returned when the function did not end up doing any changes
+* CHANGE is returned when the function modified the card properties in some way
+* FAILED is returned when the function failed to modify the card for some reason
+
 ### ShuffleStyle
 
 ```gdscript
@@ -29,18 +41,6 @@ Options for pile shuffle styles.
 * splash: Looks better on a moderate amount of cards (30+)
 * snap: For serious people with no time to waste.
 * overhand: Shuffles deck in 3 vertical raises. Best fit for massive amounts (60+)
-
-### ReturnCode
-
-```gdscript
-const ReturnCode: Dictionary = {"CHANGED":1,"FAILED":2,"OK":0}
-```
-
-The possible return codes a function can return
-
-* OK is returned when the function did not end up doing any changes
-* CHANGE is returned when the function modified the card properties in some way
-* FAILED is returned when the function failed to modify the card for some reason
 
 ## Constants Descriptions
 
@@ -240,14 +240,6 @@ const PATH_CUSTOM: String = "res://src/custom/"
 The path where scenes and scripts customized for this specific game exist
 (e.g. board, card back etc)
 
-### PATH\_DECKBUILDER
-
-```gdscript
-const PATH_DECKBUILDER: String = "res://src/core/DeckBuilder/DeckBuilder.tscn"
-```
-
-The location of the deckbuilder scene used by this game.
-
 ### PATH\_MOUSE\_POINTER
 
 ```gdscript
@@ -257,6 +249,15 @@ const PATH_MOUSE_POINTER: String = "res://src/core/MousePointer.tscn"
 This specifies the path to the MousePointer. If you wish to extend
 The mouse pointer functionality with your own code,
 Point this to your own scene file with a scrip extending Mouse Pointer.
+
+### PATH\_OVERRIDABLE\_UTILS
+
+```gdscript
+const PATH_OVERRIDABLE_UTILS: String = "res://src/core/OverridableUtils.gd"
+```
+
+If you wish to extend the OVUtils, extend the class with your own
+script, then point to it with this const.
 
 ### PATH\_SCRIPTING\_ENGINE
 

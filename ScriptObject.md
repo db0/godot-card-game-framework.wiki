@@ -13,13 +13,13 @@ It is typically never instanced directly.
 
 ## Property Descriptions
 
-### owner\_card
+### owner
 
 ```gdscript
-var owner_card: Card
+var owner
 ```
 
-The card which owns this Task
+The object which owns this Task
 
 ### subjects
 
@@ -89,7 +89,7 @@ The card which triggered this script.
 ### \_init
 
 ```gdscript
-func _init(card: Card, script: Dictionary, _trigger_card = null) -> void
+func _init(_owner, script: Dictionary, _trigger_card = null) -> void
 ```
 
 prepares the properties needed by the script to function.

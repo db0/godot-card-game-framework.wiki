@@ -54,7 +54,7 @@ var is_else: bool
 ### \_init
 
 ```gdscript
-func _init(owner_card: Card, script: Dictionary, _trigger_card, trigger_details) -> void
+func _init(owner, script: Dictionary, _trigger_card, trigger_details) -> void
 ```
 
 prepares the script_definition needed by the task to function.
