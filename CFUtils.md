@@ -116,6 +116,18 @@ func sort_card_containers(c1, c2) -> bool
 
 Used with sort_custom to find the highest child index among multiple cards
 
+### sort\_by\_card\_field <small>(static)</small>
+
+```gdscript
+func sort_by_card_field(c1, c2) -> bool
+```
+
+Used with sort_custom sort cards according to properties or tokens
+Expects a list of dictionaries.
+Each dictionary has two keys
+* card: The card object
+* value: The value being compared.
+
 ### sort\_by\_shift\_priority <small>(static)</small>
 
 ```gdscript

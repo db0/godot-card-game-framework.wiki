@@ -105,6 +105,18 @@ Also sets appropriate defaults when then property has not beend defined.
 A default value can also be passed directly, which is useful when
 ScriptingEngine has been extended by custom tasks.
 
+### sort\_subjects
+
+```gdscript
+func sort_subjects(subject_list: Array) -> Array
+```
+
+Sorts the subjects list
+according to the directives in the following three keys
+* [KEY_SORT_BY](ScriptProperties#KEY_SORT_BY)
+* [KEY_SORT_NAME](ScriptProperties#KEY_SORT_NAME)
+* [KEY_SORT_DESCENDING](ScriptProperties#KEY_SORT_DESCENDING)
+
 ### count\_per <small>(static)</small>
 
 ```gdscript

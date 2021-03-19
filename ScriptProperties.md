@@ -194,6 +194,20 @@ Value Type: Dictionary
 Requires similar input as [KEY_PER_BOARDSEEK](#KEY_PER_BOARDSEEK)
 But also needs [FILTER_CARD_COUNT](#FILTER_CARD_COUNT) specified
 
+### FILTER\_PER\_COUNTER
+
+```gdscript
+const FILTER_PER_COUNTER: String = "filter_per_counter"
+```
+
+Value Type: Dictionary
+
+Executes the script, only if the specified counter has the requested value.
+
+Requires a [KEY_COUNTER_NAME](#KEY_COUNTER_NAME) and
+[FILTER_COUNT](#FILTER_OUNT) specified.
+Optionally also [KEY_COMPARISON](#KEY_COMPARISON)
+
 ### FILTER\_PER\_TUTOR
 
 ```gdscript
@@ -498,6 +512,18 @@ Value Type: String.
 
 Used with the [mod_counter](ScriptingEngine#mod_counter) task to specify
 Which counter to modify with this task
+
+### KEY\_COUNT\_UNIQUE
+
+```gdscript
+const KEY_COUNT_UNIQUE: String = "count_unique"
+```
+
+Value Type: bool.
+
+Used in combination with
+[KEY_PER_BOARDSEEK](#KEY_PER_BOARDSEEK) or [KEY_PER_TUTOR](#KEY_PER_TUTOR).
+It limits the count of items to only once per unique card.
 
 ### KEY\_DEGREES
 
@@ -845,6 +871,45 @@ Used when a script is using one of the following tasks:
 
 It specifies if we're modifying the existing amount
 or setting it to the exact one
+
+### KEY\_SORT\_BY
+
+```gdscript
+const KEY_SORT_BY: String = "sort_by"
+```
+
+Value Type: String.
+
+Holds the field type by which to sort the subjects.
+* node_index (default):  This is the order Godot engine
+   picked up the children nodes, which is their node index
+* property: Sort by the property specified in [KEY_SORT_BY](#KEY_SORT_BY)
+* token: Sort by the token specified in [KEY_SORT_BY](#KEY_SORT_BY)
+* random: Randomize the subjects
+
+### KEY\_SORT\_DESCENDING
+
+```gdscript
+const KEY_SORT_DESCENDING: String = "sort_descending"
+```
+
+Value Type: bool (default: false).
+
+If true, will invert the subject list sort order.
+
+### KEY\_SORT\_NAME
+
+```gdscript
+const KEY_SORT_NAME: String = "sort_name"
+```
+
+Value Type: String.
+
+When sort_by is not `node_index` or `random`,
+provides the name of the property or token to sort by.
+
+Note that if this left empty when sort by properties or tokens is requested,
+then no resorting will be done.
 
 ### KEY\_SRC\_CONTAINER
 
@@ -1399,6 +1464,25 @@ For a complex example:
 ```
 The above example can be tranlated to:
 *"Draw 1 card for each card with 0 power on the board"*
+
+When used in modify_properties, the VALUE_PER can be appended by a plus sign as well
+```
+{"manual":
+	{"board": [
+		{
+			"name": "modify_properties",
+			"set_properties": {"Power": "+per_counter"},
+			"subject": "self",
+			"per_counter": {"counter_name": "research"}
+		},
+	]}
+}
+```
+The above example can be tranlated to:
+*"Increase this card's power by the amount of research you have"*
+
+Note using a minus-sign '-' in place of a plus-sign will not work as expected.
+Use [KEY_IS_INVERTED](#KEY_IS_INVERTED) instead
 
 ### VALUE\_RETRIEVE\_INTEGER
 

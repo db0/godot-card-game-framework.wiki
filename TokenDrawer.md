@@ -75,6 +75,15 @@ func get_token(token_name: String) -> Token
 
 Returns the token node of the provided name or null if not found.
 
+### get\_token\_count
+
+```gdscript
+func get_token_count(token_name: String) -> int
+```
+
+Returns only the token count if it exists.
+Else it returns 0
+
 ### are\_hovered
 
 ```gdscript
