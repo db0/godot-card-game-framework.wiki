@@ -125,7 +125,7 @@ The custom scene which displays the card when its name is hovered.
 ### deck\_card\_object\_scene
 
 ```gdscript
-export var deck_card_object_scene = "[PackedScene:18296]"
+export var deck_card_object_scene = "[PackedScene:18303]"
 ```
 
 We use this variable, so that the scene can be overriden with a custom one
@@ -133,7 +133,7 @@ We use this variable, so that the scene can be overriden with a custom one
 ### list\_card\_object\_scene
 
 ```gdscript
-export var list_card_object_scene = "[PackedScene:18290]"
+export var list_card_object_scene = "[PackedScene:18297]"
 ```
 
 We use this variable, so that the scene can be overriden with a custom one
@@ -141,7 +141,7 @@ We use this variable, so that the scene can be overriden with a custom one
 ### deck\_summary\_scene
 
 ```gdscript
-export var deck_summary_scene = "[PackedScene:18318]"
+export var deck_summary_scene = "[PackedScene:18325]"
 ```
 
 We use this variable, so that the scene can be overriden with a custom one

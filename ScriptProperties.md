@@ -1414,6 +1414,71 @@ const TRIGGER_V_COUNT_INCREASED: String = "increased"
 Value is sent by trigger when new token count is higher than old token count.
 Compared against [FILTER_COUNT_DIFFERENCE](#FILTER_COUNT_DIFFERENCE)
 
+### VALUE\_COMPARE\_WITH\_OWNER
+
+```gdscript
+const VALUE_COMPARE_WITH_OWNER: String = "compare_with_owner"
+```
+
+This value can be inserted as the value in one of the following
+* [FILTER_PROPERTIES](#FILTER_PROPERTIES)
+* [FILTER_TOKENS](#FILTER_TOKENS)
+* [FILTER_DEGREES](#FILTER_DEGREES)
+* [FILTER_FACEUP](#FILTER_FACEUP)
+* [FILTER_PARENT](#FILTER_PARENT)
+
+When this is done, the value in this field, will br replaced with the value
+in the relevant field from the card owning the script
+
+This allows for comparison between the owner of the script and the potential
+subjects
+
+Example
+```
+{
+	"alterants": {
+		"board": [
+			{
+				"filter_task": "get_counter",
+				"filter_counter_name": "skill",
+				"alteration": "per_boardseek",
+				"filter_state_trigger": [
+					{
+						"filter_properties": {
+							"Type": "Shader"
+						},
+					}
+				],
+				"per_boardseek": {
+					"subject": "boardseek",
+					"subject_count": "all",
+					"filter_state_seek": [
+						{
+							"filter_properties": {
+								"Name": "compare_with_trigger"
+							}
+						}
+					]
+				}
+			},
+		],
+	},
+},
+```
+The example above translates to
+*"When installing a Shader, you have +1 skill for each
+other Shader with the same name you have installed"*
+
+### VALUE\_COMPARE\_WITH\_TRIGGER
+
+```gdscript
+const VALUE_COMPARE_WITH_TRIGGER: String = "compare_with_trigger"
+```
+
+Same as [VALUE_COMPARE_WITH_OWNER](#VALUE_COMPARE_WITH_OWNER)
+but compares against card that caused the script to trigger, rather than
+the owner of the script
+
 ### VALUE\_PER
 
 ```gdscript

@@ -117,6 +117,18 @@ according to the directives in the following three keys
 * [KEY_SORT_NAME](ScriptProperties#KEY_SORT_NAME)
 * [KEY_SORT_DESCENDING](ScriptProperties#KEY_SORT_DESCENDING)
 
+### parse\_replacements
+
+```gdscript
+func parse_replacements() -> void
+```
+
+Goes through the provided scripts and replaces certain keyword values
+with variables retireved from specified location.
+
+This allows us for example to filter cards sought based on the properties
+of the card running the script.
+
 ### count\_per <small>(static)</small>
 
 ```gdscript

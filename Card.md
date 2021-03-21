@@ -333,7 +333,7 @@ as well as methods to hide/show them, and connect them to this card.
 ### tokens
 
 ```gdscript
-var tokens
+var tokens: TokenDrawer
 ```
 
 The node which hosts all tokens belonging to this card
