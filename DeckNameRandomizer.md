@@ -6,6 +6,8 @@
 
 ## Description
 
+This class can be used to create random deck names
+
 ## Property Descriptions
 
 ### adverbs

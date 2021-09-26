@@ -79,14 +79,8 @@ ones needed for this card
 ### add\_info
 
 ```gdscript
-func add_info(id: String, text: String, info_scene: PackedScene = null) -> void
+func add_info(id: String, text: String, info_scene: PackedScene = null, requires_refresh: bool = false) -> void
 ```
-
-Adds a new info node. It requires an id for that node
-(Typically the relevant tag or keyword)
-
-If this ID has already been setup, it will just be made visible
-If not, It will instance the scene and set up its text.
 
 ### get\_visible\_details
 

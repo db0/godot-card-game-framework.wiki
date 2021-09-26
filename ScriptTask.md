@@ -14,10 +14,10 @@ the required objects in the game
 
 ## Property Descriptions
 
-### signal\_details
+### trigger\_details
 
 ```gdscript
-var signal_details: Dictionary
+var trigger_details: Dictionary
 ```
 
 Stores the details arg passed the signal to use for filtering
@@ -54,7 +54,7 @@ var is_else: bool
 ### \_init
 
 ```gdscript
-func _init(owner, script: Dictionary, _trigger_object, trigger_details) -> void
+func _init(owner, script: Dictionary, _trigger_object, _trigger_details) -> void
 ```
 
 prepares the script_definition needed by the task to function.

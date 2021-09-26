@@ -2,9 +2,11 @@
 
 # CardLabel
 
-**Extends:** [Label](../Label)
+**Extends:** [RichTextLabel](../RichTextLabel)
 
 ## Description
+
+A card title which includes a display of the card when hovered
 
 ## Property Descriptions
 

@@ -1,10 +1,12 @@
 <!-- Auto-generated from JSON by GDScript docs maker. Do not edit this document directly. -->
 
-# DBFilterButton
+# CVFilterButton
 
 **Extends:** [Button](../Button)
 
 ## Description
+
+A Card Viewer button which is hides/shows all cards which match its text
 
 ## Property Descriptions
 
@@ -30,4 +32,4 @@ func setup(_property: String, _value: String) -> void
 
 ## Signals
 
-- signal filter_toggled(): warning-ignore:unused_signal
+- signal right_pressed(): 

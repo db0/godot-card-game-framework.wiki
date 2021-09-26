@@ -384,6 +384,21 @@ any number of void tokens and exactly 1 bio token, 90 degrees
 }
 ```
 
+### KEY\_ABORT\_ON\_COST\_FAILURE
+
+```gdscript
+const KEY_ABORT_ON_COST_FAILURE: String = "abort_on_cost_failure"
+```
+
+Value Type: bool (Default = false).
+
+This key is used on a task marked with KEY_IS_COST
+It means that its cost effects will not evn be evaluated if previous costs
+have already failed.
+This is useful when there's more than 1 interactive cost,
+such as targeting or selection boxes
+To prevnent them from popping up even when previous costs have already failed.
+
 ### KEY\_ALTERANTS
 
 ```gdscript
@@ -742,6 +757,41 @@ Value Type: bool.
 Used when a script is using the modify_properties task.
 The value is supposed to be a dictionary of `"property name": value` entries
 
+### KEY\_MULTIPLIER
+
+```gdscript
+const KEY_MULTIPLIER: String = "multiplier"
+```
+
+Value Type: Float/Int
+
+Used to multiply per results.
+This allows us to craft scripts like
+"Gain 2 Health per card on the table" or "Gain 1 Health per two cards on the table"
+
+### KEY\_NEEDS\_SELECTION
+
+```gdscript
+const KEY_NEEDS_SELECTION: String = "needs_selection"
+```
+
+Value Type: Bool (default: False)
+
+If true, the script will popup a card selection window, among all the
+valid subjects detected for this script.
+
+### KEY\_NESTED\_TASKS
+
+```gdscript
+const KEY_NESTED_TASKS: String = "nested_tasks"
+```
+
+Value Type: Array
+
+Initiates a new instance of the scripting engine
+Which runs through the specified task list
+using its own cost calculations
+
 ### KEY\_OBJECT\_COUNT
 
 ```gdscript
@@ -865,6 +915,57 @@ Used in conjunction with the following tasks
 * [add_grid](ScriptingEngine#add_grid)
 
 This is the path to the scene we will add to the game.
+
+### KEY\_SELECTION\_COUNT
+
+```gdscript
+const KEY_SELECTION_COUNT: String = "selection_count"
+```
+
+Value Type: Int (default: 0)
+
+How many cards need to be selected from the selection window
+
+### KEY\_SELECTION\_IGNORE\_SELF
+
+```gdscript
+const KEY_SELECTION_IGNORE_SELF: String = "selection_ignore_self"
+```
+
+Value Type: Bool (default: False)
+
+Ignores the card executing the script from the selection window
+This is necessary in some instances where the selection encompases the
+scripting card, but this is unwanted. For example because the card
+is supposed to already be in a different pile but this will only
+technically happen as the last task.
+
+### KEY\_SELECTION\_OPTIONAL
+
+```gdscript
+const KEY_SELECTION_OPTIONAL: String = "selection_optional"
+```
+
+Value Type: Bool (default: False)
+
+Marks a selection window as optional. This means the player can opt to
+select none of the possible choices.
+In which case, the underlying task will be considered invalid
+and if it is a cost, it will also abort further execution.
+
+### KEY\_SELECTION\_TYPE
+
+```gdscript
+const KEY_SELECTION_TYPE: String = "selection_type"
+```
+
+Value Type: String (default: 'min')
+How to evaluate [SELECTION_COUNT](#SELECTION_COUNT)
+before the player is allowed to proceed
+
+* 'min': The minimum amount of cards that need to be selected
+* 'equal': The exact amount of cards that need to be selected
+* 'max': The maximum amount of cards that need to be selected
 
 ### KEY\_SET\_FACEUP
 
@@ -1597,7 +1698,8 @@ The following keys support this value
 func get_default(property: String)
 ```
 
-Returns the default value any script definition key should have
+For any script key defined in this reference,
+returns the default it should have
 
 ### filter\_trigger <small>(static)</small>
 
@@ -1649,7 +1751,7 @@ or the filter key was not defined. Otherwise returns false.
 func check_parent_filter(card, parent: Node) -> bool
 ```
 
-Returns true if the faceup state of the card matches the specified filter
+Returns true if the parent container of the card matches the specified filter
 or the filter key was not defined. Otherwise returns false.
 
 ### check\_validity <small>(static)</small>

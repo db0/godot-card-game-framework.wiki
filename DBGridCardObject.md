@@ -2,29 +2,9 @@
 
 # DBGridCardObject
 
-**Extends:** [CenterContainer](../CenterContainer)
+**Extends:** [CVGridCardObject](../CVGridCardObject) < [CenterContainer](../CenterContainer)
 
 ## Description
-
-## Property Descriptions
-
-### display\_card
-
-```gdscript
-var display_card: Card
-```
-
-### card\_list\_object
-
-```gdscript
-var card_list_object
-```
-
-### preview\_popup
-
-```gdscript
-var preview_popup: Node
-```
 
 ## Method Descriptions
 
@@ -32,11 +12,5 @@ var preview_popup: Node
 
 ```gdscript
 func on_gui_input(event) -> void
-```
-
-### setup
-
-```gdscript
-func setup(card_name) -> Card
 ```
 

@@ -145,6 +145,15 @@ func sort_by_shift_priority(c1, c2) -> bool
 Returns an array of CardContainers sorted reverse order of whichever
 has to be shifted first to resolve duplicate anchor placement
 
+### sort\_scriptables\_by\_name <small>(static)</small>
+
+```gdscript
+func sort_scriptables_by_name(c1, c2) -> bool
+```
+
+Sorts scriptable objects by their canonical names
+all noes in the list need to have a "canonical_name" property
+
 ### generate\_random\_seed <small>(static)</small>
 
 ```gdscript
@@ -193,3 +202,13 @@ Calculates all unique values of one card property,
 among all card definitions
 
 Returns an array with all the unique values
+
+### convert\_texture\_to\_image <small>(static)</small>
+
+```gdscript
+func convert_texture_to_image(texture, is_lossless = false) -> ImageTexture
+```
+
+Converts a resource path to a texture, or a StreamTexture object
+(which you get with `preload()`)
+into an ImageTexture you can assign to a node's texture property.

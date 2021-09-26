@@ -28,6 +28,12 @@ This simply is a way to refer to the values with a human-readable name.
 
 See _process_card_state()
 
+### AttachmentOffset
+
+```gdscript
+const AttachmentOffset: Dictionary = {"BOTTOM":6,"BOTTOM_LEFT":5,"BOTTOM_RIGHT":7,"LEFT":4,"RIGHT":3,"TOP":1,"TOP_LEFT":0,"TOP_RIGHT":2}
+```
+
 ### BoardPlacement
 
 ```gdscript
@@ -41,12 +47,6 @@ Specifies where a card is allowed to drop on the board
 name on the board. They will use mandatory_grid_name to specify which grid.
 * ANY_GRID: Cards can only be manually dropped in BoardPlacementGrids
 * ANYWHERE: Cards can only be manually dropped anywhere on the board
-
-### AttachmentOffset
-
-```gdscript
-const AttachmentOffset: Dictionary = {"BOTTOM":6,"BOTTOM_LEFT":5,"BOTTOM_RIGHT":7,"LEFT":4,"RIGHT":3,"TOP":1,"TOP_LEFT":0,"TOP_RIGHT":2}
-```
 
 ## Property Descriptions
 
@@ -149,7 +149,7 @@ export var card_front_design: PackedScene = "[Object:null]"
 ### targeting\_arrow\_scene
 
 ```gdscript
-export var targeting_arrow_scene = "[PackedScene:5521]"
+export var targeting_arrow_scene = "[PackedScene:5535]"
 ```
 
 We use this variable, so that the scene can be overriden with a custom one
@@ -485,7 +485,7 @@ Getter for is_faceup
 ### set\_card\_name
 
 ```gdscript
-func set_card_name(value: String) -> void
+func set_card_name(value: String, set_label: bool = true) -> void
 ```
 
 Setter for canonical_name

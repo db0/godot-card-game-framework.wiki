@@ -60,3 +60,4 @@ Hides the focus viewport when we're done looking at it
 func unfocus_all() -> void
 ```
 
+Tells the currently focused card to stop focusing.

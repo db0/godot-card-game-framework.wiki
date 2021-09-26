@@ -29,3 +29,9 @@ viewport focus or deckbuilder
 func get_subjects(_subject_request, _stored_integer: int = 0) -> Array
 ```
 
+### select\_card
+
+```gdscript
+func select_card(card_list: Array, selection_count: int, selection_type: String, selection_optional: bool, parent_node, card_select_scene)
+```
+

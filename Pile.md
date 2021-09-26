@@ -61,6 +61,12 @@ var view_button: Node
 
 Popup View button for Piles
 
+### view\_sorted\_button
+
+```gdscript
+var view_sorted_button: Node
+```
+
 ### pile\_name\_label
 
 ```gdscript
@@ -77,7 +83,21 @@ var card_count_label: Node
 
 The label node which shows the amount of cards in the pile.
 
+### pre\_sorted\_order
+
+```gdscript
+var pre_sorted_order: Array
+```
+
 ## Method Descriptions
+
+### populate\_popup
+
+```gdscript
+func populate_popup(sorted: bool = false) -> void
+```
+
+Populated the popup card viewer with the cards and displays them
 
 ### set\_pile\_name
 
@@ -128,6 +148,14 @@ func move_child(child_node, to_position) -> void
 
 Override the godot builtin move_child() method,
 to make sure the $Control node is always drawn on top of Card nodes
+
+### move\_card\_to\_top
+
+```gdscript
+func move_card_to_top(card: Card) -> void
+```
+
+The top position of a pile, is always the lowest
 
 ### get\_all\_cards
 

@@ -67,6 +67,12 @@ Determines the behaviour of cards over the hand limit
 
 ## Method Descriptions
 
+### prepare\_excess\_discard\_pile
+
+```gdscript
+func prepare_excess_discard_pile() -> void
+```
+
 ### get\_rightmost\_card
 
 ```gdscript
@@ -112,7 +118,7 @@ func get_final_placement_node(card: Card) -> Node
 ### re\_place
 
 ```gdscript
-func re_place() -> void
+func re_place() -> var
 ```
 
 Overrides the re_place() function of [CardContainer](CardContainer) in order

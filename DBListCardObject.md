@@ -2,7 +2,7 @@
 
 # DBListCardObject
 
-**Extends:** [HBoxContainer](../HBoxContainer)
+**Extends:** [CVListCardObject](../CVListCardObject) < [HBoxContainer](../HBoxContainer)
 
 ## Description
 
@@ -19,20 +19,6 @@ var deck_card_object: DBDeckCardObject
 
 A potential link to the card summary in the deck itself.
 If it is null, it will be created as soon as the card is added to the deck
-
-### grid\_card\_object
-
-```gdscript
-var grid_card_object: DBGridCardObject
-```
-
-### deckbuilder
-
-```gdscript
-var deckbuilder
-```
-
-A pointer back to the deckbuilder scene
 
 ### max\_allowed
 
@@ -51,22 +37,6 @@ var quantity: int
 - **Setter**: `set_quantity`
 
 The amount of this card selected to be added to the deck.
-
-### card\_properties
-
-```gdscript
-var card_properties: Dictionary
-```
-
-The properties of the card, used for filtering
-
-### card\_name
-
-```gdscript
-var card_name: String
-```
-
-The canonical card name of this card
 
 ### quantity\_property
 
@@ -91,20 +61,6 @@ Setter for quantity
 Will also set the correct button as pressed when the quantity is changed
 elsewhere.
 
-### setup
-
-```gdscript
-func setup(_card_name: String, count = 0) -> void
-```
-
-This is used to prepare the values of this object
-
-### setup\_grid\_card\_object
-
-```gdscript
-func setup_grid_card_object() -> void
-```
-
 ### setup\_max\_quantity
 
 ```gdscript
@@ -120,10 +76,3 @@ dedicated buttons, to quickly adjust their values
 
 If 6 or more cards of the same name are allowed in the deck, then we provide
 the users with +/- buttons and a freeform integer line editor.
-
-### set\_visibility
-
-```gdscript
-func set_visibility(value) -> void
-```
-

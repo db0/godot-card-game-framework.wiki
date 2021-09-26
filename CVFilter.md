@@ -1,12 +1,12 @@
 <!-- Auto-generated from JSON by GDScript docs maker. Do not edit this document directly. -->
 
-# DBFilter
+# CVFilter
 
 **Extends:** [Reference](../Reference)
 
 ## Description
 
-This class stores a filter for the Deckbuilder
+This class stores a filter for the Card Viewer
 and is responsible for doing comparisons of expressions
 
 ## Property Descriptions
@@ -75,7 +75,7 @@ Setter for operator var
 ### set\_expression
 
 ```gdscript
-func set_expression(value) -> void
+func set_expression(value: String) -> void
 ```
 
 Setter for expression var
@@ -83,7 +83,7 @@ Setter for expression var
 ### assess\_card\_object
 
 ```gdscript
-func assess_card_object(card_object: DBListCardObject) -> bool
+func assess_card_object(card_object: CVListCardObject) -> bool
 ```
 
 Compares the provided DBListCardObject against this filter

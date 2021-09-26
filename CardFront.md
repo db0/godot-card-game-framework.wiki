@@ -27,40 +27,6 @@ which set the dictionary to map to the necessary nodes
 
 See "res://src/custom/CGFCardFront.gd" for an example.
 
-### text\_expansion\_multiplier
-
-```gdscript
-var text_expansion_multiplier: Dictionary
-```
-
-This dictionary defines how much more a text field is allowed
-to expand their rect in order to fit its text before shrinking its font size.
-
-The defaults of 1 means the text will shrink until it all fits within
-the originally defined rect of the label.
-
-This is useful for things like card names, where it's preferable to expand
-The title rect, instead of reducing the name's font size too much.
-
-You have to be careful with this field, as allowing too much expansion will
-lead to cards with a lot of text, having it overflow their boundaries
-
-This dictionary is set inside the script extending this class
-according to the needs of the labels defined within.
-
-### compensation\_label
-
-```gdscript
-var compensation_label: String
-```
-
-If the card text is about to exceed the card's rect due to too much
-expansion of a label using text_expansion_multiplier, then the
-label specified in this var, will be shrunk extra to compensate.
-
-This string is set inside the script extending this class
-according to the needs of their labels defined within.
-
 ### original\_font\_sizes
 
 ```gdscript
@@ -99,6 +65,30 @@ var scaled_fonts: Dictionary
 
 Stores the amount each font has been scaled to. We use this as a sort of
 boolean in order to avoid scaling the font again and again during process.
+
+### bbcode\_texts
+
+```gdscript
+var bbcode_texts: Dictionary
+```
+
+### rich\_text\_font\_size\_variations
+
+```gdscript
+var rich_text_font_size_variations: Dictionary
+```
+
+### resizing\_labels
+
+```gdscript
+var resizing_labels: Array
+```
+
+### font\_thread
+
+```gdscript
+var font_thread: Thread
+```
 
 ### card\_owner
 
@@ -146,7 +136,7 @@ by classes extending this, to allow them to use their own methods
 ### scale\_to
 
 ```gdscript
-func scale_to(scale_multiplier: float) -> void
+func scale_to(scale_multiplier: float) -> var
 ```
 
 We use this as an alternative to scaling the card using the "scale" property.
@@ -157,3 +147,12 @@ For gameplay purposes (i.e. scaling while on the table etc),
 we keep using the .scale property, as that handles the Area2D size as well.
 
 Typically each game would override this function to fit its layout.
+
+### set\_rich\_label\_text
+
+```gdscript
+func set_rich_label_text(node: RichTextLabel, value: String, is_resize: bool = false)
+```
+
+Set a label node's bbcode text.
+As the string becomes longer, the font size becomes smaller

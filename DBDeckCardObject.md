@@ -33,7 +33,7 @@ The card name which is displayed in the summary
 ### setup
 
 ```gdscript
-func setup(_card_name: String, count: int) -> void
+func setup(_card_name: String, count: int) -> var
 ```
 
 This is used to prepare the values of this object

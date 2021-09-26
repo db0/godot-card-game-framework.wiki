@@ -55,6 +55,8 @@ Instead we populate according to signals,which are more immediate
 var is_disabled: bool
 ```
 
+- **Setter**: `set_disabled`
+
 When set to false, prevents the player from disable interacting with the game.
 
 ## Method Descriptions
@@ -90,5 +92,11 @@ Re-enables the mouse interacting with the board
 
 ```gdscript
 func forget_focus() -> void
+```
+
+### set\_disabled
+
+```gdscript
+func set_disabled(value) -> void
 ```
 

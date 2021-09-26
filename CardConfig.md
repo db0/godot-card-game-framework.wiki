@@ -17,7 +17,47 @@ The exception is properties starting with _underscore. This are considered
 Meta properties and the game will not attempt to display them on the card
 front.
 
+## Enumerations
+
+### REPLACEMENTS
+
+```gdscript
+const REPLACEMENTS: Dictionary = {}
+```
+
+Allows the Card object and Card Viewer to replace specific entries during display.
+For example, you can mark that a cost of 'U' is displayed as an empty string ('').
+or a value of 0 to be displayed as 'X'.
+This const is a series of nested constants.
+Each top key is a property name.
+Each second-level key is value to replace.
+The value is the replacement.
+Example
+```
+const REPLACEMENTS = {
+	"Cost": {
+		'U': '',
+		-1: 'X',
+	}
+}
+```
+
 ## Constants Descriptions
+
+### BOOL\_PROPERTY\_TO\_HIDE\_IN\_CARDVIEWER
+
+```gdscript
+const BOOL_PROPERTY_TO_HIDE_IN_CARDVIEWER: String = "_hide_in_deckbuilder"
+```
+
+If this property exists in a card and is set to true, the card will not be
+displayed in the cardviewer
+
+### CARD\_BBCODE
+
+```gdscript
+const CARD_BBCODE: Dictionary = {"damage":"[img={icon_size}]res://assets/icons/broadsword.png[/img]"}
+```
 
 ### EXPLANATIONS
 
@@ -76,10 +116,10 @@ const SCENE_PROPERTY: String = "Type"
 This property matches the name of the scene file (without the .tcsn file)
 which is used as a template For this card.
 
-### TYPES\_TO\_HIDE\_IN\_DECKBUILDER
+### TYPES\_TO\_HIDE\_IN\_CARDVIEWER
 
 ```gdscript
-const TYPES_TO_HIDE_IN_DECKBUILDER: Array = ["Token"]
+const TYPES_TO_HIDE_IN_CARDVIEWER: Array = ["Token"]
 ```
 
 The cards where their [SCENE_PROPERTY](#SCENE_PROPERTY) value is in this list

@@ -1,7 +1,0 @@
-rm *.md
-ln -s ../godot-card-gaming/src/custom/cards/sets/README.md ScriptDefinitions.md
-cd ../gdscript-docs-maker
-./generate_reference.bat ../godot-card-gaming -p ../godot-card-gaming.wiki -i
-cd ../godot-card-gaming.wiki
-#git commit -am updates
-#git push

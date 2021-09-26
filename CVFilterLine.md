@@ -1,13 +1,13 @@
 <!-- Auto-generated from JSON by GDScript docs maker. Do not edit this document directly. -->
 
-# DBFilterLine
+# CVFilterLine
 
 **Extends:** [LineEdit](../LineEdit)
 
 ## Description
 
 A special LineEdit which compiles the text written
-into distinct [DBFilter](DBFilter) objects
+into distinct [CVFilter](CVFilter) objects
 
 The filters use roughly the same syntax as
 [netrunnerdb](https://netrunnerdb.com/en/syntax)

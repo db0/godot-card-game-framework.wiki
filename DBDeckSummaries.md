@@ -6,6 +6,8 @@
 
 ## Description
 
+Shows details about the current deck as a whole
+
 ## Property Descriptions
 
 ### deck\_min\_label

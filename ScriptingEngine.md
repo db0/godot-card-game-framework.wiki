@@ -290,6 +290,21 @@ Task for executing scripts on subject cards.
 	* [KEY_EXEC_TEMP_MOD_COUNTERS](ScriptProperties#KEY_EXEC_TEMP_MOD_COUNTERS)
 	* [KEY_EXEC_TRIGGER](ScriptProperties#KEY_EXEC_TRIGGER)
 
+### nested\_script
+
+```gdscript
+func nested_script(script: ScriptTask) -> var
+```
+
+Task for executing nested tasks
+This task will execute internal non-cost cripts accordin to its own
+nested cost instructions.
+Therefore if you set this task as a cost,
+it will modify the board, even if other costs of this script
+could not be paid.
+You can use [SP.KEY_ABORT_ON_COST_FAILURE](SP#KEY_ABORT_ON_COST_FAILURE)
+to control this behaviour better
+
 ## Signals
 
 - signal tasks_completed(): Emitted when all tasks have been run succesfully
