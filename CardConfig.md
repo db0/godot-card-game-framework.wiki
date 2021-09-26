@@ -59,11 +59,19 @@ displayed in the cardviewer
 const CARD_BBCODE: Dictionary = {"damage":"[img={icon_size}]res://assets/icons/broadsword.png[/img]"}
 ```
 
+Defined bbcode which will replace the specified string in RichTextLabels
+For example, a key of 'damage' in this dictionary, will replace all instances
+of `{damage}` in card text with the provided bbcode value.
+
 ### EXPLANATIONS
 
 ```gdscript
 const EXPLANATIONS: Dictionary = {"Clarification A":"You can even provide longer clarification on card abilities","Keyword 1":"Keyword 1: You can specify explanations for keywords that might appear in the text","Tag 1":"Tag 1: You can add extra explanations for tags"}
 ```
+
+When these keys are detected in the the "Tag" or "_keyword" fields, they
+will add extra info panel with the specified information to the player.
+See `OVUtils.populate_info_panels()`
 
 ### NUMBERS\_HIDDEN\_ON\_0
 
