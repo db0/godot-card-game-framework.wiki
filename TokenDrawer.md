@@ -56,6 +56,13 @@ and it will appear only while the card is on the board.
 func mod_token(token_name: String, mod: int = 1, set_to_mod: bool = false, check: bool = false, tags: Array = "Manual") -> int
 ```
 
+Adds a token to the card
+
+If the token of that name doesn't exist, it creates it according to the config.
+
+If the amount of existing tokens of that type drops to 0 or lower,
+the token node is also removed.
+
 ### get\_all\_tokens
 
 ```gdscript

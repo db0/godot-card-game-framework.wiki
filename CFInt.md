@@ -19,7 +19,7 @@ to be able to upgrade the CGF.
 ### FocusStyle
 
 ```gdscript
-const FocusStyle: Dictionary = {"BOTH":2,"SCALED":0,"VIEWPORT":1}
+const FocusStyle: Dictionary = {"BOTH":2,"BOTH_INFO_PANELS_ONLY":3,"SCALED":0,"VIEWPORT":1}
 ```
 
 The focus style used by the engine

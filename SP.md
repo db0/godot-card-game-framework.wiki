@@ -34,3 +34,5 @@ then it will consider this trigger invalid for execution.
 func filter_trigger(card_scripts, trigger_card, owner_card, trigger_details) -> bool
 ```
 
+This call has been setup to call the original, and allow futher extension
+simply create new filter

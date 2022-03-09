@@ -28,6 +28,8 @@ Stores the unique id for this match. It is used to submit final results
 var thread: Thread
 ```
 
+Stores the unique id for this match. It is used to submit final results
+
 ## Method Descriptions
 
 ### \_init

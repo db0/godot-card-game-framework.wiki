@@ -29,6 +29,7 @@ var operator: String
 
 - **Setter**: `set_operator`
 
+The property of a card this filter is checking against
 an operator is either:
 * : – equals
 * ! – different from
@@ -43,6 +44,12 @@ var expression
 
 - **Setter**: `set_expression`
 
+The property of a card this filter is checking against
+an operator is either:
+* : – equals
+* ! – different from
+* < – less than
+* > – more than
 The expression can either be a integer, or a regex
 
 ### type
@@ -51,6 +58,13 @@ The expression can either be a integer, or a regex
 var type: String
 ```
 
+The property of a card this filter is checking against
+an operator is either:
+* : – equals
+* ! – different from
+* < – less than
+* > – more than
+The expression can either be a integer, or a regex
 The type of filter this is. It will only be an int, if the
 property being compared is a number
 

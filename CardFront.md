@@ -33,6 +33,13 @@ See "res://src/custom/CGFCardFront.gd" for an example.
 var original_font_sizes: Dictionary
 ```
 
+Maps the location of the card front labels so that they're findable even when
+The card front is customized for games of different needs
+Each card_front scene should have its own script extending this class
+which set the dictionary to map to the necessary nodes
+
+See "res://src/custom/CGFCardFront.gd" for an example.
+Simply points to the container which holds all the labels
 It stores the font sizes as required by the developer. We keep it stored
 In order to be able to compare against it during scale_to()
 
@@ -44,6 +51,17 @@ This should be set by the develop in the script extending this for the card fron
 var font_sizes: Dictionary
 ```
 
+Maps the location of the card front labels so that they're findable even when
+The card front is customized for games of different needs
+Each card_front scene should have its own script extending this class
+which set the dictionary to map to the necessary nodes
+
+See "res://src/custom/CGFCardFront.gd" for an example.
+Simply points to the container which holds all the labels
+It stores the font sizes as required by the developer. We keep it stored
+In order to be able to compare against it during scale_to()
+
+This should be set by the develop in the script extending this for the card front
 The font sizes as modified by the scale_to() method
 
 ### card\_label\_min\_sizes
@@ -52,6 +70,18 @@ The font sizes as modified by the scale_to() method
 var card_label_min_sizes: Dictionary
 ```
 
+Maps the location of the card front labels so that they're findable even when
+The card front is customized for games of different needs
+Each card_front scene should have its own script extending this class
+which set the dictionary to map to the necessary nodes
+
+See "res://src/custom/CGFCardFront.gd" for an example.
+Simply points to the container which holds all the labels
+It stores the font sizes as required by the developer. We keep it stored
+In order to be able to compare against it during scale_to()
+
+This should be set by the develop in the script extending this for the card front
+The font sizes as modified by the scale_to() method
 The minimum label sizes. This is used by set_label_text() to calculate
 how much to shrink a label to fit within its current rect.
 
@@ -63,6 +93,22 @@ This should be set by the develop in the script extending this for the card fron
 var scaled_fonts: Dictionary
 ```
 
+Maps the location of the card front labels so that they're findable even when
+The card front is customized for games of different needs
+Each card_front scene should have its own script extending this class
+which set the dictionary to map to the necessary nodes
+
+See "res://src/custom/CGFCardFront.gd" for an example.
+Simply points to the container which holds all the labels
+It stores the font sizes as required by the developer. We keep it stored
+In order to be able to compare against it during scale_to()
+
+This should be set by the develop in the script extending this for the card front
+The font sizes as modified by the scale_to() method
+The minimum label sizes. This is used by set_label_text() to calculate
+how much to shrink a label to fit within its current rect.
+
+This should be set by the develop in the script extending this for the card front
 Stores the amount each font has been scaled to. We use this as a sort of
 boolean in order to avoid scaling the font again and again during process.
 
@@ -71,6 +117,25 @@ boolean in order to avoid scaling the font again and again during process.
 ```gdscript
 var bbcode_texts: Dictionary
 ```
+
+Maps the location of the card front labels so that they're findable even when
+The card front is customized for games of different needs
+Each card_front scene should have its own script extending this class
+which set the dictionary to map to the necessary nodes
+
+See "res://src/custom/CGFCardFront.gd" for an example.
+Simply points to the container which holds all the labels
+It stores the font sizes as required by the developer. We keep it stored
+In order to be able to compare against it during scale_to()
+
+This should be set by the develop in the script extending this for the card front
+The font sizes as modified by the scale_to() method
+The minimum label sizes. This is used by set_label_text() to calculate
+how much to shrink a label to fit within its current rect.
+
+This should be set by the develop in the script extending this for the card front
+Stores the amount each font has been scaled to. We use this as a sort of
+boolean in order to avoid scaling the font again and again during process.
 
 ### rich\_text\_font\_size\_variations
 
@@ -103,9 +168,12 @@ Stores a reference to the Card that is hosting this node
 ### set\_label\_text
 
 ```gdscript
-func set_label_text(node: Label, value)
+func set_label_text(node: Label, value, scale: float = 1)
 ```
 
+# Thread must be disposed (or "joined"), for portability.
+func _exit_tree():
+	font_thread.wait_to_finish()
 Set a label node's text.
 As the string becomes longer, the font size becomes smaller
 
@@ -151,8 +219,15 @@ Typically each game would override this function to fit its layout.
 ### set\_rich\_label\_text
 
 ```gdscript
-func set_rich_label_text(node: RichTextLabel, value: String, is_resize: bool = false)
+func set_rich_label_text(node: RichTextLabel, value: String, is_resize: bool = false, scale: float = 1)
 ```
 
 Set a label node's bbcode text.
 As the string becomes longer, the font size becomes smaller
+
+### get\_cached\_font\_size
+
+```gdscript
+func get_cached_font_size(label: Control, text: String, scale: float)
+```
+

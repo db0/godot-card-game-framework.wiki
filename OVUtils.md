@@ -35,3 +35,11 @@ func get_subjects(_subject_request, _stored_integer: int = 0) -> Array
 func select_card(card_list: Array, selection_count: int, selection_type: String, selection_optional: bool, parent_node, card_select_scene)
 ```
 
+### filter\_card\_pool
+
+```gdscript
+func filter_card_pool(filters_list: Array, card_pool: Dictionary) -> Array
+```
+
+Goes through the card pool of the game and checks each card against the provided list of filters
+Then returns all card names matching the filters.

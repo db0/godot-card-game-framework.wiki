@@ -34,6 +34,8 @@ The pile's name. If this value is changed, it will change the
 export var shuffle_style = 0
 ```
 
+The pile's name. If this value is changed, it will change the
+`pile_name_label` text.
 The shuffle style chosen for this pile. See CFConst.ShuffleStyle documentation.
 
 ### faceup\_cards
@@ -42,6 +44,9 @@ The shuffle style chosen for this pile. See CFConst.ShuffleStyle documentation.
 export var faceup_cards: bool = false
 ```
 
+The pile's name. If this value is changed, it will change the
+`pile_name_label` text.
+The shuffle style chosen for this pile. See CFConst.ShuffleStyle documentation.
 If this is set to true, cards on this stack will be placed face-up.
 Otherwise they will be placed face-down.
 
@@ -67,6 +72,8 @@ Popup View button for Piles
 var view_sorted_button: Node
 ```
 
+Popup View button for Piles
+
 ### pile\_name\_label
 
 ```gdscript
@@ -81,6 +88,7 @@ The label node where the pile_name is written.
 var card_count_label: Node
 ```
 
+The label node where the pile_name is written.
 The label node which shows the amount of cards in the pile.
 
 ### pre\_sorted\_order
@@ -212,5 +220,4 @@ to also restack the cards
 
 ## Signals
 
-- signal shuffle_completed(): 
 - signal popup_closed(): 

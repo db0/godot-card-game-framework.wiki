@@ -44,6 +44,8 @@ This placement will be retained as the window is resized.
 export var overlap_shift_direction = 0
 ```
 
+Spefifies the anchor of the card on the screen layout
+This placement will be retained as the window is resized.
 In case of multiple CardContainers using the same anchor placement,
 specifies whether this container should displace itself to make space
 for the others, and how.
@@ -54,8 +56,36 @@ for the others, and how.
 export var index_shift_priority = 0
 ```
 
+Spefifies the anchor of the card on the screen layout
+This placement will be retained as the window is resized.
+In case of multiple CardContainers using the same anchor placement,
+specifies whether this container should displace itself to make space
+for the others, and how.
 In case of multiple CardContainers using the same anchor placement
 specifies which container should be displaced more.
+
+### card\_size
+
+```gdscript
+export var card_size: Vector2 = "(150, 240)"
+```
+
+Spefifies the anchor of the card on the screen layout
+This placement will be retained as the window is resized.
+In case of multiple CardContainers using the same anchor placement,
+specifies whether this container should displace itself to make space
+for the others, and how.
+In case of multiple CardContainers using the same anchor placement
+specifies which container should be displaced more.
+
+### show\_manipulation\_buttons
+
+```gdscript
+export var show_manipulation_buttons: bool = true
+```
+
+If set to false, no manipulation buttons will appear when hovering
+over this container.
 
 ### accumulated\_shift
 
@@ -63,6 +93,7 @@ specifies which container should be displaced more.
 var accumulated_shift: Vector2
 ```
 
+Used for debugging
 Stores how much this container has moved from its original anchor placement
 as a result of other containers sharing the same anchor placement
 
@@ -72,6 +103,9 @@ as a result of other containers sharing the same anchor placement
 var manipulation_buttons: Node
 ```
 
+Used for debugging
+Stores how much this container has moved from its original anchor placement
+as a result of other containers sharing the same anchor placement
 ManipulationButtons node
 
 ### manipulation\_buttons\_tween
@@ -80,6 +114,10 @@ ManipulationButtons node
 var manipulation_buttons_tween: Node
 ```
 
+Used for debugging
+Stores how much this container has moved from its original anchor placement
+as a result of other containers sharing the same anchor placement
+ManipulationButtons node
 ManipulationButtons tween node
 
 ### control
@@ -88,6 +126,11 @@ ManipulationButtons tween node
 var control: Node
 ```
 
+Used for debugging
+Stores how much this container has moved from its original anchor placement
+as a result of other containers sharing the same anchor placement
+ManipulationButtons node
+ManipulationButtons tween node
 Control node
 
 ### shuffle\_button
@@ -96,6 +139,12 @@ Control node
 var shuffle_button: Node
 ```
 
+Used for debugging
+Stores how much this container has moved from its original anchor placement
+as a result of other containers sharing the same anchor placement
+ManipulationButtons node
+ManipulationButtons tween node
+Control node
 Shuffle button
 
 ### highlight
@@ -104,6 +153,13 @@ Shuffle button
 var highlight: Node
 ```
 
+Used for debugging
+Stores how much this container has moved from its original anchor placement
+as a result of other containers sharing the same anchor placement
+ManipulationButtons node
+ManipulationButtons tween node
+Control node
+Shuffle button
 Container higlight
 
 ## Method Descriptions
@@ -181,6 +237,23 @@ func get_card_index(card: Card) -> int
 
 Returns an int of the index of the card object requested
 
+### has\_card
+
+```gdscript
+func has_card(card: Card) -> bool
+```
+
+Returns true if this card container has a Card object matching the specified one
+
+### has\_card\_name
+
+```gdscript
+func has_card_name(card_name: String) -> bool
+```
+
+Returns true is any card in this card container has a canonical_name
+that matches the provided argument.
+
 ### get\_random\_card
 
 ```gdscript
@@ -244,3 +317,7 @@ func re_place()
 
 Adjusts the placement of the node, according to the placement var
 So that it always stays in the same approximate location
+
+## Signals
+
+- signal shuffle_completed(): 

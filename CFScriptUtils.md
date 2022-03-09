@@ -21,3 +21,10 @@ This class needs to have no references to [ScriptingObject]
 func get_altered_value(_owner, task_name: String, task_properties: Dictionary, value: int) -> var
 ```
 
+Handles modifying the intensity of tasks based on altering scripts on cards
+
+Returns a Dictionary holding two keys
+* value_alteration: The total modification found from all alterants
+* alterants_details: A dictionary where each key is the Card object
+	of each alterant, and each value is the modification done by that
+	specific alterant.

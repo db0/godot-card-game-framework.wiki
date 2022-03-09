@@ -29,7 +29,7 @@ func _init(_dry_run) -> void
 ### custom\_script
 
 ```gdscript
-func custom_script(script: ScriptObject) -> void
+func custom_script(script: ScriptTask) -> void
 ```
 
 This fuction executes custom scripts
@@ -43,7 +43,7 @@ You can pass a predefined subject, but it's optional.
 ### custom\_alterants
 
 ```gdscript
-func custom_alterants(script: ScriptObject) -> int
+func custom_alterants(script: ScriptAlter) -> int
 ```
 
 warning-ignore:unused_argument

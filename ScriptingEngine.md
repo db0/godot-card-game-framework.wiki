@@ -40,6 +40,10 @@ requested state, or because something prevents it.
 var all_tasks_completed: bool
 ```
 
+This is set to true whenever we're doing a cost dry-run
+and any task marked "is_cost" will not be able to manipulate the
+game state as required, either because the board is already at the
+requested state, or because something prevents it.
 This is checked by the yield in [Card](Card) execute_scripts()
 to know when the cost dry-run has completed, so that it can
 check the state of `can_all_costs_be_paid`.
@@ -50,6 +54,13 @@ check the state of `can_all_costs_be_paid`.
 var stored_integer: int
 ```
 
+This is set to true whenever we're doing a cost dry-run
+and any task marked "is_cost" will not be able to manipulate the
+game state as required, either because the board is already at the
+requested state, or because something prevents it.
+This is checked by the yield in [Card](Card) execute_scripts()
+to know when the cost dry-run has completed, so that it can
+check the state of `can_all_costs_be_paid`.
 Stores the inputed integer from the ask_integer task
 
 ### scripts\_queue
@@ -57,6 +68,15 @@ Stores the inputed integer from the ask_integer task
 ```gdscript
 var scripts_queue: Array
 ```
+
+This is set to true whenever we're doing a cost dry-run
+and any task marked "is_cost" will not be able to manipulate the
+game state as required, either because the board is already at the
+requested state, or because something prevents it.
+This is checked by the yield in [Card](Card) execute_scripts()
+to know when the cost dry-run has completed, so that it can
+check the state of `can_all_costs_be_paid`.
+Stores the inputed integer from the ask_integer task
 
 ## Method Descriptions
 
@@ -187,6 +207,24 @@ Task from creating a new card instance on the board
 * Optionally uses the following keys:
 	* [KEY_OBJECT_COUNT](ScriptProperties#KEY_OBJECT_COUNT)
 
+### spawn\_card\_to\_container
+
+```gdscript
+func spawn_card_to_container(script: ScriptTask) -> var
+```
+
+Task from creating a new card instance in a CardContainer
+* Can be affected by [Alterants](ScriptProperties#KEY_ALTERANTS)
+* Requires the following keys:
+	* One of the following:
+		* [KEY_CARD_NAME](ScriptProperties#KEY_CARD_NAME): name of the Card as per card definitions
+		* [KEY_CARD_FILTERS](ScriptProperties#KEY_CARD_FILTERS): A dictionary to pass to CardFilter to filter possible cards from the card pool
+			if KEY_CARD_FILTERS is specified then the following key has to also be specified:
+			* if [KEY_SELECTION_CHOICES_AMOUNT](ScriptProperties#KEY_SELECTION_CHOICES_AMOUNT): How to select cards based on the specified filters
+	* [KEY_DEST_CONTAINER](ScriptProperties#KEY_DEST_CONTAINER): The container in which to place the created card
+* Optionally uses the following keys:
+	* [KEY_OBJECT_COUNT](ScriptProperties#KEY_OBJECT_COUNT)
+
 ### shuffle\_container
 
 ```gdscript
@@ -304,6 +342,15 @@ it will modify the board, even if other costs of this script
 could not be paid.
 You can use [SP.KEY_ABORT_ON_COST_FAILURE](SP#KEY_ABORT_ON_COST_FAILURE)
 to control this behaviour better
+
+### null\_script
+
+```gdscript
+func null_script(script: ScriptTask) -> int
+```
+
+Does nothing. Useful for selecting subjects to pass to further filters etc.
+warning-ignore:unused_argument
 
 ## Signals
 

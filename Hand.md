@@ -47,6 +47,9 @@ in excess_cards
 export var hand_size: int = 10
 ```
 
+Specify the name of the pile to discard excess cards
+When "Discard Drawn" or "Discard Oldest" is specified
+in excess_cards
 The maximum hand size. What happens if this is exceeded is determined
 by `excess_cards`
 
@@ -56,6 +59,11 @@ by `excess_cards`
 export var excess_cards = 0
 ```
 
+Specify the name of the pile to discard excess cards
+When "Discard Drawn" or "Discard Oldest" is specified
+in excess_cards
+The maximum hand size. What happens if this is exceeded is determined
+by `excess_cards`
 Determines the behaviour of cards over the hand limit
 * DISALLOWED: When hand is at limit, no more cards will be added to it
 * ALLOWED: More cards than the limit can be added to the hand. The developer

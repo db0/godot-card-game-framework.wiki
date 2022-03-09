@@ -14,7 +14,7 @@ then add as many instanced BoardPlacementSlots as you need this grid to hold
 
 Adjust its highlight colour and the amount of columns it should have as well
 
-The BoardPlacementSlots will adjust to CFConst.CARD_SIZE on runtime, but
+The BoardPlacementSlots will adjust to card_size on runtime, but
 If you want to visually see on the editor your result
 
 ## Property Descriptions
@@ -33,9 +33,36 @@ Set the highlight colour for all contained BoardPlacementSlot slots
 export var auto_extend: bool = false
 ```
 
+Set the highlight colour for all contained BoardPlacementSlot slots
 If set to true, the grid will automatically add more slots
 when find_available_slot() is used and there's no more available slots
 (only useful when using the ScriptingEngine)
+
+### card\_size
+
+```gdscript
+export var card_size: Vector2 = "(150, 240)"
+```
+
+Set the highlight colour for all contained BoardPlacementSlot slots
+If set to true, the grid will automatically add more slots
+when find_available_slot() is used and there's no more available slots
+(only useful when using the ScriptingEngine)
+Used to adjust the grid according to the card size that will be put into it.
+This size should match the
+
+### card\_play\_scale
+
+```gdscript
+export var card_play_scale: float = 0.8
+```
+
+Set the highlight colour for all contained BoardPlacementSlot slots
+If set to true, the grid will automatically add more slots
+when find_available_slot() is used and there's no more available slots
+(only useful when using the ScriptingEngine)
+Used to adjust the grid according to the card size that will be put into it.
+This size should match the
 
 ### name\_label
 

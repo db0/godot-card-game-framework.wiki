@@ -43,6 +43,8 @@ mouse cursor hovering over it.
 var overlaps: Array
 ```
 
+The card that is currently highlighted as a result of this
+mouse cursor hovering over it.
 The amount of cards the cursor is hovering. We're using our own
 Array instead of get_overlapping_areas() because those are updated
 every tick, which causes glitches when the player moves the mouse too fast.
@@ -57,6 +59,13 @@ var is_disabled: bool
 
 - **Setter**: `set_disabled`
 
+The card that is currently highlighted as a result of this
+mouse cursor hovering over it.
+The amount of cards the cursor is hovering. We're using our own
+Array instead of get_overlapping_areas() because those are updated
+every tick, which causes glitches when the player moves the mouse too fast.
+
+Instead we populate according to signals,which are more immediate
 When set to false, prevents the player from disable interacting with the game.
 
 ## Method Descriptions

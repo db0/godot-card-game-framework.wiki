@@ -24,6 +24,7 @@ The default embedded image size inside RichTextLabels
 export var default_property_width: int = 150
 ```
 
+The default embedded image size inside RichTextLabels
 The default width a card property should have in the card library
 Card Name is always set to take all leftover space
 
@@ -33,6 +34,9 @@ Card Name is always set to take all leftover space
 export var property_width_exceptions: Dictionary = {}
 ```
 
+The default embedded image size inside RichTextLabels
+The default width a card property should have in the card library
+Card Name is always set to take all leftover space
 Each key in this dict is a card property, and each value is how wide
 the property for this label should be. Useful to limit the size of
 properties which are just single integers

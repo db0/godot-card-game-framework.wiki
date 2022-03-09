@@ -80,7 +80,7 @@ provided separator
 ### list\_files\_in\_directory <small>(static)</small>
 
 ```gdscript
-func list_files_in_directory(path: String, prepend_needed: String = "") -> Array
+func list_files_in_directory(path: String, prepend_needed: String = "", full_path: bool = false) -> Array
 ```
 
 Returns a an array of all files in a specific directory.
@@ -107,6 +107,9 @@ filenames, and grab the filename from there.
 ```gdscript
 func confirm(script: Dictionary, card_name: String, task_name: String, type: String = "task") -> var
 ```
+
+Creates a ConfirmationDialog for the player to approve the
+Use of an optional script or task.
 
 ### sort\_index\_ascending <small>(static)</small>
 

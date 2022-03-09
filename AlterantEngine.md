@@ -32,6 +32,8 @@ to know execution has completed.
 var alteration: int
 ```
 
+This is checked by the yield in [get_altered_value](CFScriptUtils#get_altered_value)
+to know execution has completed.
 The total amount of alterations that this card's script will perform.
 
 ## Method Descriptions
@@ -42,11 +44,18 @@ The total amount of alterations that this card's script will perform.
 func _init(trigger_object: Card, alterant_object, scripts_queue: Array, task_details: Dictionary) -> void
 ```
 
+Sets the owner of this Scripting Engine
+
 ### calculate\_next\_alteration
 
 ```gdscript
 func calculate_next_alteration(trigger_object: Card, alterant_object, scripts_queue: Array, task_details: Dictionary) -> var
 ```
+
+The main engine starts here.
+It receives array with all the possible alterations to execute,
+then turns each array element into a [ScriptAlter](ScriptAlter) object which check
+against the relevant filters and per_ requests.
 
 ### calculate\_alteration
 

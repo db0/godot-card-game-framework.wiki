@@ -27,6 +27,7 @@ The object which owns this Task
 var subjects: Array
 ```
 
+The object which owns this Task
 The subjects is typically a `Card` object
 in the future might be other things
 
@@ -36,6 +37,9 @@ in the future might be other things
 var script_name: String
 ```
 
+The object which owns this Task
+The subjects is typically a `Card` object
+in the future might be other things
 The name of the method to call in the ScriptingEngine
 to implement this task
 
@@ -45,6 +49,11 @@ to implement this task
 var script_definition: Dictionary
 ```
 
+The object which owns this Task
+The subjects is typically a `Card` object
+in the future might be other things
+The name of the method to call in the ScriptingEngine
+to implement this task
 Storage for all details of the task definition
 
 ### is\_primed
@@ -53,6 +62,12 @@ Storage for all details of the task definition
 var is_primed: bool
 ```
 
+The object which owns this Task
+The subjects is typically a `Card` object
+in the future might be other things
+The name of the method to call in the ScriptingEngine
+to implement this task
+Storage for all details of the task definition
 Used by the ScriptingEngine to know if the task
 has finished processing targetting and optional confirmations
 
@@ -62,6 +77,14 @@ has finished processing targetting and optional confirmations
 var is_valid: bool
 ```
 
+The object which owns this Task
+The subjects is typically a `Card` object
+in the future might be other things
+The name of the method to call in the ScriptingEngine
+to implement this task
+Storage for all details of the task definition
+Used by the ScriptingEngine to know if the task
+has finished processing targetting and optional confirmations
 If true if this task is valid to run.
 A task is invalid to run if some filter does not match.
 
@@ -71,6 +94,16 @@ A task is invalid to run if some filter does not match.
 var requested_subjects: int
 ```
 
+The object which owns this Task
+The subjects is typically a `Card` object
+in the future might be other things
+The name of the method to call in the ScriptingEngine
+to implement this task
+Storage for all details of the task definition
+Used by the ScriptingEngine to know if the task
+has finished processing targetting and optional confirmations
+If true if this task is valid to run.
+A task is invalid to run if some filter does not match.
 The amount of subjects card the script requested to modify
 We use this to compare against costs during dry_runs
 
@@ -82,7 +115,44 @@ This is typically set during the _find_subjects() call
 var trigger_object: Node
 ```
 
+The object which owns this Task
+The subjects is typically a `Card` object
+in the future might be other things
+The name of the method to call in the ScriptingEngine
+to implement this task
+Storage for all details of the task definition
+Used by the ScriptingEngine to know if the task
+has finished processing targetting and optional confirmations
+If true if this task is valid to run.
+A task is invalid to run if some filter does not match.
+The amount of subjects card the script requested to modify
+We use this to compare against costs during dry_runs
+
+This is typically set during the _find_subjects() call
 The card which triggered this script.
+
+### prev\_subjects
+
+```gdscript
+var prev_subjects: Array
+```
+
+The object which owns this Task
+The subjects is typically a `Card` object
+in the future might be other things
+The name of the method to call in the ScriptingEngine
+to implement this task
+Storage for all details of the task definition
+Used by the ScriptingEngine to know if the task
+has finished processing targetting and optional confirmations
+If true if this task is valid to run.
+A task is invalid to run if some filter does not match.
+The amount of subjects card the script requested to modify
+We use this to compare against costs during dry_runs
+
+This is typically set during the _find_subjects() call
+The card which triggered this script.
+Stores the subjects discovered by the task previous to this one
 
 ## Method Descriptions
 
@@ -134,6 +204,10 @@ of the card running the script.
 ```gdscript
 func count_per(per_seek: String, script_owner: Card, per_definitions: Dictionary, _trigger_object = null) -> int
 ```
+
+Handles looking for intensifiers of a current effect via the board state
+
+Returns the amount of things the script is trying to count.
 
 ## Signals
 

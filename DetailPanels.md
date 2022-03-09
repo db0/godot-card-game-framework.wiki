@@ -38,6 +38,9 @@ var visible_details
 
 - **Getter**: `get_visible_details`
 
+This dictionary holds all detail scenes added to the list
+Each entry is an id for the detail (typically its tag or keyword)
+and the values are a pointer to the node.
 Returns how many details are currently visible for this card
 
 ## Method Descriptions
@@ -81,6 +84,12 @@ ones needed for this card
 ```gdscript
 func add_info(id: String, text: String, info_scene: PackedScene = null, requires_refresh: bool = false) -> void
 ```
+
+Adds a new info node. It requires an id for that node
+(Typically the relevant tag or keyword)
+
+If this ID has already been setup, it will just be made visible
+If not, It will instance the scene and set up its text.
 
 ### get\_visible\_details
 

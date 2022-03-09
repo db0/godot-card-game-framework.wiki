@@ -30,16 +30,16 @@ name on the board. They will use mandatory_grid_name to specify which grid.
 * ANY_GRID: Cards can only be manually dropped in BoardPlacementGrids
 * ANYWHERE: Cards can only be manually dropped anywhere on the board
 
-### AttachmentOffset
+### AttachmentMode
 
 ```gdscript
-const AttachmentOffset: Dictionary = {"BOTTOM":6,"BOTTOM_LEFT":5,"BOTTOM_RIGHT":7,"LEFT":4,"RIGHT":3,"TOP":1,"TOP_LEFT":0,"TOP_RIGHT":2}
+const AttachmentMode: Dictionary = {"ATTACH_BEHIND":1,"ATTACH_IN_FRONT":2,"DO_NOT_ATTACH":0}
 ```
 
 ### CardState
 
 ```gdscript
-const CardState: Dictionary = {"DECKBUILDER_GRID":15,"DRAGGED":5,"DROPPING_TO_BOARD":6,"FOCUSED_IN_HAND":1,"FOCUSED_IN_POPUP":12,"FOCUSED_ON_BOARD":8,"IN_HAND":0,"IN_PILE":9,"IN_POPUP":11,"MOVING_TO_CONTAINER":2,"ON_PLAY_BOARD":7,"PREVIEW":14,"PUSHED_ASIDE":4,"REORGANIZING":3,"VIEWED_IN_PILE":10,"VIEWPORT_FOCUS":13}
+const CardState: Dictionary = {"DECKBUILDER_GRID":15,"DRAGGED":5,"DROPPING_TO_BOARD":6,"FOCUSED_IN_HAND":1,"FOCUSED_IN_POPUP":12,"FOCUSED_ON_BOARD":8,"IN_HAND":0,"IN_PILE":9,"IN_POPUP":11,"MOVING_TO_CONTAINER":2,"MOVING_TO_SPAWN_DESTINATION":16,"ON_PLAY_BOARD":7,"PREVIEW":14,"PUSHED_ASIDE":4,"REORGANIZING":3,"VIEWED_IN_PILE":10,"VIEWPORT_FOCUS":13}
 ```
 
 All the Card's Finite State Machine states
@@ -47,6 +47,12 @@ All the Card's Finite State Machine states
 This simply is a way to refer to the values with a human-readable name.
 
 See _process_card_state()
+
+### AttachmentOffset
+
+```gdscript
+const AttachmentOffset: Dictionary = {"BOTTOM":6,"BOTTOM_LEFT":5,"BOTTOM_RIGHT":7,"LEFT":4,"RIGHT":3,"TOP":1,"TOP_LEFT":0,"TOP_RIGHT":2}
+```
 
 ## Property Descriptions
 
@@ -65,6 +71,8 @@ according to the card definintion.
 export var scripts: Dictionary = {}
 ```
 
+The properties dictionary will be filled in by the setup() code
+according to the card definintion.
 We export this variable to the editor to allow us to add scripts to each card
 object directly instead of only via code.
 
@@ -73,15 +81,21 @@ found in `CardScriptDefinitions.gd`
 
 See `CardScriptDefinitions.gd` for the proper format of a scripts dictionary
 
-### is\_attachment
+### attachment\_mode
 
 ```gdscript
-export var is_attachment: bool = false
+export var attachment_mode = 0
 ```
 
-- **Setter**: `set_is_attachment`
-- **Getter**: `get_is_attachment`
+The properties dictionary will be filled in by the setup() code
+according to the card definintion.
+We export this variable to the editor to allow us to add scripts to each card
+object directly instead of only via code.
 
+If this variable is set, it takes precedence over scripts
+found in `CardScriptDefinitions.gd`
+
+See `CardScriptDefinitions.gd` for the proper format of a scripts dictionary
 If true, the card can be attached to other cards and will follow
 their host around the table. The card will always return to its host
 when dragged away
@@ -92,6 +106,18 @@ when dragged away
 export var attachment_offset = 1
 ```
 
+The properties dictionary will be filled in by the setup() code
+according to the card definintion.
+We export this variable to the editor to allow us to add scripts to each card
+object directly instead of only via code.
+
+If this variable is set, it takes precedence over scripts
+found in `CardScriptDefinitions.gd`
+
+See `CardScriptDefinitions.gd` for the proper format of a scripts dictionary
+If true, the card can be attached to other cards and will follow
+their host around the table. The card will always return to its host
+when dragged away
 If true, staggers the attachment so the side is also visible
 
 ### is\_viewed
@@ -103,6 +129,19 @@ export var is_viewed: bool = false
 - **Setter**: `set_is_viewed`
 - **Getter**: `get_is_viewed`
 
+The properties dictionary will be filled in by the setup() code
+according to the card definintion.
+We export this variable to the editor to allow us to add scripts to each card
+object directly instead of only via code.
+
+If this variable is set, it takes precedence over scripts
+found in `CardScriptDefinitions.gd`
+
+See `CardScriptDefinitions.gd` for the proper format of a scripts dictionary
+If true, the card can be attached to other cards and will follow
+their host around the table. The card will always return to its host
+when dragged away
+If true, staggers the attachment so the side is also visible
 If true, the card front will be displayed when mouse hovers over the card
 while it's face-down
 
@@ -115,6 +154,21 @@ export var card_rotation: int = 0
 - **Setter**: `set_card_rotation`
 - **Getter**: `get_card_rotation`
 
+The properties dictionary will be filled in by the setup() code
+according to the card definintion.
+We export this variable to the editor to allow us to add scripts to each card
+object directly instead of only via code.
+
+If this variable is set, it takes precedence over scripts
+found in `CardScriptDefinitions.gd`
+
+See `CardScriptDefinitions.gd` for the proper format of a scripts dictionary
+If true, the card can be attached to other cards and will follow
+their host around the table. The card will always return to its host
+when dragged away
+If true, staggers the attachment so the side is also visible
+If true, the card front will be displayed when mouse hovers over the card
+while it's face-down
 Specifies the card rotation in increments of 90 degrees
 
 ### board\_placement
@@ -146,10 +200,13 @@ It needs to be scene which uses a CardBack class script.
 export var card_front_design: PackedScene = "[Object:null]"
 ```
 
+Contains the scene which has the Card Back design to use for this card type
+It needs to be scene which uses a CardBack class script.
+
 ### targeting\_arrow\_scene
 
 ```gdscript
-export var targeting_arrow_scene = "[PackedScene:5535]"
+export var targeting_arrow_scene = "[PackedScene:5568]"
 ```
 
 We use this variable, so that the scene can be overriden with a custom one
@@ -160,6 +217,7 @@ We use this variable, so that the scene can be overriden with a custom one
 export var disable_dropping_to_cardcontainers: bool = false
 ```
 
+We use this variable, so that the scene can be overriden with a custom one
 If true, the player will not be able to drop dragged cards back into
 CardContainers. The player will only be allowed to drop cards to the board
 or back into the container they picked them front
@@ -174,6 +232,14 @@ on top of the hand or pile areas.
 export var disable_dragging_from_hand: bool = false
 ```
 
+We use this variable, so that the scene can be overriden with a custom one
+If true, the player will not be able to drop dragged cards back into
+CardContainers. The player will only be allowed to drop cards to the board
+or back into the container they picked them front
+The game logic will have to provide another way to send cards to the various
+piles
+Be careful with this setting, as it will allow the player to drop cards
+on top of the hand or pile areas.
 If true, the player will not be able to drag cards out of the hand manually
 
 ### disable\_dragging\_from\_board
@@ -182,6 +248,15 @@ If true, the player will not be able to drag cards out of the hand manually
 export var disable_dragging_from_board: bool = false
 ```
 
+We use this variable, so that the scene can be overriden with a custom one
+If true, the player will not be able to drop dragged cards back into
+CardContainers. The player will only be allowed to drop cards to the board
+or back into the container they picked them front
+The game logic will have to provide another way to send cards to the various
+piles
+Be careful with this setting, as it will allow the player to drop cards
+on top of the hand or pile areas.
+If true, the player will not be able to drag cards out of the hand manually
 If true, the player will not be able to drag cards around the board manually
 
 ### disable\_dragging\_from\_pile
@@ -190,6 +265,16 @@ If true, the player will not be able to drag cards around the board manually
 export var disable_dragging_from_pile: bool = false
 ```
 
+We use this variable, so that the scene can be overriden with a custom one
+If true, the player will not be able to drop dragged cards back into
+CardContainers. The player will only be allowed to drop cards to the board
+or back into the container they picked them front
+The game logic will have to provide another way to send cards to the various
+piles
+Be careful with this setting, as it will allow the player to drop cards
+on top of the hand or pile areas.
+If true, the player will not be able to drag cards out of the hand manually
+If true, the player will not be able to drag cards around the board manually
 If true, the player will not be able to drag cards out of piles
 (Either directly from top, or from popup window
 
@@ -199,6 +284,18 @@ If true, the player will not be able to drag cards out of piles
 export var hand_drag_starts_targeting: bool = false
 ```
 
+We use this variable, so that the scene can be overriden with a custom one
+If true, the player will not be able to drop dragged cards back into
+CardContainers. The player will only be allowed to drop cards to the board
+or back into the container they picked them front
+The game logic will have to provide another way to send cards to the various
+piles
+Be careful with this setting, as it will allow the player to drop cards
+on top of the hand or pile areas.
+If true, the player will not be able to drag cards out of the hand manually
+If true, the player will not be able to drag cards around the board manually
+If true, the player will not be able to drag cards out of piles
+(Either directly from top, or from popup window
 If true, and the player attempt to drag the card out of hand
 	then the card will be check on whether it has scripts
 	which are [targeting other cards](SP#KEY_SUBJECT_V_TARGET) and if so
@@ -210,6 +307,506 @@ decided not to, or couldn't, target anything.
 
 If not, it will act according to
 [disable_dragging_from_hand](../#disable-dragging-from-hand)(#disable_dragging_from_hand)
+
+### in\_hand\_tween\_duration
+
+```gdscript
+export var in_hand_tween_duration: float = 0.3
+```
+
+We use this variable, so that the scene can be overriden with a custom one
+If true, the player will not be able to drop dragged cards back into
+CardContainers. The player will only be allowed to drop cards to the board
+or back into the container they picked them front
+The game logic will have to provide another way to send cards to the various
+piles
+Be careful with this setting, as it will allow the player to drop cards
+on top of the hand or pile areas.
+If true, the player will not be able to drag cards out of the hand manually
+If true, the player will not be able to drag cards around the board manually
+If true, the player will not be able to drag cards out of piles
+(Either directly from top, or from popup window
+If true, and the player attempt to drag the card out of hand
+	then the card will be check on whether it has scripts
+	which are [targeting other cards](SP#KEY_SUBJECT_V_TARGET) and if so
+	will initiate them.
+
+Be aware that if the targeting task is not [is_cost](SP#KEY_IS_COST), then
+other costs and effects of the card will trigger, even if player
+decided not to, or couldn't, target anything.
+
+If not, it will act according to
+[disable_dragging_from_hand](../#disable-dragging-from-hand)(#disable_dragging_from_hand)
+The duration of the tweening animation when cards rotate in hand
+
+### reorganization\_tween\_duration
+
+```gdscript
+export var reorganization_tween_duration: float = 0.4
+```
+
+We use this variable, so that the scene can be overriden with a custom one
+If true, the player will not be able to drop dragged cards back into
+CardContainers. The player will only be allowed to drop cards to the board
+or back into the container they picked them front
+The game logic will have to provide another way to send cards to the various
+piles
+Be careful with this setting, as it will allow the player to drop cards
+on top of the hand or pile areas.
+If true, the player will not be able to drag cards out of the hand manually
+If true, the player will not be able to drag cards around the board manually
+If true, the player will not be able to drag cards out of piles
+(Either directly from top, or from popup window
+If true, and the player attempt to drag the card out of hand
+	then the card will be check on whether it has scripts
+	which are [targeting other cards](SP#KEY_SUBJECT_V_TARGET) and if so
+	will initiate them.
+
+Be aware that if the targeting task is not [is_cost](SP#KEY_IS_COST), then
+other costs and effects of the card will trigger, even if player
+decided not to, or couldn't, target anything.
+
+If not, it will act according to
+[disable_dragging_from_hand](../#disable-dragging-from-hand)(#disable_dragging_from_hand)
+The duration of the tweening animation when cards rotate in hand
+The duration of the tweening animation when reorganizing cards in hand
+
+### focus\_tween\_duration
+
+```gdscript
+export var focus_tween_duration: float = 0.3
+```
+
+We use this variable, so that the scene can be overriden with a custom one
+If true, the player will not be able to drop dragged cards back into
+CardContainers. The player will only be allowed to drop cards to the board
+or back into the container they picked them front
+The game logic will have to provide another way to send cards to the various
+piles
+Be careful with this setting, as it will allow the player to drop cards
+on top of the hand or pile areas.
+If true, the player will not be able to drag cards out of the hand manually
+If true, the player will not be able to drag cards around the board manually
+If true, the player will not be able to drag cards out of piles
+(Either directly from top, or from popup window
+If true, and the player attempt to drag the card out of hand
+	then the card will be check on whether it has scripts
+	which are [targeting other cards](SP#KEY_SUBJECT_V_TARGET) and if so
+	will initiate them.
+
+Be aware that if the targeting task is not [is_cost](SP#KEY_IS_COST), then
+other costs and effects of the card will trigger, even if player
+decided not to, or couldn't, target anything.
+
+If not, it will act according to
+[disable_dragging_from_hand](../#disable-dragging-from-hand)(#disable_dragging_from_hand)
+The duration of the tweening animation when cards rotate in hand
+The duration of the tweening animation when reorganizing cards in hand
+The duration of the tweening animation when focusing a card in hand
+
+### to\_container\_tween\_duration
+
+```gdscript
+export var to_container_tween_duration: float = 0.3
+```
+
+We use this variable, so that the scene can be overriden with a custom one
+If true, the player will not be able to drop dragged cards back into
+CardContainers. The player will only be allowed to drop cards to the board
+or back into the container they picked them front
+The game logic will have to provide another way to send cards to the various
+piles
+Be careful with this setting, as it will allow the player to drop cards
+on top of the hand or pile areas.
+If true, the player will not be able to drag cards out of the hand manually
+If true, the player will not be able to drag cards around the board manually
+If true, the player will not be able to drag cards out of piles
+(Either directly from top, or from popup window
+If true, and the player attempt to drag the card out of hand
+	then the card will be check on whether it has scripts
+	which are [targeting other cards](SP#KEY_SUBJECT_V_TARGET) and if so
+	will initiate them.
+
+Be aware that if the targeting task is not [is_cost](SP#KEY_IS_COST), then
+other costs and effects of the card will trigger, even if player
+decided not to, or couldn't, target anything.
+
+If not, it will act according to
+[disable_dragging_from_hand](../#disable-dragging-from-hand)(#disable_dragging_from_hand)
+The duration of the tweening animation when cards rotate in hand
+The duration of the tweening animation when reorganizing cards in hand
+The duration of the tweening animation when focusing a card in hand
+The duration of the tweening animation when moving a card between containers
+
+### pushed\_aside\_tween\_duration
+
+```gdscript
+export var pushed_aside_tween_duration: float = 0.3
+```
+
+We use this variable, so that the scene can be overriden with a custom one
+If true, the player will not be able to drop dragged cards back into
+CardContainers. The player will only be allowed to drop cards to the board
+or back into the container they picked them front
+The game logic will have to provide another way to send cards to the various
+piles
+Be careful with this setting, as it will allow the player to drop cards
+on top of the hand or pile areas.
+If true, the player will not be able to drag cards out of the hand manually
+If true, the player will not be able to drag cards around the board manually
+If true, the player will not be able to drag cards out of piles
+(Either directly from top, or from popup window
+If true, and the player attempt to drag the card out of hand
+	then the card will be check on whether it has scripts
+	which are [targeting other cards](SP#KEY_SUBJECT_V_TARGET) and if so
+	will initiate them.
+
+Be aware that if the targeting task is not [is_cost](SP#KEY_IS_COST), then
+other costs and effects of the card will trigger, even if player
+decided not to, or couldn't, target anything.
+
+If not, it will act according to
+[disable_dragging_from_hand](../#disable-dragging-from-hand)(#disable_dragging_from_hand)
+The duration of the tweening animation when cards rotate in hand
+The duration of the tweening animation when reorganizing cards in hand
+The duration of the tweening animation when focusing a card in hand
+The duration of the tweening animation when moving a card between containers
+The duration of the tweening animation when cards are pushed aside
+due to a neighbor being focused
+
+### to\_board\_tween\_duration
+
+```gdscript
+export var to_board_tween_duration: float = 0.25
+```
+
+We use this variable, so that the scene can be overriden with a custom one
+If true, the player will not be able to drop dragged cards back into
+CardContainers. The player will only be allowed to drop cards to the board
+or back into the container they picked them front
+The game logic will have to provide another way to send cards to the various
+piles
+Be careful with this setting, as it will allow the player to drop cards
+on top of the hand or pile areas.
+If true, the player will not be able to drag cards out of the hand manually
+If true, the player will not be able to drag cards around the board manually
+If true, the player will not be able to drag cards out of piles
+(Either directly from top, or from popup window
+If true, and the player attempt to drag the card out of hand
+	then the card will be check on whether it has scripts
+	which are [targeting other cards](SP#KEY_SUBJECT_V_TARGET) and if so
+	will initiate them.
+
+Be aware that if the targeting task is not [is_cost](SP#KEY_IS_COST), then
+other costs and effects of the card will trigger, even if player
+decided not to, or couldn't, target anything.
+
+If not, it will act according to
+[disable_dragging_from_hand](../#disable-dragging-from-hand)(#disable_dragging_from_hand)
+The duration of the tweening animation when cards rotate in hand
+The duration of the tweening animation when reorganizing cards in hand
+The duration of the tweening animation when focusing a card in hand
+The duration of the tweening animation when moving a card between containers
+The duration of the tweening animation when cards are pushed aside
+due to a neighbor being focused
+The duration of the tweening animation when cards are dropping to the board
+
+### on\_board\_tween\_duration
+
+```gdscript
+export var on_board_tween_duration: float = 0.3
+```
+
+We use this variable, so that the scene can be overriden with a custom one
+If true, the player will not be able to drop dragged cards back into
+CardContainers. The player will only be allowed to drop cards to the board
+or back into the container they picked them front
+The game logic will have to provide another way to send cards to the various
+piles
+Be careful with this setting, as it will allow the player to drop cards
+on top of the hand or pile areas.
+If true, the player will not be able to drag cards out of the hand manually
+If true, the player will not be able to drag cards around the board manually
+If true, the player will not be able to drag cards out of piles
+(Either directly from top, or from popup window
+If true, and the player attempt to drag the card out of hand
+	then the card will be check on whether it has scripts
+	which are [targeting other cards](SP#KEY_SUBJECT_V_TARGET) and if so
+	will initiate them.
+
+Be aware that if the targeting task is not [is_cost](SP#KEY_IS_COST), then
+other costs and effects of the card will trigger, even if player
+decided not to, or couldn't, target anything.
+
+If not, it will act according to
+[disable_dragging_from_hand](../#disable-dragging-from-hand)(#disable_dragging_from_hand)
+The duration of the tweening animation when cards rotate in hand
+The duration of the tweening animation when reorganizing cards in hand
+The duration of the tweening animation when focusing a card in hand
+The duration of the tweening animation when moving a card between containers
+The duration of the tweening animation when cards are pushed aside
+due to a neighbor being focused
+The duration of the tweening animation when cards are dropping to the board
+The duration of the tweening animation when cards are scaled in play area on the board
+
+### dragged\_tween\_duration
+
+```gdscript
+export var dragged_tween_duration: float = 0.2
+```
+
+We use this variable, so that the scene can be overriden with a custom one
+If true, the player will not be able to drop dragged cards back into
+CardContainers. The player will only be allowed to drop cards to the board
+or back into the container they picked them front
+The game logic will have to provide another way to send cards to the various
+piles
+Be careful with this setting, as it will allow the player to drop cards
+on top of the hand or pile areas.
+If true, the player will not be able to drag cards out of the hand manually
+If true, the player will not be able to drag cards around the board manually
+If true, the player will not be able to drag cards out of piles
+(Either directly from top, or from popup window
+If true, and the player attempt to drag the card out of hand
+	then the card will be check on whether it has scripts
+	which are [targeting other cards](SP#KEY_SUBJECT_V_TARGET) and if so
+	will initiate them.
+
+Be aware that if the targeting task is not [is_cost](SP#KEY_IS_COST), then
+other costs and effects of the card will trigger, even if player
+decided not to, or couldn't, target anything.
+
+If not, it will act according to
+[disable_dragging_from_hand](../#disable-dragging-from-hand)(#disable_dragging_from_hand)
+The duration of the tweening animation when cards rotate in hand
+The duration of the tweening animation when reorganizing cards in hand
+The duration of the tweening animation when focusing a card in hand
+The duration of the tweening animation when moving a card between containers
+The duration of the tweening animation when cards are pushed aside
+due to a neighbor being focused
+The duration of the tweening animation when cards are dropping to the board
+The duration of the tweening animation when cards are scaled in play area on the board
+The duration of the tweening animation when cards are scaled when being dragged
+
+### canonical\_size
+
+```gdscript
+export var canonical_size: Vector2 = "(150, 240)"
+```
+
+We use this variable, so that the scene can be overriden with a custom one
+If true, the player will not be able to drop dragged cards back into
+CardContainers. The player will only be allowed to drop cards to the board
+or back into the container they picked them front
+The game logic will have to provide another way to send cards to the various
+piles
+Be careful with this setting, as it will allow the player to drop cards
+on top of the hand or pile areas.
+If true, the player will not be able to drag cards out of the hand manually
+If true, the player will not be able to drag cards around the board manually
+If true, the player will not be able to drag cards out of piles
+(Either directly from top, or from popup window
+If true, and the player attempt to drag the card out of hand
+	then the card will be check on whether it has scripts
+	which are [targeting other cards](SP#KEY_SUBJECT_V_TARGET) and if so
+	will initiate them.
+
+Be aware that if the targeting task is not [is_cost](SP#KEY_IS_COST), then
+other costs and effects of the card will trigger, even if player
+decided not to, or couldn't, target anything.
+
+If not, it will act according to
+[disable_dragging_from_hand](../#disable-dragging-from-hand)(#disable_dragging_from_hand)
+The duration of the tweening animation when cards rotate in hand
+The duration of the tweening animation when reorganizing cards in hand
+The duration of the tweening animation when focusing a card in hand
+The duration of the tweening animation when moving a card between containers
+The duration of the tweening animation when cards are pushed aside
+due to a neighbor being focused
+The duration of the tweening animation when cards are dropping to the board
+The duration of the tweening animation when cards are scaled in play area on the board
+The duration of the tweening animation when cards are scaled when being dragged
+Stores the normal size of the card as it should appear on the hand.
+It should typically should be the same as card_size,
+but unlike card_size, it should not be adjusted in runtime
+
+### play\_area\_scale
+
+```gdscript
+export var play_area_scale: float = 0.8
+```
+
+We use this variable, so that the scene can be overriden with a custom one
+If true, the player will not be able to drop dragged cards back into
+CardContainers. The player will only be allowed to drop cards to the board
+or back into the container they picked them front
+The game logic will have to provide another way to send cards to the various
+piles
+Be careful with this setting, as it will allow the player to drop cards
+on top of the hand or pile areas.
+If true, the player will not be able to drag cards out of the hand manually
+If true, the player will not be able to drag cards around the board manually
+If true, the player will not be able to drag cards out of piles
+(Either directly from top, or from popup window
+If true, and the player attempt to drag the card out of hand
+	then the card will be check on whether it has scripts
+	which are [targeting other cards](SP#KEY_SUBJECT_V_TARGET) and if so
+	will initiate them.
+
+Be aware that if the targeting task is not [is_cost](SP#KEY_IS_COST), then
+other costs and effects of the card will trigger, even if player
+decided not to, or couldn't, target anything.
+
+If not, it will act according to
+[disable_dragging_from_hand](../#disable-dragging-from-hand)(#disable_dragging_from_hand)
+The duration of the tweening animation when cards rotate in hand
+The duration of the tweening animation when reorganizing cards in hand
+The duration of the tweening animation when focusing a card in hand
+The duration of the tweening animation when moving a card between containers
+The duration of the tweening animation when cards are pushed aside
+due to a neighbor being focused
+The duration of the tweening animation when cards are dropping to the board
+The duration of the tweening animation when cards are scaled in play area on the board
+The duration of the tweening animation when cards are scaled when being dragged
+Stores the normal size of the card as it should appear on the hand.
+It should typically should be the same as card_size,
+but unlike card_size, it should not be adjusted in runtime
+the size of the card when seen smaller (usually in a card-grid of selection window)
+
+### thumbnail\_scale
+
+```gdscript
+export var thumbnail_scale: float = 0.85
+```
+
+We use this variable, so that the scene can be overriden with a custom one
+If true, the player will not be able to drop dragged cards back into
+CardContainers. The player will only be allowed to drop cards to the board
+or back into the container they picked them front
+The game logic will have to provide another way to send cards to the various
+piles
+Be careful with this setting, as it will allow the player to drop cards
+on top of the hand or pile areas.
+If true, the player will not be able to drag cards out of the hand manually
+If true, the player will not be able to drag cards around the board manually
+If true, the player will not be able to drag cards out of piles
+(Either directly from top, or from popup window
+If true, and the player attempt to drag the card out of hand
+	then the card will be check on whether it has scripts
+	which are [targeting other cards](SP#KEY_SUBJECT_V_TARGET) and if so
+	will initiate them.
+
+Be aware that if the targeting task is not [is_cost](SP#KEY_IS_COST), then
+other costs and effects of the card will trigger, even if player
+decided not to, or couldn't, target anything.
+
+If not, it will act according to
+[disable_dragging_from_hand](../#disable-dragging-from-hand)(#disable_dragging_from_hand)
+The duration of the tweening animation when cards rotate in hand
+The duration of the tweening animation when reorganizing cards in hand
+The duration of the tweening animation when focusing a card in hand
+The duration of the tweening animation when moving a card between containers
+The duration of the tweening animation when cards are pushed aside
+due to a neighbor being focused
+The duration of the tweening animation when cards are dropping to the board
+The duration of the tweening animation when cards are scaled in play area on the board
+The duration of the tweening animation when cards are scaled when being dragged
+Stores the normal size of the card as it should appear on the hand.
+It should typically should be the same as card_size,
+but unlike card_size, it should not be adjusted in runtime
+the size of the card when seen smaller (usually in a card-grid of selection window)
+the size of the card when seen smaller (usually in a card-grid of selection window)
+
+### preview\_scale
+
+```gdscript
+export var preview_scale: float = 1.5
+```
+
+We use this variable, so that the scene can be overriden with a custom one
+If true, the player will not be able to drop dragged cards back into
+CardContainers. The player will only be allowed to drop cards to the board
+or back into the container they picked them front
+The game logic will have to provide another way to send cards to the various
+piles
+Be careful with this setting, as it will allow the player to drop cards
+on top of the hand or pile areas.
+If true, the player will not be able to drag cards out of the hand manually
+If true, the player will not be able to drag cards around the board manually
+If true, the player will not be able to drag cards out of piles
+(Either directly from top, or from popup window
+If true, and the player attempt to drag the card out of hand
+	then the card will be check on whether it has scripts
+	which are [targeting other cards](SP#KEY_SUBJECT_V_TARGET) and if so
+	will initiate them.
+
+Be aware that if the targeting task is not [is_cost](SP#KEY_IS_COST), then
+other costs and effects of the card will trigger, even if player
+decided not to, or couldn't, target anything.
+
+If not, it will act according to
+[disable_dragging_from_hand](../#disable-dragging-from-hand)(#disable_dragging_from_hand)
+The duration of the tweening animation when cards rotate in hand
+The duration of the tweening animation when reorganizing cards in hand
+The duration of the tweening animation when focusing a card in hand
+The duration of the tweening animation when moving a card between containers
+The duration of the tweening animation when cards are pushed aside
+due to a neighbor being focused
+The duration of the tweening animation when cards are dropping to the board
+The duration of the tweening animation when cards are scaled in play area on the board
+The duration of the tweening animation when cards are scaled when being dragged
+Stores the normal size of the card as it should appear on the hand.
+It should typically should be the same as card_size,
+but unlike card_size, it should not be adjusted in runtime
+the size of the card when seen smaller (usually in a card-grid of selection window)
+the size of the card when seen smaller (usually in a card-grid of selection window)
+The size of the card when seen a thumbnail is moused-over
+
+### focused\_scale
+
+```gdscript
+export var focused_scale: float = 1.5
+```
+
+We use this variable, so that the scene can be overriden with a custom one
+If true, the player will not be able to drop dragged cards back into
+CardContainers. The player will only be allowed to drop cards to the board
+or back into the container they picked them front
+The game logic will have to provide another way to send cards to the various
+piles
+Be careful with this setting, as it will allow the player to drop cards
+on top of the hand or pile areas.
+If true, the player will not be able to drag cards out of the hand manually
+If true, the player will not be able to drag cards around the board manually
+If true, the player will not be able to drag cards out of piles
+(Either directly from top, or from popup window
+If true, and the player attempt to drag the card out of hand
+	then the card will be check on whether it has scripts
+	which are [targeting other cards](SP#KEY_SUBJECT_V_TARGET) and if so
+	will initiate them.
+
+Be aware that if the targeting task is not [is_cost](SP#KEY_IS_COST), then
+other costs and effects of the card will trigger, even if player
+decided not to, or couldn't, target anything.
+
+If not, it will act according to
+[disable_dragging_from_hand](../#disable-dragging-from-hand)(#disable_dragging_from_hand)
+The duration of the tweening animation when cards rotate in hand
+The duration of the tweening animation when reorganizing cards in hand
+The duration of the tweening animation when focusing a card in hand
+The duration of the tweening animation when moving a card between containers
+The duration of the tweening animation when cards are pushed aside
+due to a neighbor being focused
+The duration of the tweening animation when cards are dropping to the board
+The duration of the tweening animation when cards are scaled in play area on the board
+The duration of the tweening animation when cards are scaled when being dragged
+Stores the normal size of the card as it should appear on the hand.
+It should typically should be the same as card_size,
+but unlike card_size, it should not be adjusted in runtime
+the size of the card when seen smaller (usually in a card-grid of selection window)
+the size of the card when seen smaller (usually in a card-grid of selection window)
+The size of the card when seen a thumbnail is moused-over
+The size of the card when seen larger in the viewport focus window
 
 ### canonical\_name
 
@@ -234,6 +831,11 @@ var card_size: Vector2
 
 - **Setter**: `set_card_size`
 
+This is **the** authorative name for this node
+
+If not set, will be set to the value of the Name label in the front.
+if that is also not set, will be set.
+to the human-readable value of the "name" node property.
 Ensures all nodes fit inside this rect.
 
 ### state
@@ -242,6 +844,14 @@ Ensures all nodes fit inside this rect.
 var state: int
 ```
 
+- **Setter**: `set_state`
+
+This is **the** authorative name for this node
+
+If not set, will be set to the value of the Name label in the front.
+if that is also not set, will be set.
+to the human-readable value of the "name" node property.
+Ensures all nodes fit inside this rect.
 Starting state for each card
 
 ### attachments
@@ -250,6 +860,13 @@ Starting state for each card
 var attachments: Array
 ```
 
+This is **the** authorative name for this node
+
+If not set, will be set to the value of the Name label in the front.
+if that is also not set, will be set.
+to the human-readable value of the "name" node property.
+Ensures all nodes fit inside this rect.
+Starting state for each card
 If this card is hosting other cards,
 this list retains links to their objects in order.
 
@@ -259,6 +876,15 @@ this list retains links to their objects in order.
 var current_host_card: Card
 ```
 
+This is **the** authorative name for this node
+
+If not set, will be set to the value of the Name label in the front.
+if that is also not set, will be set.
+to the human-readable value of the "name" node property.
+Ensures all nodes fit inside this rect.
+Starting state for each card
+If this card is hosting other cards,
+this list retains links to their objects in order.
 If this card is set as an attachment to another card,
 this tracks who its host is.
 
@@ -271,6 +897,17 @@ var is_faceup: bool
 - **Setter**: `set_is_faceup`
 - **Getter**: `get_is_faceup`
 
+This is **the** authorative name for this node
+
+If not set, will be set to the value of the Name label in the front.
+if that is also not set, will be set.
+to the human-readable value of the "name" node property.
+Ensures all nodes fit inside this rect.
+Starting state for each card
+If this card is hosting other cards,
+this list retains links to their objects in order.
+If this card is set as an attachment to another card,
+this tracks who its host is.
 If true, the card will be displayed faceup. If false, it will be facedown
 
 ### potential\_host
@@ -279,6 +916,24 @@ If true, the card will be displayed faceup. If false, it will be facedown
 var potential_host: Card
 ```
 
+This is **the** authorative name for this node
+
+If not set, will be set to the value of the Name label in the front.
+if that is also not set, will be set.
+to the human-readable value of the "name" node property.
+Ensures all nodes fit inside this rect.
+Starting state for each card
+If this card is hosting other cards,
+this list retains links to their objects in order.
+If this card is set as an attachment to another card,
+this tracks who its host is.
+If true, the card will be displayed faceup. If false, it will be facedown
+Used to keep the card and mouse cursor in sync when dragging the card around
+Represents the cursor's position relative to the card origin when drag was initiated
+Used for animating the card.
+Used for animating the card.
+Used to avoid the focus animation repeating once it's completed.
+We use this to know at which stage of fancy movement this is.
 We use this to track multiple cards
 when our card is about to drop onto or target them
 
@@ -288,6 +943,26 @@ when our card is about to drop onto or target them
 var potential_container
 ```
 
+This is **the** authorative name for this node
+
+If not set, will be set to the value of the Name label in the front.
+if that is also not set, will be set.
+to the human-readable value of the "name" node property.
+Ensures all nodes fit inside this rect.
+Starting state for each card
+If this card is hosting other cards,
+this list retains links to their objects in order.
+If this card is set as an attachment to another card,
+this tracks who its host is.
+If true, the card will be displayed faceup. If false, it will be facedown
+Used to keep the card and mouse cursor in sync when dragging the card around
+Represents the cursor's position relative to the card origin when drag was initiated
+Used for animating the card.
+Used for animating the card.
+Used to avoid the focus animation repeating once it's completed.
+We use this to know at which stage of fancy movement this is.
+We use this to track multiple cards
+when our card is about to drop onto or target them
 We use this to track multiple [CardContainer](CardContainer)s
 when our card is about to drop onto them
 
@@ -297,6 +972,30 @@ when our card is about to drop onto them
 var temp_properties_modifiers: Dictionary
 ```
 
+This is **the** authorative name for this node
+
+If not set, will be set to the value of the Name label in the front.
+if that is also not set, will be set.
+to the human-readable value of the "name" node property.
+Ensures all nodes fit inside this rect.
+Starting state for each card
+If this card is hosting other cards,
+this list retains links to their objects in order.
+If this card is set as an attachment to another card,
+this tracks who its host is.
+If true, the card will be displayed faceup. If false, it will be facedown
+Used to keep the card and mouse cursor in sync when dragging the card around
+Represents the cursor's position relative to the card origin when drag was initiated
+Used for animating the card.
+Used for animating the card.
+Used to avoid the focus animation repeating once it's completed.
+We use this to know at which stage of fancy movement this is.
+We use this to track multiple cards
+when our card is about to drop onto or target them
+We use this to track multiple [CardContainer](CardContainer)s
+when our card is about to drop onto them
+If the card is placed in a placement grid, this will hold
+a reference to the slot where this card is placed
 This hold modifiers to card properties that will be active temporarily.
 This avoids triggering the card_properties_modified signal.
 
@@ -319,6 +1018,10 @@ an [execute_scripts()](ScriptingEngine#execute_scripts] task.
 var card_back: CardBack
 ```
 
+Used for picking a card to start the compiler on
+Debug for stuck tweens
+This variable is being used to avoid an infinite loop when alterants
+are altering get_property based on filtering properties of cards
 The node which has the design of the card back
 And the methods which are used for its potential animation.
 This will be loaded in `_init_card_back()`
@@ -329,11 +1032,37 @@ This will be loaded in `_init_card_back()`
 var card_front: CardFront
 ```
 
-### original\_layouts
+The node which has the design of the card front
+And the methods which are used for modifying the card labels and sizing.
+This will be loaded in `_init_card_layout()`
+
+### is\_executing\_scripts
 
 ```gdscript
-var original_layouts: Dictionary
+var is_executing_scripts: bool
 ```
+
+Holds which controls have already been resized through resize_recursively()
+to avoid trying to resize them again
+This is true while the card is in the process of executing its scripts
+This flag not used in the core CGF, but games build on it can use
+This flag to prevent the player from "double-dipping" on a script
+while animations are playing.
+
+### spawn\_destination
+
+```gdscript
+var spawn_destination
+```
+
+Holds which controls have already been resized through resize_recursively()
+to avoid trying to resize them again
+This is true while the card is in the process of executing its scripts
+This flag not used in the core CGF, but games build on it can use
+This flag to prevent the player from "double-dipping" on a script
+while animations are playing.
+If this card is freshly spawned, this variable will hold the CardContainer
+which is the final constainer to put it in
 
 ### targeting\_arrow
 
@@ -358,6 +1087,8 @@ as well as methods to hide/show them, and connect them to this card.
 var tokens: TokenDrawer
 ```
 
+The node which hosts all manipulation buttons belonging to this card
+as well as methods to hide/show them, and connect them to this card.
 The node which hosts all tokens belonging to this card
 as well as the methods retrieve them and to to hide/show their drawer.
 
@@ -367,6 +1098,10 @@ as well as the methods retrieve them and to to hide/show their drawer.
 var highlight
 ```
 
+The node which hosts all manipulation buttons belonging to this card
+as well as methods to hide/show them, and connect them to this card.
+The node which hosts all tokens belonging to this card
+as well as the methods retrieve them and to to hide/show their drawer.
 The node which manipulates the highlight borders.
 
 ## Method Descriptions
@@ -384,6 +1119,26 @@ card definition dictionary entry.
 
 ```gdscript
 func modify_property(property: String, value, check: bool = false, tags: Array = "Manual") -> int
+```
+
+Changes the property stored in the properties dictionary of this card
+and modified the card front labels so that they display the correct
+text
+
+If the property is a number, and the value is a string integer with the
+operator in front (e.g. "+4", "-1" etc), then instead of setting the property
+it will be instead modified by that amount.
+
+### refresh\_property\_label
+
+```gdscript
+func refresh_property_label(property: String) -> void
+```
+
+### refresh\_card\_front
+
+```gdscript
+func refresh_card_front() -> void
 ```
 
 ### get\_property
@@ -430,27 +1185,18 @@ func set_card_size(value: Vector2, ignore_area = false) -> void
 
 Sets the card size and adjusts all nodes depending on it.
 
-### set\_is\_attachment
-
-```gdscript
-func set_is_attachment(value: bool) -> void
-```
-
-Setter for _is_attachment
-
-### get\_is\_attachment
-
-```gdscript
-func get_is_attachment() -> bool
-```
-
-Getter for _is_attachment
-
 ### set\_is\_faceup
 
 ```gdscript
 func set_is_faceup(value: bool, instant: bool = false, check: bool = false, tags: Array = "Manual") -> int
 ```
+
+Setter for is_faceup
+
+Flips the card face-up/face-down
+
+* Returns CFConst.ReturnCode.CHANGED if the card actually changed rotation
+* Returns CFConst.ReturnCode.OK if the card was already in the correct rotation
 
 ### get\_is\_faceup
 
@@ -509,11 +1255,31 @@ Overwrites the built-in set name, so that it also sets canonical_name
 
 It's preferrable to set canonical_name instead.
 
+### set\_state
+
+```gdscript
+func set_state(value: int) -> void
+```
+
+Sets the card state and sends a signal.
+
 ### set\_card\_rotation
 
 ```gdscript
 func set_card_rotation(value: int, toggle: bool = false, start_tween: bool = true, check: bool = false, tags: Array = "Manual") -> int
 ```
+
+Setter for card_rotation.
+
+Rotates the card the specified number of degrees.
+
+If the caller specifies the degree the card already has,
+and they have enabled the toggle flag,
+then we just reset the card to 0 degrees.
+
+* Returns CFConst.ReturnCode.CHANGED if the card actually changed rotation.
+* Returns CFConst.ReturnCode.OK if the card was already in the correct rotation.
+* Returns CFConst.ReturnCode.FAILED if an invalid rotation was specified.
 
 ### get\_card\_rotation
 
@@ -553,6 +1319,11 @@ among other card. If it's -1, card will be placed on the bottom of the pile
 func execute_scripts(trigger_card: Card, trigger: String = "manual", trigger_details: Dictionary, only_cost_check: bool = false)
 ```
 
+Executes the tasks defined in the card's scripts in order.
+
+Returns a [ScriptingEngine](ScriptingEngine) object but that it not statically typed
+As it causes the parser think there's a cyclic dependency.
+
 ### retrieve\_scripts
 
 ```gdscript
@@ -582,6 +1353,8 @@ Returns either "board", "hand", "pile" or "NONE".
 ```gdscript
 func attach_to_host(host: Card, is_following_previous_host = false, tags: Array = "Manual") -> void
 ```
+
+Handles the card becoming an attachment for a specified host Card object
 
 ### get\_class
 
@@ -716,7 +1489,7 @@ warning-ignore:unused_argument
 ### common\_post\_move\_scripts
 
 ```gdscript
-func common_post_move_scripts(new_host: Node, old_host: Node, move_tags: Array) -> void
+func common_post_move_scripts(new_host: String, old_host: String, move_tags: Array) -> void
 ```
 
 This function can be overriden by any class extending Card, in order to provide
@@ -733,7 +1506,7 @@ warning-ignore:unused_argument
 ### common\_pre\_execution\_scripts
 
 ```gdscript
-func common_pre_execution_scripts(trigger: String) -> void
+func common_pre_execution_scripts(_trigger: String, _trigger_details: Dictionary) -> void
 ```
 
 This function can be overriden by any class extending Card, in order to provide
@@ -741,26 +1514,23 @@ a way of running scripts for a whole class of cards, based on what the trigger w
 before all normal scripts have been executed
 
 This is useful for example, for paying the costs of one-use cards before executing them
-warning-ignore:unused_argument
 
 ### common\_pre\_run
 
 ```gdscript
-func common_pre_run(sceng) -> void
+func common_pre_run(_sceng) -> void
 ```
 
 This function can be overriden by any class extending Card, in order to provide
 a way of running special functions on an extended scripting engine.
 
-It is called after the scripting engine is initiated, but before it's initiated
+It is called after the scripting engine is initiated, but before it's run
 the first time
-
-warning-ignore:unused_argument
 
 ### common\_post\_execution\_scripts
 
 ```gdscript
-func common_post_execution_scripts(trigger: String) -> void
+func common_post_execution_scripts(_trigger: String) -> void
 ```
 
 This function can be overriden by any class extending Card, in order to provide
@@ -768,7 +1538,6 @@ a way of running scripts for a whole class of cards, based on what the trigger w
 after all normal scripts have been executed
 
 This is useful for example, for discarding one-use cards after playing them
-warning-ignore:unused_argument
 
 ## Signals
 
@@ -776,17 +1545,149 @@ warning-ignore:unused_argument
 The signal must send its name as well (in the trigger var)
 Because it's sent by the SignalPropagator to all cards and they use it
 To filter.
-- signal card_flipped(card, trigger, details): Emitted whenever the card flips up/down
-- signal card_viewed(card, trigger, details): Emitted whenever the card is viewed while face-down
-- signal card_moved_to_board(card, trigger, details): Emited whenever the card is moved to the board
-- signal card_moved_to_pile(card, trigger, details): Emited whenever the card is moved to a pile
-- signal card_moved_to_hand(card, trigger, details): Emited whenever the card is moved to a hand
-- signal card_token_modified(card, trigger, details): Emited whenever the card's tokens are modified
+- signal card_flipped(card, trigger, details): Emitted whenever the card is rotated
+The signal must send its name as well (in the trigger var)
+Because it's sent by the SignalPropagator to all cards and they use it
+To filter.
+Emitted whenever the card flips up/down
+- signal card_viewed(card, trigger, details): Emitted whenever the card is rotated
+The signal must send its name as well (in the trigger var)
+Because it's sent by the SignalPropagator to all cards and they use it
+To filter.
+Emitted whenever the card flips up/down
+Emitted whenever the card is viewed while face-down
+- signal card_moved_to_board(card, trigger, details): Emitted whenever the card is rotated
+The signal must send its name as well (in the trigger var)
+Because it's sent by the SignalPropagator to all cards and they use it
+To filter.
+Emitted whenever the card flips up/down
+Emitted whenever the card is viewed while face-down
+Emited whenever the card is moved to the board
+- signal card_moved_to_pile(card, trigger, details): Emitted whenever the card is rotated
+The signal must send its name as well (in the trigger var)
+Because it's sent by the SignalPropagator to all cards and they use it
+To filter.
+Emitted whenever the card flips up/down
+Emitted whenever the card is viewed while face-down
+Emited whenever the card is moved to the board
+Emited whenever the card is moved to a pile
+- signal card_moved_to_hand(card, trigger, details): Emitted whenever the card is rotated
+The signal must send its name as well (in the trigger var)
+Because it's sent by the SignalPropagator to all cards and they use it
+To filter.
+Emitted whenever the card flips up/down
+Emitted whenever the card is viewed while face-down
+Emited whenever the card is moved to the board
+Emited whenever the card is moved to a pile
+Emited whenever the card is moved to a hand
+- signal card_token_modified(card, trigger, details): Emitted whenever the card is rotated
+The signal must send its name as well (in the trigger var)
+Because it's sent by the SignalPropagator to all cards and they use it
+To filter.
+Emitted whenever the card flips up/down
+Emitted whenever the card is viewed while face-down
+Emited whenever the card is moved to the board
+Emited whenever the card is moved to a pile
+Emited whenever the card is moved to a hand
+Emited whenever the card's tokens are modified
 warning-ignore:unused_signal
-- signal card_attached(card, trigger, details): Emited whenever the card attaches to another
-- signal card_unattached(card, trigger, details): Emited whenever the card unattaches from another
-- signal card_properties_modified(card, trigger, details): Emited whenever the card properties are modified
-- signal card_targeted(card, trigger, details): Emited whenever the card is targeted by another card.
+- signal card_attached(card, trigger, details): Emitted whenever the card is rotated
+The signal must send its name as well (in the trigger var)
+Because it's sent by the SignalPropagator to all cards and they use it
+To filter.
+Emitted whenever the card flips up/down
+Emitted whenever the card is viewed while face-down
+Emited whenever the card is moved to the board
+Emited whenever the card is moved to a pile
+Emited whenever the card is moved to a hand
+Emited whenever the card's tokens are modified
+warning-ignore:unused_signal
+Emited whenever the card attaches to another
+- signal card_unattached(card, trigger, details): Emitted whenever the card is rotated
+The signal must send its name as well (in the trigger var)
+Because it's sent by the SignalPropagator to all cards and they use it
+To filter.
+Emitted whenever the card flips up/down
+Emitted whenever the card is viewed while face-down
+Emited whenever the card is moved to the board
+Emited whenever the card is moved to a pile
+Emited whenever the card is moved to a hand
+Emited whenever the card's tokens are modified
+warning-ignore:unused_signal
+Emited whenever the card attaches to another
+Emited whenever the card unattaches from another
+- signal card_properties_modified(card, trigger, details): Emitted whenever the card is rotated
+The signal must send its name as well (in the trigger var)
+Because it's sent by the SignalPropagator to all cards and they use it
+To filter.
+Emitted whenever the card flips up/down
+Emitted whenever the card is viewed while face-down
+Emited whenever the card is moved to the board
+Emited whenever the card is moved to a pile
+Emited whenever the card is moved to a hand
+Emited whenever the card's tokens are modified
+warning-ignore:unused_signal
+Emited whenever the card attaches to another
+Emited whenever the card unattaches from another
+Emited whenever the card properties are modified
+- signal card_targeted(card, trigger, details): Emitted whenever the card is rotated
+The signal must send its name as well (in the trigger var)
+Because it's sent by the SignalPropagator to all cards and they use it
+To filter.
+Emitted whenever the card flips up/down
+Emitted whenever the card is viewed while face-down
+Emited whenever the card is moved to the board
+Emited whenever the card is moved to a pile
+Emited whenever the card is moved to a hand
+Emited whenever the card's tokens are modified
+warning-ignore:unused_signal
+Emited whenever the card attaches to another
+Emited whenever the card unattaches from another
+Emited whenever the card properties are modified
+Emited whenever the card is targeted by another card.
 This signal is not fired by this card directly, but by the card
 doing the targeting.
 warning-ignore:unused_signal
+- signal dragging_started(card): Emitted whenever the card is rotated
+The signal must send its name as well (in the trigger var)
+Because it's sent by the SignalPropagator to all cards and they use it
+To filter.
+Emitted whenever the card flips up/down
+Emitted whenever the card is viewed while face-down
+Emited whenever the card is moved to the board
+Emited whenever the card is moved to a pile
+Emited whenever the card is moved to a hand
+Emited whenever the card's tokens are modified
+warning-ignore:unused_signal
+Emited whenever the card attaches to another
+Emited whenever the card unattaches from another
+Emited whenever the card properties are modified
+Emited whenever the card is targeted by another card.
+This signal is not fired by this card directly, but by the card
+doing the targeting.
+warning-ignore:unused_signal
+# These signals are not connected to the signal propagator and are expected to be
+# used internally from this object
+Sent when the player start dragging the card
+- signal state_changed(card, old_state, new_state): Emitted whenever the card is rotated
+The signal must send its name as well (in the trigger var)
+Because it's sent by the SignalPropagator to all cards and they use it
+To filter.
+Emitted whenever the card flips up/down
+Emitted whenever the card is viewed while face-down
+Emited whenever the card is moved to the board
+Emited whenever the card is moved to a pile
+Emited whenever the card is moved to a hand
+Emited whenever the card's tokens are modified
+warning-ignore:unused_signal
+Emited whenever the card attaches to another
+Emited whenever the card unattaches from another
+Emited whenever the card properties are modified
+Emited whenever the card is targeted by another card.
+This signal is not fired by this card directly, but by the card
+doing the targeting.
+warning-ignore:unused_signal
+# These signals are not connected to the signal propagator and are expected to be
+# used internally from this object
+Sent when the player start dragging the card
+Sent when the card's state changes

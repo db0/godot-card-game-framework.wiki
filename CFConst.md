@@ -60,6 +60,86 @@ but will have to join its elements somehow.
 const ATTACHMENT_OFFSET: Array = ["(-0.2, -0.2)","(0, -0.2)","(0.2, -0.2)","(0.2, 0)","(-0.2, 0)","(-0.2, 0.2)","(0, 0.2)","(0.2, 0.2)"]
 ```
 
+This is used to know when to refresh the font size cache, but you can use it
+for other purposes as well.
+If you never adjust this, the font cache might start growing too large.
+The card size you want your  cards to have.
+This will also adjust all CardContainers to match
+If you modify this property, you **must** adjust
+the min_rect of the various control nodes inside the card front and back scenes.
+This is the resolution the game was developed in. It is used to adjust the card sizes
+for smaller resolutions. Any lower resoluton will adjust its card sizes for previews/thumbnails
+based on the percentage of difference between the two resolutions in absolute pixel number.
+Switch this off to disable fancy movement of cards during draw/discard
+The focus style selected for this game. See enum `FocusStyle`
+Controls how the card will be magnified in the focus viewport.
+Set to either "resize" or "scale"
+
+If set to scale, will magnify the card during viewport focus
+using godot scaling. It doesn't require any extra configuration when your
+Card font layout is changed, but it doesn't look quite as nice.
+
+If set to resize, will resize the card's viewport dupe's dimentions.
+This prevent blurry text, but needs more setup in the
+card's front and card back scripts.
+If set to true, the hand will be presented in the form of an oval shape
+If set to false, the hand will be presented with all cards
+horizontally aligned
+
+If you allow the player to modify this with cfc.set_settings()
+Then that will always take priority
+The below scales down cards down while being dragged.
+
+if you don't want this behaviour, change it to Vector2(1,1)
+The location and name of the file into which to store game settings
+The location and name of the file into which to store the font size cache
+The location where this game will store deck files
+The path where the Card Game Framework core files exist.
+(i.e. mandatory scenes and scripts)
+The path where scenes and scripts customized for this specific game exist
+(e.g. board, card back etc)
+The path where card template scenes exist.
+These is usually one scene per type of card in the game
+The path where the set definitions exist.
+This includes Card definition and card script definitions.
+The path where assets needed by this game are placed
+such as token images
+The text which is prepended to files to signify the contain
+Card definitions for a specific set
+The text which is prepended to files to signify the contain
+script definitions for a specific set
+This specifies the location of your token images.
+Tokens are always going to be seeked at this location
+If you wish to extend the OVUtils, extend the class with your own
+script, then point to it with this const.
+This specifies the path to the Scripting Engine. If you wish to extend
+The scripting engine functionality with your own tasks,
+Point this to your own script file.
+This specifies the path to the [ScriptPer](ScriptPer) class file.
+We don't reference is by class name to avoid cyclic dependencies
+And this also allows other developers to extend its functionality
+This specifies the path to the Alterant Engine. If you wish to extend
+The alterant engine functionality with your own tasks,
+Point this to your own script file.
+This specifies the path to the MousePointer. If you wish to extend
+The mouse pointer functionality with your own code,
+Point this to your own scene file with a scrip extending Mouse Pointer.
+The amount of distance neighboring cards are pushed during card focus
+
+It's based on the card width. Bigger percentage means larger push.
+The scale of a card while on the play area
+You can adjust this for each different card type
+The default scale of a card while on a thumbnail area such as the deckbuilder
+You can adjust this for each different card type
+The scale of a card while on a larger preview following the mouse
+You can adjust this for each different card type
+The scale of a card while it's shown focused on the top right.
+You can adjust this for each different card type
+The margin towards the bottom of the viewport on which to draw the cards.
+
+More than 0 and the card will appear hidden under the display area.
+
+Less than 0 and it will float higher than the bottom of the viewport
 Here you can adjust the amount of offset towards a side of their host card
 that attachments are placed.
 
@@ -74,6 +154,81 @@ You define which placement offset an attachment uses by setting the
 const BOTTOM_MARGIN_MULTIPLIER: float = 0.5
 ```
 
+This is used to know when to refresh the font size cache, but you can use it
+for other purposes as well.
+If you never adjust this, the font cache might start growing too large.
+The card size you want your  cards to have.
+This will also adjust all CardContainers to match
+If you modify this property, you **must** adjust
+the min_rect of the various control nodes inside the card front and back scenes.
+This is the resolution the game was developed in. It is used to adjust the card sizes
+for smaller resolutions. Any lower resoluton will adjust its card sizes for previews/thumbnails
+based on the percentage of difference between the two resolutions in absolute pixel number.
+Switch this off to disable fancy movement of cards during draw/discard
+The focus style selected for this game. See enum `FocusStyle`
+Controls how the card will be magnified in the focus viewport.
+Set to either "resize" or "scale"
+
+If set to scale, will magnify the card during viewport focus
+using godot scaling. It doesn't require any extra configuration when your
+Card font layout is changed, but it doesn't look quite as nice.
+
+If set to resize, will resize the card's viewport dupe's dimentions.
+This prevent blurry text, but needs more setup in the
+card's front and card back scripts.
+If set to true, the hand will be presented in the form of an oval shape
+If set to false, the hand will be presented with all cards
+horizontally aligned
+
+If you allow the player to modify this with cfc.set_settings()
+Then that will always take priority
+The below scales down cards down while being dragged.
+
+if you don't want this behaviour, change it to Vector2(1,1)
+The location and name of the file into which to store game settings
+The location and name of the file into which to store the font size cache
+The location where this game will store deck files
+The path where the Card Game Framework core files exist.
+(i.e. mandatory scenes and scripts)
+The path where scenes and scripts customized for this specific game exist
+(e.g. board, card back etc)
+The path where card template scenes exist.
+These is usually one scene per type of card in the game
+The path where the set definitions exist.
+This includes Card definition and card script definitions.
+The path where assets needed by this game are placed
+such as token images
+The text which is prepended to files to signify the contain
+Card definitions for a specific set
+The text which is prepended to files to signify the contain
+script definitions for a specific set
+This specifies the location of your token images.
+Tokens are always going to be seeked at this location
+If you wish to extend the OVUtils, extend the class with your own
+script, then point to it with this const.
+This specifies the path to the Scripting Engine. If you wish to extend
+The scripting engine functionality with your own tasks,
+Point this to your own script file.
+This specifies the path to the [ScriptPer](ScriptPer) class file.
+We don't reference is by class name to avoid cyclic dependencies
+And this also allows other developers to extend its functionality
+This specifies the path to the Alterant Engine. If you wish to extend
+The alterant engine functionality with your own tasks,
+Point this to your own script file.
+This specifies the path to the MousePointer. If you wish to extend
+The mouse pointer functionality with your own code,
+Point this to your own scene file with a scrip extending Mouse Pointer.
+The amount of distance neighboring cards are pushed during card focus
+
+It's based on the card width. Bigger percentage means larger push.
+The scale of a card while on the play area
+You can adjust this for each different card type
+The default scale of a card while on a thumbnail area such as the deckbuilder
+You can adjust this for each different card type
+The scale of a card while on a larger preview following the mouse
+You can adjust this for each different card type
+The scale of a card while it's shown focused on the top right.
+You can adjust this for each different card type
 The margin towards the bottom of the viewport on which to draw the cards.
 
 More than 0 and the card will appear hidden under the display area.
@@ -86,6 +241,34 @@ Less than 0 and it will float higher than the bottom of the viewport
 const CARD_SCALE_WHILE_DRAGGING: Vector2 = "(0.4, 0.4)"
 ```
 
+This is used to know when to refresh the font size cache, but you can use it
+for other purposes as well.
+If you never adjust this, the font cache might start growing too large.
+The card size you want your  cards to have.
+This will also adjust all CardContainers to match
+If you modify this property, you **must** adjust
+the min_rect of the various control nodes inside the card front and back scenes.
+This is the resolution the game was developed in. It is used to adjust the card sizes
+for smaller resolutions. Any lower resoluton will adjust its card sizes for previews/thumbnails
+based on the percentage of difference between the two resolutions in absolute pixel number.
+Switch this off to disable fancy movement of cards during draw/discard
+The focus style selected for this game. See enum `FocusStyle`
+Controls how the card will be magnified in the focus viewport.
+Set to either "resize" or "scale"
+
+If set to scale, will magnify the card during viewport focus
+using godot scaling. It doesn't require any extra configuration when your
+Card font layout is changed, but it doesn't look quite as nice.
+
+If set to resize, will resize the card's viewport dupe's dimentions.
+This prevent blurry text, but needs more setup in the
+card's front and card back scripts.
+If set to true, the hand will be presented in the form of an oval shape
+If set to false, the hand will be presented with all cards
+horizontally aligned
+
+If you allow the player to modify this with cfc.set_settings()
+Then that will always take priority
 The below scales down cards down while being dragged.
 
 if you don't want this behaviour, change it to Vector2(1,1)
@@ -96,6 +279,50 @@ if you don't want this behaviour, change it to Vector2(1,1)
 const CARD_SET_NAME_PREPEND: String = "SetDefinition_"
 ```
 
+This is used to know when to refresh the font size cache, but you can use it
+for other purposes as well.
+If you never adjust this, the font cache might start growing too large.
+The card size you want your  cards to have.
+This will also adjust all CardContainers to match
+If you modify this property, you **must** adjust
+the min_rect of the various control nodes inside the card front and back scenes.
+This is the resolution the game was developed in. It is used to adjust the card sizes
+for smaller resolutions. Any lower resoluton will adjust its card sizes for previews/thumbnails
+based on the percentage of difference between the two resolutions in absolute pixel number.
+Switch this off to disable fancy movement of cards during draw/discard
+The focus style selected for this game. See enum `FocusStyle`
+Controls how the card will be magnified in the focus viewport.
+Set to either "resize" or "scale"
+
+If set to scale, will magnify the card during viewport focus
+using godot scaling. It doesn't require any extra configuration when your
+Card font layout is changed, but it doesn't look quite as nice.
+
+If set to resize, will resize the card's viewport dupe's dimentions.
+This prevent blurry text, but needs more setup in the
+card's front and card back scripts.
+If set to true, the hand will be presented in the form of an oval shape
+If set to false, the hand will be presented with all cards
+horizontally aligned
+
+If you allow the player to modify this with cfc.set_settings()
+Then that will always take priority
+The below scales down cards down while being dragged.
+
+if you don't want this behaviour, change it to Vector2(1,1)
+The location and name of the file into which to store game settings
+The location and name of the file into which to store the font size cache
+The location where this game will store deck files
+The path where the Card Game Framework core files exist.
+(i.e. mandatory scenes and scripts)
+The path where scenes and scripts customized for this specific game exist
+(e.g. board, card back etc)
+The path where card template scenes exist.
+These is usually one scene per type of card in the game
+The path where the set definitions exist.
+This includes Card definition and card script definitions.
+The path where assets needed by this game are placed
+such as token images
 The text which is prepended to files to signify the contain
 Card definitions for a specific set
 
@@ -105,6 +332,9 @@ Card definitions for a specific set
 const CARD_SIZE: Vector2 = "(150, 240)"
 ```
 
+This is used to know when to refresh the font size cache, but you can use it
+for other purposes as well.
+If you never adjust this, the font cache might start growing too large.
 The card size you want your  cards to have.
 This will also adjust all CardContainers to match
 If you modify this property, you **must** adjust
@@ -116,6 +346,30 @@ the min_rect of the various control nodes inside the card front and back scenes.
 const CostsState: Dictionary = {"DECREASED":"0.65,1.3,0,1.3","IMPOSSIBLE":"1.3,0,0,1.3","INCREASED":"1.3,0.65,0,1.3","OK":"1,1,1,1"}
 ```
 
+The colour to use when hovering over a card.
+
+Reduce the multiplier to reduce glow effect or stop it altogether
+The colour to use when hovering over a card with an attachment to signify
+a valid host.
+
+We multiply it a bit to make it as bright as FOCUS_HOVER_COLOUR
+for the glow effect.
+
+Reduce the multiplier to reduce glow effect or stop it altogether
+The colour to use when hovering over a card with an targetting arrow
+to signify a valid target.
+
+We multiply it a bit to make it about as bright
+as FOCUS_HOVER_COLOUR for the glow effect.
+
+Reduce the multiplier to reduce glow effect or stop it altogether.
+The colour to use when hovering over a card with an targetting arrow
+to signify a valid target
+
+We are using the same colour as the TARGET_HOVER_COLOUR since they
+they match purpose
+
+You can change the colour to something else if  you want however
 The below const defines what string to put between these elements.
 Returns a color code to be used to mark the state of cost to pay for a card
 * IMPOSSIBLE: The cost of the card cannot be paid.
@@ -129,7 +383,57 @@ Returns a color code to be used to mark the state of cost to pay for a card
 const DECKS_PATH: String = "user://Decks/"
 ```
 
+This is used to know when to refresh the font size cache, but you can use it
+for other purposes as well.
+If you never adjust this, the font cache might start growing too large.
+The card size you want your  cards to have.
+This will also adjust all CardContainers to match
+If you modify this property, you **must** adjust
+the min_rect of the various control nodes inside the card front and back scenes.
+This is the resolution the game was developed in. It is used to adjust the card sizes
+for smaller resolutions. Any lower resoluton will adjust its card sizes for previews/thumbnails
+based on the percentage of difference between the two resolutions in absolute pixel number.
+Switch this off to disable fancy movement of cards during draw/discard
+The focus style selected for this game. See enum `FocusStyle`
+Controls how the card will be magnified in the focus viewport.
+Set to either "resize" or "scale"
+
+If set to scale, will magnify the card during viewport focus
+using godot scaling. It doesn't require any extra configuration when your
+Card font layout is changed, but it doesn't look quite as nice.
+
+If set to resize, will resize the card's viewport dupe's dimentions.
+This prevent blurry text, but needs more setup in the
+card's front and card back scripts.
+If set to true, the hand will be presented in the form of an oval shape
+If set to false, the hand will be presented with all cards
+horizontally aligned
+
+If you allow the player to modify this with cfc.set_settings()
+Then that will always take priority
+The below scales down cards down while being dragged.
+
+if you don't want this behaviour, change it to Vector2(1,1)
+The location and name of the file into which to store game settings
+The location and name of the file into which to store the font size cache
 The location where this game will store deck files
+
+### DESIGN\_RESOLUTION
+
+```gdscript
+const DESIGN_RESOLUTION: Vector2 = "(1280, 720)"
+```
+
+This is used to know when to refresh the font size cache, but you can use it
+for other purposes as well.
+If you never adjust this, the font cache might start growing too large.
+The card size you want your  cards to have.
+This will also adjust all CardContainers to match
+If you modify this property, you **must** adjust
+the min_rect of the various control nodes inside the card front and back scenes.
+This is the resolution the game was developed in. It is used to adjust the card sizes
+for smaller resolutions. Any lower resoluton will adjust its card sizes for previews/thumbnails
+based on the percentage of difference between the two resolutions in absolute pixel number.
 
 ### FANCY\_MOVEMENT
 
@@ -137,6 +441,16 @@ The location where this game will store deck files
 const FANCY_MOVEMENT: bool = true
 ```
 
+This is used to know when to refresh the font size cache, but you can use it
+for other purposes as well.
+If you never adjust this, the font cache might start growing too large.
+The card size you want your  cards to have.
+This will also adjust all CardContainers to match
+If you modify this property, you **must** adjust
+the min_rect of the various control nodes inside the card front and back scenes.
+This is the resolution the game was developed in. It is used to adjust the card sizes
+for smaller resolutions. Any lower resoluton will adjust its card sizes for previews/thumbnails
+based on the percentage of difference between the two resolutions in absolute pixel number.
 Switch this off to disable fancy movement of cards during draw/discard
 
 ### FOCUSED\_SCALE
@@ -145,7 +459,81 @@ Switch this off to disable fancy movement of cards during draw/discard
 const FOCUSED_SCALE: float = 1.5
 ```
 
+This is used to know when to refresh the font size cache, but you can use it
+for other purposes as well.
+If you never adjust this, the font cache might start growing too large.
+The card size you want your  cards to have.
+This will also adjust all CardContainers to match
+If you modify this property, you **must** adjust
+the min_rect of the various control nodes inside the card front and back scenes.
+This is the resolution the game was developed in. It is used to adjust the card sizes
+for smaller resolutions. Any lower resoluton will adjust its card sizes for previews/thumbnails
+based on the percentage of difference between the two resolutions in absolute pixel number.
+Switch this off to disable fancy movement of cards during draw/discard
+The focus style selected for this game. See enum `FocusStyle`
+Controls how the card will be magnified in the focus viewport.
+Set to either "resize" or "scale"
+
+If set to scale, will magnify the card during viewport focus
+using godot scaling. It doesn't require any extra configuration when your
+Card font layout is changed, but it doesn't look quite as nice.
+
+If set to resize, will resize the card's viewport dupe's dimentions.
+This prevent blurry text, but needs more setup in the
+card's front and card back scripts.
+If set to true, the hand will be presented in the form of an oval shape
+If set to false, the hand will be presented with all cards
+horizontally aligned
+
+If you allow the player to modify this with cfc.set_settings()
+Then that will always take priority
+The below scales down cards down while being dragged.
+
+if you don't want this behaviour, change it to Vector2(1,1)
+The location and name of the file into which to store game settings
+The location and name of the file into which to store the font size cache
+The location where this game will store deck files
+The path where the Card Game Framework core files exist.
+(i.e. mandatory scenes and scripts)
+The path where scenes and scripts customized for this specific game exist
+(e.g. board, card back etc)
+The path where card template scenes exist.
+These is usually one scene per type of card in the game
+The path where the set definitions exist.
+This includes Card definition and card script definitions.
+The path where assets needed by this game are placed
+such as token images
+The text which is prepended to files to signify the contain
+Card definitions for a specific set
+The text which is prepended to files to signify the contain
+script definitions for a specific set
+This specifies the location of your token images.
+Tokens are always going to be seeked at this location
+If you wish to extend the OVUtils, extend the class with your own
+script, then point to it with this const.
+This specifies the path to the Scripting Engine. If you wish to extend
+The scripting engine functionality with your own tasks,
+Point this to your own script file.
+This specifies the path to the [ScriptPer](ScriptPer) class file.
+We don't reference is by class name to avoid cyclic dependencies
+And this also allows other developers to extend its functionality
+This specifies the path to the Alterant Engine. If you wish to extend
+The alterant engine functionality with your own tasks,
+Point this to your own script file.
+This specifies the path to the MousePointer. If you wish to extend
+The mouse pointer functionality with your own code,
+Point this to your own scene file with a scrip extending Mouse Pointer.
+The amount of distance neighboring cards are pushed during card focus
+
+It's based on the card width. Bigger percentage means larger push.
+The scale of a card while on the play area
+You can adjust this for each different card type
+The default scale of a card while on a thumbnail area such as the deckbuilder
+You can adjust this for each different card type
+The scale of a card while on a larger preview following the mouse
+You can adjust this for each different card type
 The scale of a card while it's shown focused on the top right.
+You can adjust this for each different card type
 
 ### FOCUS\_HOVER\_COLOUR
 
@@ -163,7 +551,68 @@ Reduce the multiplier to reduce glow effect or stop it altogether
 const FOCUS_STYLE: int = 2
 ```
 
+This is used to know when to refresh the font size cache, but you can use it
+for other purposes as well.
+If you never adjust this, the font cache might start growing too large.
+The card size you want your  cards to have.
+This will also adjust all CardContainers to match
+If you modify this property, you **must** adjust
+the min_rect of the various control nodes inside the card front and back scenes.
+This is the resolution the game was developed in. It is used to adjust the card sizes
+for smaller resolutions. Any lower resoluton will adjust its card sizes for previews/thumbnails
+based on the percentage of difference between the two resolutions in absolute pixel number.
+Switch this off to disable fancy movement of cards during draw/discard
 The focus style selected for this game. See enum `FocusStyle`
+
+### FONT\_SIZE\_CACHE
+
+```gdscript
+const FONT_SIZE_CACHE: String = "user://CGFFontCache.json"
+```
+
+This is used to know when to refresh the font size cache, but you can use it
+for other purposes as well.
+If you never adjust this, the font cache might start growing too large.
+The card size you want your  cards to have.
+This will also adjust all CardContainers to match
+If you modify this property, you **must** adjust
+the min_rect of the various control nodes inside the card front and back scenes.
+This is the resolution the game was developed in. It is used to adjust the card sizes
+for smaller resolutions. Any lower resoluton will adjust its card sizes for previews/thumbnails
+based on the percentage of difference between the two resolutions in absolute pixel number.
+Switch this off to disable fancy movement of cards during draw/discard
+The focus style selected for this game. See enum `FocusStyle`
+Controls how the card will be magnified in the focus viewport.
+Set to either "resize" or "scale"
+
+If set to scale, will magnify the card during viewport focus
+using godot scaling. It doesn't require any extra configuration when your
+Card font layout is changed, but it doesn't look quite as nice.
+
+If set to resize, will resize the card's viewport dupe's dimentions.
+This prevent blurry text, but needs more setup in the
+card's front and card back scripts.
+If set to true, the hand will be presented in the form of an oval shape
+If set to false, the hand will be presented with all cards
+horizontally aligned
+
+If you allow the player to modify this with cfc.set_settings()
+Then that will always take priority
+The below scales down cards down while being dragged.
+
+if you don't want this behaviour, change it to Vector2(1,1)
+The location and name of the file into which to store game settings
+The location and name of the file into which to store the font size cache
+
+### GAME\_VERSION
+
+```gdscript
+const GAME_VERSION: String = "1.0.0"
+```
+
+This is used to know when to refresh the font size cache, but you can use it
+for other purposes as well.
+If you never adjust this, the font cache might start growing too large.
 
 ### HAND\_USE\_OVAL\_SHAPE
 
@@ -171,6 +620,28 @@ The focus style selected for this game. See enum `FocusStyle`
 const HAND_USE_OVAL_SHAPE: bool = true
 ```
 
+This is used to know when to refresh the font size cache, but you can use it
+for other purposes as well.
+If you never adjust this, the font cache might start growing too large.
+The card size you want your  cards to have.
+This will also adjust all CardContainers to match
+If you modify this property, you **must** adjust
+the min_rect of the various control nodes inside the card front and back scenes.
+This is the resolution the game was developed in. It is used to adjust the card sizes
+for smaller resolutions. Any lower resoluton will adjust its card sizes for previews/thumbnails
+based on the percentage of difference between the two resolutions in absolute pixel number.
+Switch this off to disable fancy movement of cards during draw/discard
+The focus style selected for this game. See enum `FocusStyle`
+Controls how the card will be magnified in the focus viewport.
+Set to either "resize" or "scale"
+
+If set to scale, will magnify the card during viewport focus
+using godot scaling. It doesn't require any extra configuration when your
+Card font layout is changed, but it doesn't look quite as nice.
+
+If set to resize, will resize the card's viewport dupe's dimentions.
+This prevent blurry text, but needs more setup in the
+card's front and card back scripts.
 If set to true, the hand will be presented in the form of an oval shape
 If set to false, the hand will be presented with all cards
 horizontally aligned
@@ -184,6 +655,9 @@ Then that will always take priority
 const HOST_HOVER_COLOUR: Color = "1,0.8,0,1"
 ```
 
+The colour to use when hovering over a card.
+
+Reduce the multiplier to reduce glow effect or stop it altogether
 The colour to use when hovering over a card with an attachment to signify
 a valid host.
 
@@ -198,6 +672,70 @@ Reduce the multiplier to reduce glow effect or stop it altogether
 const NEIGHBOUR_PUSH: float = 0.75
 ```
 
+This is used to know when to refresh the font size cache, but you can use it
+for other purposes as well.
+If you never adjust this, the font cache might start growing too large.
+The card size you want your  cards to have.
+This will also adjust all CardContainers to match
+If you modify this property, you **must** adjust
+the min_rect of the various control nodes inside the card front and back scenes.
+This is the resolution the game was developed in. It is used to adjust the card sizes
+for smaller resolutions. Any lower resoluton will adjust its card sizes for previews/thumbnails
+based on the percentage of difference between the two resolutions in absolute pixel number.
+Switch this off to disable fancy movement of cards during draw/discard
+The focus style selected for this game. See enum `FocusStyle`
+Controls how the card will be magnified in the focus viewport.
+Set to either "resize" or "scale"
+
+If set to scale, will magnify the card during viewport focus
+using godot scaling. It doesn't require any extra configuration when your
+Card font layout is changed, but it doesn't look quite as nice.
+
+If set to resize, will resize the card's viewport dupe's dimentions.
+This prevent blurry text, but needs more setup in the
+card's front and card back scripts.
+If set to true, the hand will be presented in the form of an oval shape
+If set to false, the hand will be presented with all cards
+horizontally aligned
+
+If you allow the player to modify this with cfc.set_settings()
+Then that will always take priority
+The below scales down cards down while being dragged.
+
+if you don't want this behaviour, change it to Vector2(1,1)
+The location and name of the file into which to store game settings
+The location and name of the file into which to store the font size cache
+The location where this game will store deck files
+The path where the Card Game Framework core files exist.
+(i.e. mandatory scenes and scripts)
+The path where scenes and scripts customized for this specific game exist
+(e.g. board, card back etc)
+The path where card template scenes exist.
+These is usually one scene per type of card in the game
+The path where the set definitions exist.
+This includes Card definition and card script definitions.
+The path where assets needed by this game are placed
+such as token images
+The text which is prepended to files to signify the contain
+Card definitions for a specific set
+The text which is prepended to files to signify the contain
+script definitions for a specific set
+This specifies the location of your token images.
+Tokens are always going to be seeked at this location
+If you wish to extend the OVUtils, extend the class with your own
+script, then point to it with this const.
+This specifies the path to the Scripting Engine. If you wish to extend
+The scripting engine functionality with your own tasks,
+Point this to your own script file.
+This specifies the path to the [ScriptPer](ScriptPer) class file.
+We don't reference is by class name to avoid cyclic dependencies
+And this also allows other developers to extend its functionality
+This specifies the path to the Alterant Engine. If you wish to extend
+The alterant engine functionality with your own tasks,
+Point this to your own script file.
+This specifies the path to the MousePointer. If you wish to extend
+The mouse pointer functionality with your own code,
+Point this to your own scene file with a scrip extending Mouse Pointer.
 The amount of distance neighboring cards are pushed during card focus
 
 It's based on the card width. Bigger percentage means larger push.
@@ -208,6 +746,64 @@ It's based on the card width. Bigger percentage means larger push.
 const PATH_ALTERANT_ENGINE: String = "res://src/core/AlterantEngine.gd"
 ```
 
+This is used to know when to refresh the font size cache, but you can use it
+for other purposes as well.
+If you never adjust this, the font cache might start growing too large.
+The card size you want your  cards to have.
+This will also adjust all CardContainers to match
+If you modify this property, you **must** adjust
+the min_rect of the various control nodes inside the card front and back scenes.
+This is the resolution the game was developed in. It is used to adjust the card sizes
+for smaller resolutions. Any lower resoluton will adjust its card sizes for previews/thumbnails
+based on the percentage of difference between the two resolutions in absolute pixel number.
+Switch this off to disable fancy movement of cards during draw/discard
+The focus style selected for this game. See enum `FocusStyle`
+Controls how the card will be magnified in the focus viewport.
+Set to either "resize" or "scale"
+
+If set to scale, will magnify the card during viewport focus
+using godot scaling. It doesn't require any extra configuration when your
+Card font layout is changed, but it doesn't look quite as nice.
+
+If set to resize, will resize the card's viewport dupe's dimentions.
+This prevent blurry text, but needs more setup in the
+card's front and card back scripts.
+If set to true, the hand will be presented in the form of an oval shape
+If set to false, the hand will be presented with all cards
+horizontally aligned
+
+If you allow the player to modify this with cfc.set_settings()
+Then that will always take priority
+The below scales down cards down while being dragged.
+
+if you don't want this behaviour, change it to Vector2(1,1)
+The location and name of the file into which to store game settings
+The location and name of the file into which to store the font size cache
+The location where this game will store deck files
+The path where the Card Game Framework core files exist.
+(i.e. mandatory scenes and scripts)
+The path where scenes and scripts customized for this specific game exist
+(e.g. board, card back etc)
+The path where card template scenes exist.
+These is usually one scene per type of card in the game
+The path where the set definitions exist.
+This includes Card definition and card script definitions.
+The path where assets needed by this game are placed
+such as token images
+The text which is prepended to files to signify the contain
+Card definitions for a specific set
+The text which is prepended to files to signify the contain
+script definitions for a specific set
+This specifies the location of your token images.
+Tokens are always going to be seeked at this location
+If you wish to extend the OVUtils, extend the class with your own
+script, then point to it with this const.
+This specifies the path to the Scripting Engine. If you wish to extend
+The scripting engine functionality with your own tasks,
+Point this to your own script file.
+This specifies the path to the [ScriptPer](ScriptPer) class file.
+We don't reference is by class name to avoid cyclic dependencies
+And this also allows other developers to extend its functionality
 This specifies the path to the Alterant Engine. If you wish to extend
 The alterant engine functionality with your own tasks,
 Point this to your own script file.
@@ -218,6 +814,48 @@ Point this to your own script file.
 const PATH_ASSETS: String = "res://assets/"
 ```
 
+This is used to know when to refresh the font size cache, but you can use it
+for other purposes as well.
+If you never adjust this, the font cache might start growing too large.
+The card size you want your  cards to have.
+This will also adjust all CardContainers to match
+If you modify this property, you **must** adjust
+the min_rect of the various control nodes inside the card front and back scenes.
+This is the resolution the game was developed in. It is used to adjust the card sizes
+for smaller resolutions. Any lower resoluton will adjust its card sizes for previews/thumbnails
+based on the percentage of difference between the two resolutions in absolute pixel number.
+Switch this off to disable fancy movement of cards during draw/discard
+The focus style selected for this game. See enum `FocusStyle`
+Controls how the card will be magnified in the focus viewport.
+Set to either "resize" or "scale"
+
+If set to scale, will magnify the card during viewport focus
+using godot scaling. It doesn't require any extra configuration when your
+Card font layout is changed, but it doesn't look quite as nice.
+
+If set to resize, will resize the card's viewport dupe's dimentions.
+This prevent blurry text, but needs more setup in the
+card's front and card back scripts.
+If set to true, the hand will be presented in the form of an oval shape
+If set to false, the hand will be presented with all cards
+horizontally aligned
+
+If you allow the player to modify this with cfc.set_settings()
+Then that will always take priority
+The below scales down cards down while being dragged.
+
+if you don't want this behaviour, change it to Vector2(1,1)
+The location and name of the file into which to store game settings
+The location and name of the file into which to store the font size cache
+The location where this game will store deck files
+The path where the Card Game Framework core files exist.
+(i.e. mandatory scenes and scripts)
+The path where scenes and scripts customized for this specific game exist
+(e.g. board, card back etc)
+The path where card template scenes exist.
+These is usually one scene per type of card in the game
+The path where the set definitions exist.
+This includes Card definition and card script definitions.
 The path where assets needed by this game are placed
 such as token images
 
@@ -227,6 +865,44 @@ such as token images
 const PATH_CARDS: String = "res://src/custom/cards/"
 ```
 
+This is used to know when to refresh the font size cache, but you can use it
+for other purposes as well.
+If you never adjust this, the font cache might start growing too large.
+The card size you want your  cards to have.
+This will also adjust all CardContainers to match
+If you modify this property, you **must** adjust
+the min_rect of the various control nodes inside the card front and back scenes.
+This is the resolution the game was developed in. It is used to adjust the card sizes
+for smaller resolutions. Any lower resoluton will adjust its card sizes for previews/thumbnails
+based on the percentage of difference between the two resolutions in absolute pixel number.
+Switch this off to disable fancy movement of cards during draw/discard
+The focus style selected for this game. See enum `FocusStyle`
+Controls how the card will be magnified in the focus viewport.
+Set to either "resize" or "scale"
+
+If set to scale, will magnify the card during viewport focus
+using godot scaling. It doesn't require any extra configuration when your
+Card font layout is changed, but it doesn't look quite as nice.
+
+If set to resize, will resize the card's viewport dupe's dimentions.
+This prevent blurry text, but needs more setup in the
+card's front and card back scripts.
+If set to true, the hand will be presented in the form of an oval shape
+If set to false, the hand will be presented with all cards
+horizontally aligned
+
+If you allow the player to modify this with cfc.set_settings()
+Then that will always take priority
+The below scales down cards down while being dragged.
+
+if you don't want this behaviour, change it to Vector2(1,1)
+The location and name of the file into which to store game settings
+The location and name of the file into which to store the font size cache
+The location where this game will store deck files
+The path where the Card Game Framework core files exist.
+(i.e. mandatory scenes and scripts)
+The path where scenes and scripts customized for this specific game exist
+(e.g. board, card back etc)
 The path where card template scenes exist.
 These is usually one scene per type of card in the game
 
@@ -236,6 +912,40 @@ These is usually one scene per type of card in the game
 const PATH_CORE: String = "res://src/core/"
 ```
 
+This is used to know when to refresh the font size cache, but you can use it
+for other purposes as well.
+If you never adjust this, the font cache might start growing too large.
+The card size you want your  cards to have.
+This will also adjust all CardContainers to match
+If you modify this property, you **must** adjust
+the min_rect of the various control nodes inside the card front and back scenes.
+This is the resolution the game was developed in. It is used to adjust the card sizes
+for smaller resolutions. Any lower resoluton will adjust its card sizes for previews/thumbnails
+based on the percentage of difference between the two resolutions in absolute pixel number.
+Switch this off to disable fancy movement of cards during draw/discard
+The focus style selected for this game. See enum `FocusStyle`
+Controls how the card will be magnified in the focus viewport.
+Set to either "resize" or "scale"
+
+If set to scale, will magnify the card during viewport focus
+using godot scaling. It doesn't require any extra configuration when your
+Card font layout is changed, but it doesn't look quite as nice.
+
+If set to resize, will resize the card's viewport dupe's dimentions.
+This prevent blurry text, but needs more setup in the
+card's front and card back scripts.
+If set to true, the hand will be presented in the form of an oval shape
+If set to false, the hand will be presented with all cards
+horizontally aligned
+
+If you allow the player to modify this with cfc.set_settings()
+Then that will always take priority
+The below scales down cards down while being dragged.
+
+if you don't want this behaviour, change it to Vector2(1,1)
+The location and name of the file into which to store game settings
+The location and name of the file into which to store the font size cache
+The location where this game will store deck files
 The path where the Card Game Framework core files exist.
 (i.e. mandatory scenes and scripts)
 
@@ -245,6 +955,42 @@ The path where the Card Game Framework core files exist.
 const PATH_CUSTOM: String = "res://src/custom/"
 ```
 
+This is used to know when to refresh the font size cache, but you can use it
+for other purposes as well.
+If you never adjust this, the font cache might start growing too large.
+The card size you want your  cards to have.
+This will also adjust all CardContainers to match
+If you modify this property, you **must** adjust
+the min_rect of the various control nodes inside the card front and back scenes.
+This is the resolution the game was developed in. It is used to adjust the card sizes
+for smaller resolutions. Any lower resoluton will adjust its card sizes for previews/thumbnails
+based on the percentage of difference between the two resolutions in absolute pixel number.
+Switch this off to disable fancy movement of cards during draw/discard
+The focus style selected for this game. See enum `FocusStyle`
+Controls how the card will be magnified in the focus viewport.
+Set to either "resize" or "scale"
+
+If set to scale, will magnify the card during viewport focus
+using godot scaling. It doesn't require any extra configuration when your
+Card font layout is changed, but it doesn't look quite as nice.
+
+If set to resize, will resize the card's viewport dupe's dimentions.
+This prevent blurry text, but needs more setup in the
+card's front and card back scripts.
+If set to true, the hand will be presented in the form of an oval shape
+If set to false, the hand will be presented with all cards
+horizontally aligned
+
+If you allow the player to modify this with cfc.set_settings()
+Then that will always take priority
+The below scales down cards down while being dragged.
+
+if you don't want this behaviour, change it to Vector2(1,1)
+The location and name of the file into which to store game settings
+The location and name of the file into which to store the font size cache
+The location where this game will store deck files
+The path where the Card Game Framework core files exist.
+(i.e. mandatory scenes and scripts)
 The path where scenes and scripts customized for this specific game exist
 (e.g. board, card back etc)
 
@@ -254,6 +1000,67 @@ The path where scenes and scripts customized for this specific game exist
 const PATH_MOUSE_POINTER: String = "res://src/core/MousePointer.tscn"
 ```
 
+This is used to know when to refresh the font size cache, but you can use it
+for other purposes as well.
+If you never adjust this, the font cache might start growing too large.
+The card size you want your  cards to have.
+This will also adjust all CardContainers to match
+If you modify this property, you **must** adjust
+the min_rect of the various control nodes inside the card front and back scenes.
+This is the resolution the game was developed in. It is used to adjust the card sizes
+for smaller resolutions. Any lower resoluton will adjust its card sizes for previews/thumbnails
+based on the percentage of difference between the two resolutions in absolute pixel number.
+Switch this off to disable fancy movement of cards during draw/discard
+The focus style selected for this game. See enum `FocusStyle`
+Controls how the card will be magnified in the focus viewport.
+Set to either "resize" or "scale"
+
+If set to scale, will magnify the card during viewport focus
+using godot scaling. It doesn't require any extra configuration when your
+Card font layout is changed, but it doesn't look quite as nice.
+
+If set to resize, will resize the card's viewport dupe's dimentions.
+This prevent blurry text, but needs more setup in the
+card's front and card back scripts.
+If set to true, the hand will be presented in the form of an oval shape
+If set to false, the hand will be presented with all cards
+horizontally aligned
+
+If you allow the player to modify this with cfc.set_settings()
+Then that will always take priority
+The below scales down cards down while being dragged.
+
+if you don't want this behaviour, change it to Vector2(1,1)
+The location and name of the file into which to store game settings
+The location and name of the file into which to store the font size cache
+The location where this game will store deck files
+The path where the Card Game Framework core files exist.
+(i.e. mandatory scenes and scripts)
+The path where scenes and scripts customized for this specific game exist
+(e.g. board, card back etc)
+The path where card template scenes exist.
+These is usually one scene per type of card in the game
+The path where the set definitions exist.
+This includes Card definition and card script definitions.
+The path where assets needed by this game are placed
+such as token images
+The text which is prepended to files to signify the contain
+Card definitions for a specific set
+The text which is prepended to files to signify the contain
+script definitions for a specific set
+This specifies the location of your token images.
+Tokens are always going to be seeked at this location
+If you wish to extend the OVUtils, extend the class with your own
+script, then point to it with this const.
+This specifies the path to the Scripting Engine. If you wish to extend
+The scripting engine functionality with your own tasks,
+Point this to your own script file.
+This specifies the path to the [ScriptPer](ScriptPer) class file.
+We don't reference is by class name to avoid cyclic dependencies
+And this also allows other developers to extend its functionality
+This specifies the path to the Alterant Engine. If you wish to extend
+The alterant engine functionality with your own tasks,
+Point this to your own script file.
 This specifies the path to the MousePointer. If you wish to extend
 The mouse pointer functionality with your own code,
 Point this to your own scene file with a scrip extending Mouse Pointer.
@@ -264,6 +1071,56 @@ Point this to your own scene file with a scrip extending Mouse Pointer.
 const PATH_OVERRIDABLE_UTILS: String = "res://src/core/OverridableUtils.gd"
 ```
 
+This is used to know when to refresh the font size cache, but you can use it
+for other purposes as well.
+If you never adjust this, the font cache might start growing too large.
+The card size you want your  cards to have.
+This will also adjust all CardContainers to match
+If you modify this property, you **must** adjust
+the min_rect of the various control nodes inside the card front and back scenes.
+This is the resolution the game was developed in. It is used to adjust the card sizes
+for smaller resolutions. Any lower resoluton will adjust its card sizes for previews/thumbnails
+based on the percentage of difference between the two resolutions in absolute pixel number.
+Switch this off to disable fancy movement of cards during draw/discard
+The focus style selected for this game. See enum `FocusStyle`
+Controls how the card will be magnified in the focus viewport.
+Set to either "resize" or "scale"
+
+If set to scale, will magnify the card during viewport focus
+using godot scaling. It doesn't require any extra configuration when your
+Card font layout is changed, but it doesn't look quite as nice.
+
+If set to resize, will resize the card's viewport dupe's dimentions.
+This prevent blurry text, but needs more setup in the
+card's front and card back scripts.
+If set to true, the hand will be presented in the form of an oval shape
+If set to false, the hand will be presented with all cards
+horizontally aligned
+
+If you allow the player to modify this with cfc.set_settings()
+Then that will always take priority
+The below scales down cards down while being dragged.
+
+if you don't want this behaviour, change it to Vector2(1,1)
+The location and name of the file into which to store game settings
+The location and name of the file into which to store the font size cache
+The location where this game will store deck files
+The path where the Card Game Framework core files exist.
+(i.e. mandatory scenes and scripts)
+The path where scenes and scripts customized for this specific game exist
+(e.g. board, card back etc)
+The path where card template scenes exist.
+These is usually one scene per type of card in the game
+The path where the set definitions exist.
+This includes Card definition and card script definitions.
+The path where assets needed by this game are placed
+such as token images
+The text which is prepended to files to signify the contain
+Card definitions for a specific set
+The text which is prepended to files to signify the contain
+script definitions for a specific set
+This specifies the location of your token images.
+Tokens are always going to be seeked at this location
 If you wish to extend the OVUtils, extend the class with your own
 script, then point to it with this const.
 
@@ -273,6 +1130,58 @@ script, then point to it with this const.
 const PATH_SCRIPTING_ENGINE: String = "res://src/core/ScriptingEngine.gd"
 ```
 
+This is used to know when to refresh the font size cache, but you can use it
+for other purposes as well.
+If you never adjust this, the font cache might start growing too large.
+The card size you want your  cards to have.
+This will also adjust all CardContainers to match
+If you modify this property, you **must** adjust
+the min_rect of the various control nodes inside the card front and back scenes.
+This is the resolution the game was developed in. It is used to adjust the card sizes
+for smaller resolutions. Any lower resoluton will adjust its card sizes for previews/thumbnails
+based on the percentage of difference between the two resolutions in absolute pixel number.
+Switch this off to disable fancy movement of cards during draw/discard
+The focus style selected for this game. See enum `FocusStyle`
+Controls how the card will be magnified in the focus viewport.
+Set to either "resize" or "scale"
+
+If set to scale, will magnify the card during viewport focus
+using godot scaling. It doesn't require any extra configuration when your
+Card font layout is changed, but it doesn't look quite as nice.
+
+If set to resize, will resize the card's viewport dupe's dimentions.
+This prevent blurry text, but needs more setup in the
+card's front and card back scripts.
+If set to true, the hand will be presented in the form of an oval shape
+If set to false, the hand will be presented with all cards
+horizontally aligned
+
+If you allow the player to modify this with cfc.set_settings()
+Then that will always take priority
+The below scales down cards down while being dragged.
+
+if you don't want this behaviour, change it to Vector2(1,1)
+The location and name of the file into which to store game settings
+The location and name of the file into which to store the font size cache
+The location where this game will store deck files
+The path where the Card Game Framework core files exist.
+(i.e. mandatory scenes and scripts)
+The path where scenes and scripts customized for this specific game exist
+(e.g. board, card back etc)
+The path where card template scenes exist.
+These is usually one scene per type of card in the game
+The path where the set definitions exist.
+This includes Card definition and card script definitions.
+The path where assets needed by this game are placed
+such as token images
+The text which is prepended to files to signify the contain
+Card definitions for a specific set
+The text which is prepended to files to signify the contain
+script definitions for a specific set
+This specifies the location of your token images.
+Tokens are always going to be seeked at this location
+If you wish to extend the OVUtils, extend the class with your own
+script, then point to it with this const.
 This specifies the path to the Scripting Engine. If you wish to extend
 The scripting engine functionality with your own tasks,
 Point this to your own script file.
@@ -283,6 +1192,61 @@ Point this to your own script file.
 const PATH_SCRIPT_PER: String = "res://src/core/ScriptPer.gd"
 ```
 
+This is used to know when to refresh the font size cache, but you can use it
+for other purposes as well.
+If you never adjust this, the font cache might start growing too large.
+The card size you want your  cards to have.
+This will also adjust all CardContainers to match
+If you modify this property, you **must** adjust
+the min_rect of the various control nodes inside the card front and back scenes.
+This is the resolution the game was developed in. It is used to adjust the card sizes
+for smaller resolutions. Any lower resoluton will adjust its card sizes for previews/thumbnails
+based on the percentage of difference between the two resolutions in absolute pixel number.
+Switch this off to disable fancy movement of cards during draw/discard
+The focus style selected for this game. See enum `FocusStyle`
+Controls how the card will be magnified in the focus viewport.
+Set to either "resize" or "scale"
+
+If set to scale, will magnify the card during viewport focus
+using godot scaling. It doesn't require any extra configuration when your
+Card font layout is changed, but it doesn't look quite as nice.
+
+If set to resize, will resize the card's viewport dupe's dimentions.
+This prevent blurry text, but needs more setup in the
+card's front and card back scripts.
+If set to true, the hand will be presented in the form of an oval shape
+If set to false, the hand will be presented with all cards
+horizontally aligned
+
+If you allow the player to modify this with cfc.set_settings()
+Then that will always take priority
+The below scales down cards down while being dragged.
+
+if you don't want this behaviour, change it to Vector2(1,1)
+The location and name of the file into which to store game settings
+The location and name of the file into which to store the font size cache
+The location where this game will store deck files
+The path where the Card Game Framework core files exist.
+(i.e. mandatory scenes and scripts)
+The path where scenes and scripts customized for this specific game exist
+(e.g. board, card back etc)
+The path where card template scenes exist.
+These is usually one scene per type of card in the game
+The path where the set definitions exist.
+This includes Card definition and card script definitions.
+The path where assets needed by this game are placed
+such as token images
+The text which is prepended to files to signify the contain
+Card definitions for a specific set
+The text which is prepended to files to signify the contain
+script definitions for a specific set
+This specifies the location of your token images.
+Tokens are always going to be seeked at this location
+If you wish to extend the OVUtils, extend the class with your own
+script, then point to it with this const.
+This specifies the path to the Scripting Engine. If you wish to extend
+The scripting engine functionality with your own tasks,
+Point this to your own script file.
 This specifies the path to the [ScriptPer](ScriptPer) class file.
 We don't reference is by class name to avoid cyclic dependencies
 And this also allows other developers to extend its functionality
@@ -293,6 +1257,46 @@ And this also allows other developers to extend its functionality
 const PATH_SETS: String = "res://src/custom/cards/sets/"
 ```
 
+This is used to know when to refresh the font size cache, but you can use it
+for other purposes as well.
+If you never adjust this, the font cache might start growing too large.
+The card size you want your  cards to have.
+This will also adjust all CardContainers to match
+If you modify this property, you **must** adjust
+the min_rect of the various control nodes inside the card front and back scenes.
+This is the resolution the game was developed in. It is used to adjust the card sizes
+for smaller resolutions. Any lower resoluton will adjust its card sizes for previews/thumbnails
+based on the percentage of difference between the two resolutions in absolute pixel number.
+Switch this off to disable fancy movement of cards during draw/discard
+The focus style selected for this game. See enum `FocusStyle`
+Controls how the card will be magnified in the focus viewport.
+Set to either "resize" or "scale"
+
+If set to scale, will magnify the card during viewport focus
+using godot scaling. It doesn't require any extra configuration when your
+Card font layout is changed, but it doesn't look quite as nice.
+
+If set to resize, will resize the card's viewport dupe's dimentions.
+This prevent blurry text, but needs more setup in the
+card's front and card back scripts.
+If set to true, the hand will be presented in the form of an oval shape
+If set to false, the hand will be presented with all cards
+horizontally aligned
+
+If you allow the player to modify this with cfc.set_settings()
+Then that will always take priority
+The below scales down cards down while being dragged.
+
+if you don't want this behaviour, change it to Vector2(1,1)
+The location and name of the file into which to store game settings
+The location and name of the file into which to store the font size cache
+The location where this game will store deck files
+The path where the Card Game Framework core files exist.
+(i.e. mandatory scenes and scripts)
+The path where scenes and scripts customized for this specific game exist
+(e.g. board, card back etc)
+The path where card template scenes exist.
+These is usually one scene per type of card in the game
 The path where the set definitions exist.
 This includes Card definition and card script definitions.
 
@@ -302,16 +1306,132 @@ This includes Card definition and card script definitions.
 const PATH_TOKENS: String = "res://assets/tokens/"
 ```
 
+This is used to know when to refresh the font size cache, but you can use it
+for other purposes as well.
+If you never adjust this, the font cache might start growing too large.
+The card size you want your  cards to have.
+This will also adjust all CardContainers to match
+If you modify this property, you **must** adjust
+the min_rect of the various control nodes inside the card front and back scenes.
+This is the resolution the game was developed in. It is used to adjust the card sizes
+for smaller resolutions. Any lower resoluton will adjust its card sizes for previews/thumbnails
+based on the percentage of difference between the two resolutions in absolute pixel number.
+Switch this off to disable fancy movement of cards during draw/discard
+The focus style selected for this game. See enum `FocusStyle`
+Controls how the card will be magnified in the focus viewport.
+Set to either "resize" or "scale"
+
+If set to scale, will magnify the card during viewport focus
+using godot scaling. It doesn't require any extra configuration when your
+Card font layout is changed, but it doesn't look quite as nice.
+
+If set to resize, will resize the card's viewport dupe's dimentions.
+This prevent blurry text, but needs more setup in the
+card's front and card back scripts.
+If set to true, the hand will be presented in the form of an oval shape
+If set to false, the hand will be presented with all cards
+horizontally aligned
+
+If you allow the player to modify this with cfc.set_settings()
+Then that will always take priority
+The below scales down cards down while being dragged.
+
+if you don't want this behaviour, change it to Vector2(1,1)
+The location and name of the file into which to store game settings
+The location and name of the file into which to store the font size cache
+The location where this game will store deck files
+The path where the Card Game Framework core files exist.
+(i.e. mandatory scenes and scripts)
+The path where scenes and scripts customized for this specific game exist
+(e.g. board, card back etc)
+The path where card template scenes exist.
+These is usually one scene per type of card in the game
+The path where the set definitions exist.
+This includes Card definition and card script definitions.
+The path where assets needed by this game are placed
+such as token images
+The text which is prepended to files to signify the contain
+Card definitions for a specific set
+The text which is prepended to files to signify the contain
+script definitions for a specific set
 This specifies the location of your token images.
 Tokens are always going to be seeked at this location
 
 ### PLAY\_AREA\_SCALE
 
 ```gdscript
-const PLAY_AREA_SCALE: Vector2 = "(0.8, 0.8)"
+const PLAY_AREA_SCALE: float = 0.8
 ```
 
+This is used to know when to refresh the font size cache, but you can use it
+for other purposes as well.
+If you never adjust this, the font cache might start growing too large.
+The card size you want your  cards to have.
+This will also adjust all CardContainers to match
+If you modify this property, you **must** adjust
+the min_rect of the various control nodes inside the card front and back scenes.
+This is the resolution the game was developed in. It is used to adjust the card sizes
+for smaller resolutions. Any lower resoluton will adjust its card sizes for previews/thumbnails
+based on the percentage of difference between the two resolutions in absolute pixel number.
+Switch this off to disable fancy movement of cards during draw/discard
+The focus style selected for this game. See enum `FocusStyle`
+Controls how the card will be magnified in the focus viewport.
+Set to either "resize" or "scale"
+
+If set to scale, will magnify the card during viewport focus
+using godot scaling. It doesn't require any extra configuration when your
+Card font layout is changed, but it doesn't look quite as nice.
+
+If set to resize, will resize the card's viewport dupe's dimentions.
+This prevent blurry text, but needs more setup in the
+card's front and card back scripts.
+If set to true, the hand will be presented in the form of an oval shape
+If set to false, the hand will be presented with all cards
+horizontally aligned
+
+If you allow the player to modify this with cfc.set_settings()
+Then that will always take priority
+The below scales down cards down while being dragged.
+
+if you don't want this behaviour, change it to Vector2(1,1)
+The location and name of the file into which to store game settings
+The location and name of the file into which to store the font size cache
+The location where this game will store deck files
+The path where the Card Game Framework core files exist.
+(i.e. mandatory scenes and scripts)
+The path where scenes and scripts customized for this specific game exist
+(e.g. board, card back etc)
+The path where card template scenes exist.
+These is usually one scene per type of card in the game
+The path where the set definitions exist.
+This includes Card definition and card script definitions.
+The path where assets needed by this game are placed
+such as token images
+The text which is prepended to files to signify the contain
+Card definitions for a specific set
+The text which is prepended to files to signify the contain
+script definitions for a specific set
+This specifies the location of your token images.
+Tokens are always going to be seeked at this location
+If you wish to extend the OVUtils, extend the class with your own
+script, then point to it with this const.
+This specifies the path to the Scripting Engine. If you wish to extend
+The scripting engine functionality with your own tasks,
+Point this to your own script file.
+This specifies the path to the [ScriptPer](ScriptPer) class file.
+We don't reference is by class name to avoid cyclic dependencies
+And this also allows other developers to extend its functionality
+This specifies the path to the Alterant Engine. If you wish to extend
+The alterant engine functionality with your own tasks,
+Point this to your own script file.
+This specifies the path to the MousePointer. If you wish to extend
+The mouse pointer functionality with your own code,
+Point this to your own scene file with a scrip extending Mouse Pointer.
+The amount of distance neighboring cards are pushed during card focus
+
+It's based on the card width. Bigger percentage means larger push.
 The scale of a card while on the play area
+You can adjust this for each different card type
 
 ### PREVIEW\_SCALE
 
@@ -319,7 +1439,79 @@ The scale of a card while on the play area
 const PREVIEW_SCALE: float = 1.5
 ```
 
+This is used to know when to refresh the font size cache, but you can use it
+for other purposes as well.
+If you never adjust this, the font cache might start growing too large.
+The card size you want your  cards to have.
+This will also adjust all CardContainers to match
+If you modify this property, you **must** adjust
+the min_rect of the various control nodes inside the card front and back scenes.
+This is the resolution the game was developed in. It is used to adjust the card sizes
+for smaller resolutions. Any lower resoluton will adjust its card sizes for previews/thumbnails
+based on the percentage of difference between the two resolutions in absolute pixel number.
+Switch this off to disable fancy movement of cards during draw/discard
+The focus style selected for this game. See enum `FocusStyle`
+Controls how the card will be magnified in the focus viewport.
+Set to either "resize" or "scale"
+
+If set to scale, will magnify the card during viewport focus
+using godot scaling. It doesn't require any extra configuration when your
+Card font layout is changed, but it doesn't look quite as nice.
+
+If set to resize, will resize the card's viewport dupe's dimentions.
+This prevent blurry text, but needs more setup in the
+card's front and card back scripts.
+If set to true, the hand will be presented in the form of an oval shape
+If set to false, the hand will be presented with all cards
+horizontally aligned
+
+If you allow the player to modify this with cfc.set_settings()
+Then that will always take priority
+The below scales down cards down while being dragged.
+
+if you don't want this behaviour, change it to Vector2(1,1)
+The location and name of the file into which to store game settings
+The location and name of the file into which to store the font size cache
+The location where this game will store deck files
+The path where the Card Game Framework core files exist.
+(i.e. mandatory scenes and scripts)
+The path where scenes and scripts customized for this specific game exist
+(e.g. board, card back etc)
+The path where card template scenes exist.
+These is usually one scene per type of card in the game
+The path where the set definitions exist.
+This includes Card definition and card script definitions.
+The path where assets needed by this game are placed
+such as token images
+The text which is prepended to files to signify the contain
+Card definitions for a specific set
+The text which is prepended to files to signify the contain
+script definitions for a specific set
+This specifies the location of your token images.
+Tokens are always going to be seeked at this location
+If you wish to extend the OVUtils, extend the class with your own
+script, then point to it with this const.
+This specifies the path to the Scripting Engine. If you wish to extend
+The scripting engine functionality with your own tasks,
+Point this to your own script file.
+This specifies the path to the [ScriptPer](ScriptPer) class file.
+We don't reference is by class name to avoid cyclic dependencies
+And this also allows other developers to extend its functionality
+This specifies the path to the Alterant Engine. If you wish to extend
+The alterant engine functionality with your own tasks,
+Point this to your own script file.
+This specifies the path to the MousePointer. If you wish to extend
+The mouse pointer functionality with your own code,
+Point this to your own scene file with a scrip extending Mouse Pointer.
+The amount of distance neighboring cards are pushed during card focus
+
+It's based on the card width. Bigger percentage means larger push.
+The scale of a card while on the play area
+You can adjust this for each different card type
+The default scale of a card while on a thumbnail area such as the deckbuilder
+You can adjust this for each different card type
 The scale of a card while on a larger preview following the mouse
+You can adjust this for each different card type
 
 ### SCRIPT\_SET\_NAME\_PREPEND
 
@@ -327,6 +1519,52 @@ The scale of a card while on a larger preview following the mouse
 const SCRIPT_SET_NAME_PREPEND: String = "SetScripts_"
 ```
 
+This is used to know when to refresh the font size cache, but you can use it
+for other purposes as well.
+If you never adjust this, the font cache might start growing too large.
+The card size you want your  cards to have.
+This will also adjust all CardContainers to match
+If you modify this property, you **must** adjust
+the min_rect of the various control nodes inside the card front and back scenes.
+This is the resolution the game was developed in. It is used to adjust the card sizes
+for smaller resolutions. Any lower resoluton will adjust its card sizes for previews/thumbnails
+based on the percentage of difference between the two resolutions in absolute pixel number.
+Switch this off to disable fancy movement of cards during draw/discard
+The focus style selected for this game. See enum `FocusStyle`
+Controls how the card will be magnified in the focus viewport.
+Set to either "resize" or "scale"
+
+If set to scale, will magnify the card during viewport focus
+using godot scaling. It doesn't require any extra configuration when your
+Card font layout is changed, but it doesn't look quite as nice.
+
+If set to resize, will resize the card's viewport dupe's dimentions.
+This prevent blurry text, but needs more setup in the
+card's front and card back scripts.
+If set to true, the hand will be presented in the form of an oval shape
+If set to false, the hand will be presented with all cards
+horizontally aligned
+
+If you allow the player to modify this with cfc.set_settings()
+Then that will always take priority
+The below scales down cards down while being dragged.
+
+if you don't want this behaviour, change it to Vector2(1,1)
+The location and name of the file into which to store game settings
+The location and name of the file into which to store the font size cache
+The location where this game will store deck files
+The path where the Card Game Framework core files exist.
+(i.e. mandatory scenes and scripts)
+The path where scenes and scripts customized for this specific game exist
+(e.g. board, card back etc)
+The path where card template scenes exist.
+These is usually one scene per type of card in the game
+The path where the set definitions exist.
+This includes Card definition and card script definitions.
+The path where assets needed by this game are placed
+such as token images
+The text which is prepended to files to signify the contain
+Card definitions for a specific set
 The text which is prepended to files to signify the contain
 script definitions for a specific set
 
@@ -336,6 +1574,37 @@ script definitions for a specific set
 const SETTINGS_FILENAME: String = "user://CGFSettings.json"
 ```
 
+This is used to know when to refresh the font size cache, but you can use it
+for other purposes as well.
+If you never adjust this, the font cache might start growing too large.
+The card size you want your  cards to have.
+This will also adjust all CardContainers to match
+If you modify this property, you **must** adjust
+the min_rect of the various control nodes inside the card front and back scenes.
+This is the resolution the game was developed in. It is used to adjust the card sizes
+for smaller resolutions. Any lower resoluton will adjust its card sizes for previews/thumbnails
+based on the percentage of difference between the two resolutions in absolute pixel number.
+Switch this off to disable fancy movement of cards during draw/discard
+The focus style selected for this game. See enum `FocusStyle`
+Controls how the card will be magnified in the focus viewport.
+Set to either "resize" or "scale"
+
+If set to scale, will magnify the card during viewport focus
+using godot scaling. It doesn't require any extra configuration when your
+Card font layout is changed, but it doesn't look quite as nice.
+
+If set to resize, will resize the card's viewport dupe's dimentions.
+This prevent blurry text, but needs more setup in the
+card's front and card back scripts.
+If set to true, the hand will be presented in the form of an oval shape
+If set to false, the hand will be presented with all cards
+horizontally aligned
+
+If you allow the player to modify this with cfc.set_settings()
+Then that will always take priority
+The below scales down cards down while being dragged.
+
+if you don't want this behaviour, change it to Vector2(1,1)
 The location and name of the file into which to store game settings
 
 ### SHOW\_TOKEN\_BUTTONS
@@ -344,6 +1613,11 @@ The location and name of the file into which to store game settings
 const SHOW_TOKEN_BUTTONS: bool = false
 ```
 
+This is used when filling in card property labels in [Card](Card).setup()
+when the property is an array, the label will still display it as a string
+but will have to join its elements somehow.
+If this is set to false, tokens on cards
+will not be removed when they exit the board
 If true, each token will have a convenient +/- button when expanded
 to allow the player to add a remove more of the same
 
@@ -362,9 +1636,26 @@ const STATS_URI: String = "http://127.0.0.1"
 ### TARGETTING\_ARROW\_COLOUR
 
 ```gdscript
-const TARGET_HOVER_COLOUR: Color = "0,0.52,1.3,1.3"
+const TARGETTING_ARROW_COLOUR: Color = "0,0.52,1.3,1.3"
 ```
 
+The colour to use when hovering over a card.
+
+Reduce the multiplier to reduce glow effect or stop it altogether
+The colour to use when hovering over a card with an attachment to signify
+a valid host.
+
+We multiply it a bit to make it as bright as FOCUS_HOVER_COLOUR
+for the glow effect.
+
+Reduce the multiplier to reduce glow effect or stop it altogether
+The colour to use when hovering over a card with an targetting arrow
+to signify a valid target.
+
+We multiply it a bit to make it about as bright
+as FOCUS_HOVER_COLOUR for the glow effect.
+
+Reduce the multiplier to reduce glow effect or stop it altogether.
 The colour to use when hovering over a card with an targetting arrow
 to signify a valid target
 
@@ -376,9 +1667,26 @@ You can change the colour to something else if  you want however
 ### TARGET\_HOVER\_COLOUR
 
 ```gdscript
-const TARGET_HOVER_COLOUR: Color = "0,0.52,1.3,1.3"
+const TARGETTING_ARROW_COLOUR: Color = "0,0.52,1.3,1.3"
 ```
 
+The colour to use when hovering over a card.
+
+Reduce the multiplier to reduce glow effect or stop it altogether
+The colour to use when hovering over a card with an attachment to signify
+a valid host.
+
+We multiply it a bit to make it as bright as FOCUS_HOVER_COLOUR
+for the glow effect.
+
+Reduce the multiplier to reduce glow effect or stop it altogether
+The colour to use when hovering over a card with an targetting arrow
+to signify a valid target.
+
+We multiply it a bit to make it about as bright
+as FOCUS_HOVER_COLOUR for the glow effect.
+
+Reduce the multiplier to reduce glow effect or stop it altogether.
 The colour to use when hovering over a card with an targetting arrow
 to signify a valid target
 
@@ -393,7 +1701,77 @@ You can change the colour to something else if  you want however
 const THUMBNAIL_SCALE: float = 0.85
 ```
 
-The scale of a card while on a thumbnail area such as the deckbuilder
+This is used to know when to refresh the font size cache, but you can use it
+for other purposes as well.
+If you never adjust this, the font cache might start growing too large.
+The card size you want your  cards to have.
+This will also adjust all CardContainers to match
+If you modify this property, you **must** adjust
+the min_rect of the various control nodes inside the card front and back scenes.
+This is the resolution the game was developed in. It is used to adjust the card sizes
+for smaller resolutions. Any lower resoluton will adjust its card sizes for previews/thumbnails
+based on the percentage of difference between the two resolutions in absolute pixel number.
+Switch this off to disable fancy movement of cards during draw/discard
+The focus style selected for this game. See enum `FocusStyle`
+Controls how the card will be magnified in the focus viewport.
+Set to either "resize" or "scale"
+
+If set to scale, will magnify the card during viewport focus
+using godot scaling. It doesn't require any extra configuration when your
+Card font layout is changed, but it doesn't look quite as nice.
+
+If set to resize, will resize the card's viewport dupe's dimentions.
+This prevent blurry text, but needs more setup in the
+card's front and card back scripts.
+If set to true, the hand will be presented in the form of an oval shape
+If set to false, the hand will be presented with all cards
+horizontally aligned
+
+If you allow the player to modify this with cfc.set_settings()
+Then that will always take priority
+The below scales down cards down while being dragged.
+
+if you don't want this behaviour, change it to Vector2(1,1)
+The location and name of the file into which to store game settings
+The location and name of the file into which to store the font size cache
+The location where this game will store deck files
+The path where the Card Game Framework core files exist.
+(i.e. mandatory scenes and scripts)
+The path where scenes and scripts customized for this specific game exist
+(e.g. board, card back etc)
+The path where card template scenes exist.
+These is usually one scene per type of card in the game
+The path where the set definitions exist.
+This includes Card definition and card script definitions.
+The path where assets needed by this game are placed
+such as token images
+The text which is prepended to files to signify the contain
+Card definitions for a specific set
+The text which is prepended to files to signify the contain
+script definitions for a specific set
+This specifies the location of your token images.
+Tokens are always going to be seeked at this location
+If you wish to extend the OVUtils, extend the class with your own
+script, then point to it with this const.
+This specifies the path to the Scripting Engine. If you wish to extend
+The scripting engine functionality with your own tasks,
+Point this to your own script file.
+This specifies the path to the [ScriptPer](ScriptPer) class file.
+We don't reference is by class name to avoid cyclic dependencies
+And this also allows other developers to extend its functionality
+This specifies the path to the Alterant Engine. If you wish to extend
+The alterant engine functionality with your own tasks,
+Point this to your own script file.
+This specifies the path to the MousePointer. If you wish to extend
+The mouse pointer functionality with your own code,
+Point this to your own scene file with a scrip extending Mouse Pointer.
+The amount of distance neighboring cards are pushed during card focus
+
+It's based on the card width. Bigger percentage means larger push.
+The scale of a card while on the play area
+You can adjust this for each different card type
+The default scale of a card while on a thumbnail area such as the deckbuilder
+You can adjust this for each different card type
 
 ### TOKENS\_MAP
 
@@ -401,6 +1779,13 @@ The scale of a card while on a thumbnail area such as the deckbuilder
 const TOKENS_MAP: Dictionary = {"bio":"green.svg","blood":"red.svg","gold coin":"yellow.svg","industry":"grey.svg","magic":"purple.svg","plasma":"blue.svg","tech":"blue.svg","void":"black.svg"}
 ```
 
+This is used when filling in card property labels in [Card](Card).setup()
+when the property is an array, the label will still display it as a string
+but will have to join its elements somehow.
+If this is set to false, tokens on cards
+will not be removed when they exit the board
+If true, each token will have a convenient +/- button when expanded
+to allow the player to add a remove more of the same
 This dictionary contains your defined tokens for cards
 
 The key is the name of the token as it will appear in your scene and labels
@@ -417,6 +1802,9 @@ This allows us to reuse a token image for more than 1 token type
 const TOKENS_ONLY_ON_BOARD: bool = true
 ```
 
+This is used when filling in card property labels in [Card](Card).setup()
+when the property is an array, the label will still display it as a string
+but will have to join its elements somehow.
 If this is set to false, tokens on cards
 will not be removed when they exit the board
 
@@ -426,6 +1814,18 @@ will not be removed when they exit the board
 const VIEWPORT_FOCUS_ZOOM_TYPE: String = "resize"
 ```
 
+This is used to know when to refresh the font size cache, but you can use it
+for other purposes as well.
+If you never adjust this, the font cache might start growing too large.
+The card size you want your  cards to have.
+This will also adjust all CardContainers to match
+If you modify this property, you **must** adjust
+the min_rect of the various control nodes inside the card front and back scenes.
+This is the resolution the game was developed in. It is used to adjust the card sizes
+for smaller resolutions. Any lower resoluton will adjust its card sizes for previews/thumbnails
+based on the percentage of difference between the two resolutions in absolute pixel number.
+Switch this off to disable fancy movement of cards during draw/discard
+The focus style selected for this game. See enum `FocusStyle`
 Controls how the card will be magnified in the focus viewport.
 Set to either "resize" or "scale"
 

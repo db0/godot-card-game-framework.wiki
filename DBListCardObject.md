@@ -26,6 +26,8 @@ If it is null, it will be created as soon as the card is added to the deck
 var max_allowed: int
 ```
 
+A potential link to the card summary in the deck itself.
+If it is null, it will be created as soon as the card is added to the deck
 The max quantity allowed for this particular card
 
 ### quantity
@@ -44,6 +46,7 @@ The amount of this card selected to be added to the deck.
 export var quantity_property: String = "_max_allowed"
 ```
 
+The amount of this card selected to be added to the deck.
 We will look for this card property to determine how many possible
 copies of the card are allowed in the deck. A value of 0 (or undefined)
 Will allow as many copies as the max_quantity

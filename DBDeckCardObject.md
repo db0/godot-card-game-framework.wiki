@@ -26,6 +26,8 @@ Placed in a label
 var card_name: String
 ```
 
+The quantity of a specific card in the deck.
+Placed in a label
 The card name which is displayed in the summary
 
 ## Method Descriptions

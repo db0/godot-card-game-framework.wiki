@@ -28,6 +28,7 @@ Stores the details arg passed the signal to use for filtering
 var is_accepted: bool
 ```
 
+Stores the details arg passed the signal to use for filtering
 If true if this task has been confirmed to run by the player
 Only relevant for optional tasks (see [SP](SP).KEY_IS_OPTIONAL)
 
@@ -36,6 +37,10 @@ Only relevant for optional tasks (see [SP](SP).KEY_IS_OPTIONAL)
 ```gdscript
 var is_skipped: bool
 ```
+
+Stores the details arg passed the signal to use for filtering
+If true if this task has been confirmed to run by the player
+Only relevant for optional tasks (see [SP](SP).KEY_IS_OPTIONAL)
 
 ### is\_cost
 
@@ -47,6 +52,12 @@ var is_cost: bool
 
 ```gdscript
 var is_else: bool
+```
+
+### needs\_subject
+
+```gdscript
+var needs_subject: bool
 ```
 
 ## Method Descriptions
@@ -62,7 +73,7 @@ prepares the script_definition needed by the task to function.
 ### prime
 
 ```gdscript
-func prime(prev_subjects: Array, run_type: int, sceng_stored_int: int) -> var
+func prime(_prev_subjects: Array, run_type: int, sceng_stored_int: int) -> var
 ```
 
 ### check\_confirm
@@ -71,3 +82,4 @@ func prime(prev_subjects: Array, run_type: int, sceng_stored_int: int) -> var
 func check_confirm() -> var
 ```
 
+	print_debug("skipped: " + str(is_skipped) +  " valid: " + str(is_valid))

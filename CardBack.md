@@ -25,6 +25,8 @@ var is_viewed_visible: bool
 
 - **Setter**: `set_is_viewed_visible`
 
+This varialbe should hold the path to the node which is handling the way
+the card is viewed.
 This bool will be set to true when we want to signify that the card is viewed
 while face down.
 

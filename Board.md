@@ -18,6 +18,13 @@ It functions almost like a [CardContainer](CardContainer).
 var counters: Counters
 ```
 
+Simulated mouse position for Unit Testing
+Simulated mouse position for Unit Testing
+Simulated mouse position for Unit Testing
+Simulated mouse movement speed for Unit Testing.
+The bigger the number, the faster the mouse moves
+Set to true if there's an actual interpolation ongoing
+Used for interpolating
 Used for finding the counters node and modifying them
 This variable has to exist if the [mod_counters](ScriptingEngine#mod_counters)
 task is to be used.
@@ -25,7 +32,7 @@ task is to be used.
 ### mouse\_pointer
 
 ```gdscript
-var mouse_pointer
+var mouse_pointer: MousePointer
 ```
 
 ## Method Descriptions

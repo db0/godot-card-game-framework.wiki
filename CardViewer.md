@@ -37,6 +37,17 @@ will be skipped.
 export var generation_keys: Array = []
 ```
 
+Set a property name defined in the cards. The deckbuilder will provide
+one button per distinct property of that name
+it discovers in your card base. This buttons can be toggled on/off
+for quick filtering
+
+Only supports string properties. No tags or integers. Also, all cards
+Should have some value in this property. It is suggested this functionality
+is only used on properties with few distinct values.
+
+Also, if more than 8 distrinct properties are found, this functionality
+will be skipped.
 If a value in a card property is in this list, the Deckbuilder will call its
 value_generation method to attempt to generate the value according to the
 game's design.
@@ -49,32 +60,135 @@ property.
 export var replacements: Dictionary = {}
 ```
 
+Set a property name defined in the cards. The deckbuilder will provide
+one button per distinct property of that name
+it discovers in your card base. This buttons can be toggled on/off
+for quick filtering
+
+Only supports string properties. No tags or integers. Also, all cards
+Should have some value in this property. It is suggested this functionality
+is only used on properties with few distinct values.
+
+Also, if more than 8 distrinct properties are found, this functionality
+will be skipped.
+If a value in a card property is in this list, the Deckbuilder will call its
+value_generation method to attempt to generate the value according to the
+game's design.
+Make sure that the values specified will never match normal values for that
+property.
 See CardConfig.REPLACEMENTS. This allows for extra replacements in the card
 Viewer, if needed.
 
 ### info\_panel\_scene
 
 ```gdscript
-export var info_panel_scene = "[PackedScene:18326]"
+export var info_panel_scene = "[PackedScene:19410]"
 ```
 
+Set a property name defined in the cards. The deckbuilder will provide
+one button per distinct property of that name
+it discovers in your card base. This buttons can be toggled on/off
+for quick filtering
+
+Only supports string properties. No tags or integers. Also, all cards
+Should have some value in this property. It is suggested this functionality
+is only used on properties with few distinct values.
+
+Also, if more than 8 distrinct properties are found, this functionality
+will be skipped.
+If a value in a card property is in this list, the Deckbuilder will call its
+value_generation method to attempt to generate the value according to the
+game's design.
+Make sure that the values specified will never match normal values for that
+property.
+See CardConfig.REPLACEMENTS. This allows for extra replacements in the card
+Viewer, if needed.
 The custom scene which displays the card when its name is hovered.
 
 ### list\_card\_object\_scene
 
 ```gdscript
-export var list_card_object_scene = "[PackedScene:18312]"
+export var list_card_object_scene = "[PackedScene:19396]"
 ```
 
+Set a property name defined in the cards. The deckbuilder will provide
+one button per distinct property of that name
+it discovers in your card base. This buttons can be toggled on/off
+for quick filtering
+
+Only supports string properties. No tags or integers. Also, all cards
+Should have some value in this property. It is suggested this functionality
+is only used on properties with few distinct values.
+
+Also, if more than 8 distrinct properties are found, this functionality
+will be skipped.
+If a value in a card property is in this list, the Deckbuilder will call its
+value_generation method to attempt to generate the value according to the
+game's design.
+Make sure that the values specified will never match normal values for that
+property.
+See CardConfig.REPLACEMENTS. This allows for extra replacements in the card
+Viewer, if needed.
+The custom scene which displays the card when its name is hovered.
 We use this variable, so that the scene can be overriden with a custom one
 
 ### grid\_card\_object\_scene
 
 ```gdscript
-export var grid_card_object_scene = "[PackedScene:18316]"
+export var grid_card_object_scene = "[PackedScene:19400]"
 ```
 
+Set a property name defined in the cards. The deckbuilder will provide
+one button per distinct property of that name
+it discovers in your card base. This buttons can be toggled on/off
+for quick filtering
+
+Only supports string properties. No tags or integers. Also, all cards
+Should have some value in this property. It is suggested this functionality
+is only used on properties with few distinct values.
+
+Also, if more than 8 distrinct properties are found, this functionality
+will be skipped.
+If a value in a card property is in this list, the Deckbuilder will call its
+value_generation method to attempt to generate the value according to the
+game's design.
+Make sure that the values specified will never match normal values for that
+property.
+See CardConfig.REPLACEMENTS. This allows for extra replacements in the card
+Viewer, if needed.
+The custom scene which displays the card when its name is hovered.
 We use this variable, so that the scene can be overriden with a custom one
+We use this variable, so that the scene can be overriden with a custom one
+
+### custom\_rich\_text\_effects
+
+```gdscript
+export var custom_rich_text_effects: Array = []
+```
+
+Set a property name defined in the cards. The deckbuilder will provide
+one button per distinct property of that name
+it discovers in your card base. This buttons can be toggled on/off
+for quick filtering
+
+Only supports string properties. No tags or integers. Also, all cards
+Should have some value in this property. It is suggested this functionality
+is only used on properties with few distinct values.
+
+Also, if more than 8 distrinct properties are found, this functionality
+will be skipped.
+If a value in a card property is in this list, the Deckbuilder will call its
+value_generation method to attempt to generate the value according to the
+game's design.
+Make sure that the values specified will never match normal values for that
+property.
+See CardConfig.REPLACEMENTS. This allows for extra replacements in the card
+Viewer, if needed.
+The custom scene which displays the card when its name is hovered.
+We use this variable, so that the scene can be overriden with a custom one
+We use this variable, so that the scene can be overriden with a custom one
+These are passed to the rich_text_labels used in the card list
+To use as part of the card info.
 
 ## Method Descriptions
 

@@ -11,13 +11,13 @@
 ### grid\_card\_object\_scene
 
 ```gdscript
-export var grid_card_object_scene: PackedScene = "[PackedScene:18316]"
+export var grid_card_object_scene: PackedScene = "[PackedScene:19400]"
 ```
 
 ### info\_panel\_scene
 
 ```gdscript
-export var info_panel_scene: PackedScene = "[PackedScene:18326]"
+export var info_panel_scene: PackedScene = "[PackedScene:19410]"
 ```
 
 ### selected\_cards
@@ -57,6 +57,9 @@ var is_cancelled: bool
 ```gdscript
 func initiate_selection(card_array: Array, _selection_count: int = 0, _selection_type: String = "min", _selection_optional: bool = false) -> var
 ```
+
+Populates the selection window with duplicates of the possible cards
+Then displays them in a popup for the player to select them.
 
 ### on\_selection\_gui\_input
 

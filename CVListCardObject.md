@@ -38,6 +38,7 @@ The properties of the card, used for filtering
 var card_name: String
 ```
 
+The properties of the card, used for filtering
 The canonical card name of this card
 
 ## Method Descriptions

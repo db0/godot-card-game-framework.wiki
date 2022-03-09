@@ -17,6 +17,8 @@ and specifying the final target
 var is_targeting: bool
 ```
 
+We use this to track multiple potential target objects
+when our owner_card is about to target them.
 If true, the targeting arrow will be drawn towards the mouse cursor
 
 ### target\_object
@@ -25,6 +27,9 @@ If true, the targeting arrow will be drawn towards the mouse cursor
 var target_object: Node
 ```
 
+We use this to track multiple potential target objects
+when our owner_card is about to target them.
+If true, the targeting arrow will be drawn towards the mouse cursor
 Used to store a card succesfully targeted.
 It should be cleared from whichever effect requires a target.
 once it is used
@@ -35,6 +40,12 @@ once it is used
 var owner_object
 ```
 
+We use this to track multiple potential target objects
+when our owner_card is about to target them.
+If true, the targeting arrow will be drawn towards the mouse cursor
+Used to store a card succesfully targeted.
+It should be cleared from whichever effect requires a target.
+once it is used
 Stores a reference to the Card that is hosting this node
 
 ## Method Descriptions
@@ -63,4 +74,7 @@ into the target_object property for future use.
 ## Signals
 
 - signal initiated_targeting(): Emitted whenever the object spawns a targeting arrow.
-- signal target_selected(target): Emitted whenever the object has selected a target.
+- signal target_selected(target): Emitted whenever the object spawns a targeting arrow.
+Emitted whenever the object has selected a target.
+- signal potential_target_found(target): Emitted whenever the object spawns a targeting arrow.
+Emitted whenever the object has selected a target.

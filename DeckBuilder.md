@@ -25,6 +25,7 @@ Contains a link to the random deck name generator reference
 export var random_adverb_miss: int = 10
 ```
 
+Contains a link to the random deck name generator reference
 Controls how often an random adverb will
 not appear in front of the adjective. The higher the number, the less likely
 to get an adverb
@@ -36,6 +37,11 @@ Adverbs will not appear if adjectives did not.
 export var random_adjective_miss: float = 1.1
 ```
 
+Contains a link to the random deck name generator reference
+Controls how often an random adverb will
+not appear in front of the adjective. The higher the number, the less likely
+to get an adverb
+Adverbs will not appear if adjectives did not.
 Controls how often an random adjective will
 not appear in front of the noun. The higher the number, the less likely
 to get an adjective
@@ -46,6 +52,14 @@ to get an adjective
 export var random_append_miss: int = 2
 ```
 
+Contains a link to the random deck name generator reference
+Controls how often an random adverb will
+not appear in front of the adjective. The higher the number, the less likely
+to get an adverb
+Adverbs will not appear if adjectives did not.
+Controls how often an random adjective will
+not appear in front of the noun. The higher the number, the less likely
+to get an adjective
 Controls how often an random append will
 not appear in front of the deck name.
 The higher the number, the less likely to get an append
@@ -56,6 +70,17 @@ The higher the number, the less likely to get an append
 export var second_noun_miss: int = 3
 ```
 
+Contains a link to the random deck name generator reference
+Controls how often an random adverb will
+not appear in front of the adjective. The higher the number, the less likely
+to get an adverb
+Adverbs will not appear if adjectives did not.
+Controls how often an random adjective will
+not appear in front of the noun. The higher the number, the less likely
+to get an adjective
+Controls how often an random append will
+not appear in front of the deck name.
+The higher the number, the less likely to get an append
 Controls how often a second noun will appear in the name.
 The higher the number, the less likely a second nount to appear
 
@@ -65,6 +90,19 @@ The higher the number, the less likely a second nount to appear
 export var max_quantity: int = 3
 ```
 
+Contains a link to the random deck name generator reference
+Controls how often an random adverb will
+not appear in front of the adjective. The higher the number, the less likely
+to get an adverb
+Adverbs will not appear if adjectives did not.
+Controls how often an random adjective will
+not appear in front of the noun. The higher the number, the less likely
+to get an adjective
+Controls how often an random append will
+not appear in front of the deck name.
+The higher the number, the less likely to get an append
+Controls how often a second noun will appear in the name.
+The higher the number, the less likely a second nount to appear
 The maximum amount of each card allowed in a deck.
 Individual cards can modify  this
 
@@ -74,6 +112,21 @@ Individual cards can modify  this
 export var deck_minimum: int = 52
 ```
 
+Contains a link to the random deck name generator reference
+Controls how often an random adverb will
+not appear in front of the adjective. The higher the number, the less likely
+to get an adverb
+Adverbs will not appear if adjectives did not.
+Controls how often an random adjective will
+not appear in front of the noun. The higher the number, the less likely
+to get an adjective
+Controls how often an random append will
+not appear in front of the deck name.
+The higher the number, the less likely to get an append
+Controls how often a second noun will appear in the name.
+The higher the number, the less likely a second nount to appear
+The maximum amount of each card allowed in a deck.
+Individual cards can modify  this
 The minimum amount cards required in a deck
 
 ### deck\_maximum
@@ -82,22 +135,73 @@ The minimum amount cards required in a deck
 export var deck_maximum: int = 60
 ```
 
+Contains a link to the random deck name generator reference
+Controls how often an random adverb will
+not appear in front of the adjective. The higher the number, the less likely
+to get an adverb
+Adverbs will not appear if adjectives did not.
+Controls how often an random adjective will
+not appear in front of the noun. The higher the number, the less likely
+to get an adjective
+Controls how often an random append will
+not appear in front of the deck name.
+The higher the number, the less likely to get an append
+Controls how often a second noun will appear in the name.
+The higher the number, the less likely a second nount to appear
+The maximum amount of each card allowed in a deck.
+Individual cards can modify  this
+The minimum amount cards required in a deck
 The maximum amount cards required in a deck
 
 ### deck\_card\_object\_scene
 
 ```gdscript
-export var deck_card_object_scene = "[PackedScene:18349]"
+export var deck_card_object_scene = "[PackedScene:19433]"
 ```
 
+Contains a link to the random deck name generator reference
+Controls how often an random adverb will
+not appear in front of the adjective. The higher the number, the less likely
+to get an adverb
+Adverbs will not appear if adjectives did not.
+Controls how often an random adjective will
+not appear in front of the noun. The higher the number, the less likely
+to get an adjective
+Controls how often an random append will
+not appear in front of the deck name.
+The higher the number, the less likely to get an append
+Controls how often a second noun will appear in the name.
+The higher the number, the less likely a second nount to appear
+The maximum amount of each card allowed in a deck.
+Individual cards can modify  this
+The minimum amount cards required in a deck
+The maximum amount cards required in a deck
 We use this variable, so that the scene can be overriden with a custom one
 
 ### deck\_summary\_scene
 
 ```gdscript
-export var deck_summary_scene = "[PackedScene:18363]"
+export var deck_summary_scene = "[PackedScene:19447]"
 ```
 
+Contains a link to the random deck name generator reference
+Controls how often an random adverb will
+not appear in front of the adjective. The higher the number, the less likely
+to get an adverb
+Adverbs will not appear if adjectives did not.
+Controls how often an random adjective will
+not appear in front of the noun. The higher the number, the less likely
+to get an adjective
+Controls how often an random append will
+not appear in front of the deck name.
+The higher the number, the less likely to get an append
+Controls how often a second noun will appear in the name.
+The higher the number, the less likely a second nount to appear
+The maximum amount of each card allowed in a deck.
+Individual cards can modify  this
+The minimum amount cards required in a deck
+The maximum amount cards required in a deck
+We use this variable, so that the scene can be overriden with a custom one
 We use this variable, so that the scene can be overriden with a custom one
 
 ### deck\_summaries

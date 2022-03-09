@@ -41,7 +41,7 @@ var focus_info: Node
 ### focus\_card
 
 ```gdscript
-func focus_card(card: Card) -> void
+func focus_card(card: Card, show_preview: bool = true) -> void
 ```
 
 Displays the card closeup in the Focus viewport
